@@ -1,0 +1,111 @@
+{
+ "date": "2026-11-29",
+ "slug": "niagara-4-co-can-license-client",
+ "pillar_vi": "Hỏi đáp & tổng hợp",
+ "pillar_en": "Q&A and recap",
+ "title_vi": "Niagara 4 có cần license client?",
+ "title_en": "Does Niagara 4 need client licences?",
+ "lead_vi": "Câu trả lời ngắn: người vận hành xem BMS qua trình duyệt không cần license client riêng. License của Niagara 4 tính theo số thiết bị và số điểm trên station, còn Workbench của kỹ sư là công cụ có license riêng.",
+ "lead_en": "Short answer: operators viewing the BMS in a web browser do not need a separate client licence. A Niagara 4 licence counts devices and points on the station, while the engineer's Workbench is a separately licensed tool.",
+ "tags": [
+  "Niagara 4",
+  "License",
+  "Workbench",
+  "DCM 9000",
+  "DCM-8446",
+  "Diamond Controls",
+  "Hỏi đáp BMS"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1639313521811-fdfb1c040ddb?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Phòng điều khiển với bàn làm việc và dãy màn hình",
+  "credit": "Miha Meglic",
+  "credit_url": "https://unsplash.com/photos/a-control-room-with-a-desk-and-two-chairs-p7Bfwn_VKRQ"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 560\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý truy cập Niagara 4: trình duyệt vận hành, Workbench kỹ sư và thiết bị di động kết nối tới DCM 9000, DCM 9000 nối trục BACnet MS/TP tới 20 DDC DCM-8446\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M220 116V230M480 116V230M800 116V230\"/>\n<path class=\"ln\" d=\"M220 326V400M120 400H825M120 400V420M350 400V420M580 400V420M825 400V420\"/>\n<rect class=\"b\" x=\"20\" y=\"40\" width=\"280\" height=\"76\"/><text class=\"t\" x=\"34\" y=\"68\">Operator · web browser</text><text class=\"s\" x=\"34\" y=\"92\">HTML5 UI · no per-client licence</text>\n<rect class=\"b\" x=\"340\" y=\"40\" width=\"280\" height=\"76\"/><text class=\"t\" x=\"354\" y=\"68\">Engineer · Workbench</text><text class=\"s\" x=\"354\" y=\"92\">Licensed tool, tied to host ID</text>\n<rect class=\"b2\" x=\"660\" y=\"40\" width=\"280\" height=\"76\"/><text class=\"t\" x=\"674\" y=\"68\">Tablet / phone</text><text class=\"s\" x=\"674\" y=\"92\">Same web UI · role-based user</text>\n<rect class=\"b\" x=\"20\" y=\"230\" width=\"920\" height=\"96\"/><text class=\"t\" x=\"34\" y=\"258\">DCM 9000 · Niagara 4.13+ station</text><text class=\"s\" x=\"34\" y=\"282\">Licence DCM-9025: 25 devices / 1,250 points · browser sessions are not counted</text><text class=\"s\" x=\"34\" y=\"304\">2 GB LPDDR4 · 2× 10/100/1000 Ethernet · 2× isolated RS-485</text>\n<rect class=\"b2\" x=\"20\" y=\"420\" width=\"200\" height=\"72\"/><text class=\"t\" x=\"32\" y=\"446\">DCM-8446 #1</text><text class=\"s\" x=\"32\" y=\"470\">22 points</text>\n<rect class=\"b2\" x=\"250\" y=\"420\" width=\"200\" height=\"72\"/><text class=\"t\" x=\"262\" y=\"446\">DCM-8446 #2</text><text class=\"s\" x=\"262\" y=\"470\">22 points</text>\n<rect class=\"b2\" x=\"480\" y=\"420\" width=\"200\" height=\"72\"/><text class=\"t\" x=\"492\" y=\"446\">DCM-8446 #3–19</text><text class=\"s\" x=\"492\" y=\"470\">17 DDC · 374 points</text>\n<rect class=\"b2\" x=\"710\" y=\"420\" width=\"230\" height=\"72\"/><text class=\"t\" x=\"722\" y=\"446\">DCM-8446 #20</text><text class=\"s\" x=\"722\" y=\"470\">22 points</text>\n<text class=\"k\" x=\"20\" y=\"30\">CLIENT LEVEL</text>\n<text class=\"p\" x=\"232\" y=\"176\">HTTPS · 443</text>\n<text class=\"p\" x=\"492\" y=\"176\">Foxs (TLS) · 4911</text>\n<text class=\"p\" x=\"812\" y=\"176\">HTTPS · 443</text>\n<text class=\"k\" x=\"20\" y=\"220\">AUTOMATION LEVEL</text>\n<text class=\"p\" x=\"232\" y=\"370\">BACnet MS/TP · 9.6–76.8 kbps</text>\n<text class=\"k\" x=\"20\" y=\"392\">DDC LEVEL</text>\n<text class=\"k\" x=\"20\" y=\"530\">LICENCE COUNTS DEVICES AND POINTS, NOT VIEWERS · 20 DEVICES / 440 POINTS</text>\n</svg>",
+  "caption_vi": "SĐNL truy cập Niagara 4: trình duyệt và thiết bị di động vào station qua HTTPS, Workbench qua Foxs (TLS); license DCM-9025 chỉ đếm 20 thiết bị và 440 điểm của trục MS/TP. Thông số theo catalog Diamond Controls của Mitsubishi Electric Asia.",
+  "caption_en": "Niagara 4 access schematic: browsers and mobile devices reach the station over HTTPS, Workbench over Foxs (TLS); the DCM-9025 licence only counts the 20 devices and 440 points on the MS/TP trunk. Ratings per the Mitsubishi Electric Asia Diamond Controls catalogue."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Câu hỏi này hay xuất hiện khi chủ đầu tư so hồ sơ thầu BMS: một hãng ghi \"license client cho 5 máy trạm\", hồ sơ dùng Niagara 4 lại không có dòng nào. Bên vận hành lo rằng sau bàn giao, thêm một máy tính ở phòng kỹ thuật hay một tablet cho trưởng ca là phải mua thêm license.</p><p>Nhầm lẫn đến từ việc gộp ba thứ khác nhau làm một: người xem, công cụ kỹ thuật và dung lượng của station.</p>",
+   "en": "<p>This question comes up when owners compare BMS tenders: one vendor lists \"client licence for 5 workstations\", the Niagara 4 bid has no such line. Facility teams worry that adding a PC in the plant room or a tablet for the shift lead after handover means buying more licences.</p><p>The confusion comes from lumping three different things together: viewers, the engineering tool and station capacity.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Tách theo vai trò:</p><ul><li><strong>Người vận hành:</strong> giao diện Niagara 4 là HTML5, mở bằng trình duyệt qua HTTPS. Không cài phần mềm, không license theo máy trạm. Quyền xem, ghi, xác nhận cảnh báo đặt theo user và role trên station.</li><li><strong>Kỹ sư tích hợp:</strong> dùng Workbench để lập trình, cấu hình driver, sao lưu station. Workbench là công cụ có license, gắn với host ID của máy kỹ sư, và kết nối station qua Foxs (Fox trên TLS).</li><li><strong>Station:</strong> license trên controller như DCM 9000 tính theo số thiết bị và số điểm. DCM-9025 cho 25 thiết bị và 1.250 điểm, DCM-9100 cho 100 thiết bị và 5.000 điểm.</li></ul>",
+   "en": "<p>Split by role:</p><ul><li><strong>Operators:</strong> the Niagara 4 interface is HTML5, opened in a browser over HTTPS. Nothing to install, no per-workstation licence. Read, write and alarm-acknowledge rights are set per user and role on the station.</li><li><strong>Integration engineers:</strong> use Workbench to program, configure drivers and back up the station. Workbench is a licensed tool tied to the engineer's host ID and connects to the station over Foxs (Fox over TLS).</li><li><strong>Station:</strong> the licence on a controller such as the DCM 9000 counts devices and points. DCM-9025 covers 25 devices and 1,250 points, DCM-9100 covers 100 devices and 5,000 points.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Ví dụ tính:</strong> 20 DDC DCM-8446 trên trục BACnet MS/TP, mỗi DDC 22 điểm, tổng 440 điểm. DCM-9025 (25 thiết bị / 1.250 điểm) đủ, còn dư 5 thiết bị cho đồng hồ điện Modbus hoặc chiller.</li><li><strong>Giới hạn thật của người xem là tài nguyên:</strong> DCM 9000 có 2 GB RAM và CPU 4 nhân. Nhiều trang đồ họa nặng mở cùng lúc sẽ làm chậm station. Với tòa nhà nhiều người xem, đặt Supervisor trên server và để DCM 9000 lo điều khiển.</li><li><strong>Supervisor:</strong> license tính theo số station kết nối, theo datasheet hãng. Người xem vào Supervisor cũng bằng trình duyệt.</li><li><strong>Bảo mật:</strong> mỗi người một tài khoản, không dùng chung admin. Bật HTTPS cổng 443 và Foxs cổng 4911, tắt HTTP và Fox không mã hóa.</li></ul>",
+   "en": "<ul><li><strong>Worked sizing:</strong> 20 DCM-8446 DDCs on a BACnet MS/TP trunk, 22 points each, 440 points total. A DCM-9025 (25 devices / 1,250 points) covers it, with 5 devices spare for Modbus meters or chillers.</li><li><strong>The real viewer limit is resources:</strong> the DCM 9000 has 2 GB RAM and a quad-core CPU. Many heavy graphics pages open at once will slow the station. For buildings with many viewers, put a Supervisor on a server and leave the DCM 9000 to control.</li><li><strong>Supervisor:</strong> licensed by number of connected stations, per vendor datasheet. Viewers reach the Supervisor through a browser too.</li><li><strong>Security:</strong> one account per person, no shared admin. Enable HTTPS on port 443 and Foxs on port 4911, disable plain HTTP and Fox.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<ul><li><strong>Hồ sơ mời thầu:</strong> ghi rõ số thiết bị và số điểm cần license trên từng station, cộng 20% dự phòng. Yêu cầu nhà thầu nêu rõ có hay không giới hạn số người xem đồng thời.</li><li><strong>Bàn giao:</strong> danh sách tài khoản theo role (vận hành, giám sát, kỹ thuật), file license và backup station.</li><li><strong>Mở rộng sau này:</strong> thêm máy trạm hay tablet chỉ là tạo user mới. Thêm DDC mới phải kiểm tra license thiết bị và điểm, nâng cấp bằng gói DEVICE-10/25/50.</li></ul>",
+   "en": "<ul><li><strong>Tender documents:</strong> state the device and point count to license on each station, plus 20% spare. Ask bidders to state whether any limit applies to concurrent viewers.</li><li><strong>Handover:</strong> a list of accounts by role (operator, supervisor, engineering), the licence file and a station backup.</li><li><strong>Later expansion:</strong> adding a workstation or tablet is just a new user. Adding DDCs means checking the device and point licence, upgraded with DEVICE-10/25/50 packs.</li></ul>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Ai cần license gì trong hệ Niagara 4",
+  "caption_en": "Who needs which licence in a Niagara 4 system",
+  "head": [
+   "Vai trò / Role",
+   "Truy cập / Access",
+   "License"
+  ],
+  "rows": [
+   [
+    "Vận hành / Operator",
+    "Trình duyệt, HTTPS 443 / browser",
+    "Không theo máy trạm / none per workstation"
+   ],
+   [
+    "Tablet, điện thoại / Mobile",
+    "Trình duyệt, HTTPS 443 / browser",
+    "Không theo thiết bị / none per device"
+   ],
+   [
+    "Kỹ sư tích hợp / Integrator",
+    "Workbench, Foxs 4911",
+    "Workbench, gắn host ID / tied to host ID"
+   ],
+   [
+    "Station DCM 9000",
+    "Controller",
+    "Theo thiết bị + điểm / devices + points"
+   ],
+   [
+    "Supervisor",
+    "Server",
+    "Theo số station / by station count"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (2023) and DCM-8044/DCM-8044-D with IO Modules (2024)"
+  },
+  {
+   "title": "Tridium, Niagara 4 Features Summary",
+   "url": "https://pages1.tridium.com/rs/808-SGM-271/images/Niagara%204%20Features%20Summary.pdf"
+  },
+  {
+   "title": "Tridium, How-To Guide: Niagara 4.10 Edge Licensing Schema",
+   "url": "https://www.tridium.com/content/dam/tridium/en/documents/document-lists/How-To%20Guide%20-%20Niagara%204.10%20Edge%20Licensing%20Schema.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  }
+ ],
+ "x_post": "Does Niagara 4 need a client licence for every operator PC? No.\n\nOperators use an HTML5 browser over HTTPS. The station licence counts devices and points: 20 DDCs x 22 points = 440 points fits a 25-device / 1,250-point licence.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "Niagara 4 có cần license cho từng máy trạm vận hành không? Câu trả lời là không, và đây là điểm hay bị hiểu sai khi so hồ sơ thầu BMS.\n\nTách theo 3 vai trò:\n1. Người vận hành: mở giao diện HTML5 bằng trình duyệt qua HTTPS. Thêm máy tính phòng kỹ thuật hay tablet cho trưởng ca chỉ là tạo user mới.\n2. Kỹ sư tích hợp: dùng Workbench, công cụ có license riêng gắn với máy kỹ sư.\n3. Station: license trên controller tính theo số thiết bị và số điểm.\n\nVí dụ: 20 DDC Mitsubishi Electric DCM-8446, mỗi DDC 22 điểm, tổng 440 điểm. License DCM-9025 trên DCM 9000 cho 25 thiết bị và 1.250 điểm là đủ, còn chỗ cho đồng hồ điện Modbus.\n\nGiới hạn thật của số người xem là tài nguyên phần cứng. Tòa nhà nhiều người xem nên đặt Supervisor trên server.\n\nSơ đồ nguyên lý và bảng \"ai cần license gì\":\nhttps://elvconsultant.com/blog/bms/2026-11-29-niagara-4-co-can-license-client.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Gửi bản vẽ M&E, nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #DiamondControls #MitsubishiElectric #ToaNhaThongMinh"
+}

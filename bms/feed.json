@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-11-29",
+  "slug": "niagara-4-co-can-license-client",
+  "title_vi": "Niagara 4 có cần license client?",
+  "title_en": "Does Niagara 4 need client licences?",
+  "url": "https://elvconsultant.com/blog/bms/2026-11-29-niagara-4-co-can-license-client.html",
+  "x_post": "Does Niagara 4 need a client licence for every operator PC? No.\n\nOperators use an HTML5 browser over HTTPS. The station licence counts devices and points: 20 DDCs x 22 points = 440 points fits a 25-device / 1,250-point licence.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Niagara 4 có cần license cho từng máy trạm vận hành không? Câu trả lời là không, và đây là điểm hay bị hiểu sai khi so hồ sơ thầu BMS.\n\nTách theo 3 vai trò:\n1. Người vận hành: mở giao diện HTML5 bằng trình duyệt qua HTTPS. Thêm máy tính phòng kỹ thuật hay tablet cho trưởng ca chỉ là tạo user mới.\n2. Kỹ sư tích hợp: dùng Workbench, công cụ có license riêng gắn với máy kỹ sư.\n3. Station: license trên controller tính theo số thiết bị và số điểm.\n\nVí dụ: 20 DDC Mitsubishi Electric DCM-8446, mỗi DDC 22 điểm, tổng 440 điểm. License DCM-9025 trên DCM 9000 cho 25 thiết bị và 1.250 điểm là đủ, còn chỗ cho đồng hồ điện Modbus.\n\nGiới hạn thật của số người xem là tài nguyên phần cứng. Tòa nhà nhiều người xem nên đặt Supervisor trên server.\n\nSơ đồ nguyên lý và bảng \"ai cần license gì\":\nhttps://elvconsultant.com/blog/bms/2026-11-29-niagara-4-co-can-license-client.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Gửi bản vẽ M&E, nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #DiamondControls #MitsubishiElectric #ToaNhaThongMinh"
+ },
+ {
   "date": "2026-11-28",
   "slug": "nghiem-thu-bms-point-to-point-end-to-end",
   "title_vi": "Nghiệm thu BMS: point-to-point và end-to-end",
