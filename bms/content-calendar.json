@@ -205,7 +205,8 @@
    "pillar": "Giải pháp theo phân khúc",
    "pillar_en": "Solutions by segment",
    "topic": "EMS nhà máy FDI Nhật: ICONICS GENESIS + PLC MELSEC + biến tần FR",
-   "status": "planned"
+   "status": "published",
+   "slug": "ems-nha-may-fdi-nhat-iconics-melsec-fr"
   },
   {
    "date": "2026-12-01",

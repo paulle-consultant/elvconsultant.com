@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-11-30",
+  "slug": "ems-nha-may-fdi-nhat-iconics-melsec-fr",
+  "title_vi": "EMS cho nhà máy FDI Nhật Bản",
+  "title_en": "EMS for Japanese FDI factories",
+  "url": "https://elvconsultant.com/blog/bms/2026-11-30-ems-nha-may-fdi-nhat-iconics-melsec-fr.html",
+  "x_post": "Japanese FDI plant, two data worlds: MELSEC PLCs and FR inverters on the line, a BMS for HVAC.\n\nOne EMS: ICONICS GENESIS reads the PLC, a DCM 9000 brings in 12 energy meters and 6 DDCs. 18 devices fit a 25-device licence.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Nhà máy FDI Nhật thường có 2 hệ dữ liệu tách rời: PLC MELSEC và biến tần FR trên dây chuyền, BMS riêng cho văn phòng và HVAC. Khi công ty mẹ hỏi kWh trên mỗi sản phẩm, hai đội lại ghép Excel bằng tay.\n\nCách làm DHP đề xuất: giữ nguyên điều khiển, thêm một tầng EMS.\n1. Nhánh sản xuất: PLC MELSEC vẫn điều khiển, biến tần FR báo Hz, kW, kWh, lỗi. ICONICS GENESIS đọc dữ liệu từ PLC, không chạm vào logic dây chuyền.\n2. Nhánh tòa nhà: DCM 9000 Niagara 4 nối 12 đồng hồ điện Modbus RTU và 6 DDC DCM-8446 trên BACnet MS/TP. 18 thiết bị, vừa license DCM-9025 (25 thiết bị, 1.250 điểm).\n3. GENESIS gom cả hai: dashboard năng lượng, cảnh báo, FDD, báo cáo carbon.\n\nTừ 1/1/2026, Luật 77/2025/QH15 yêu cầu cơ sở sử dụng năng lượng trọng điểm có đo đếm đạt chuẩn và kế hoạch năm, 5 năm. Một EMS chung giúp số liệu khớp với hóa đơn điện.\n\nSơ đồ nguyên lý đầy đủ: https://elvconsultant.com/blog/bms/2026-11-30-ems-nha-may-fdi-nhat-iconics-melsec-fr.html\n\nGửi mặt bằng và danh sách tủ điện, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #EMS #MitsubishiElectric #Niagara4 #NhaMayFDI"
+ },
+ {
   "date": "2026-11-29",
   "slug": "niagara-4-co-can-license-client",
   "title_vi": "Niagara 4 có cần license client?",
