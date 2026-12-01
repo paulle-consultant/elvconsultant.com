@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-01",
+  "slug": "gw-112-dcm-8446-ddc-ip-bacnet-router",
+  "title_vi": "GW-112 biến DCM-8446 thành DDC IP",
+  "title_en": "GW-112 turns DCM-8446 into IP DDC",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-01-gw-112-dcm-8446-ddc-ip-bacnet-router.html",
+  "x_post": "A DCM-8446 is a 22-point RS-485 DDC. Add a GW-112 and it joins the IP network.\n\n• Ethernet: BACnet/IP or Modbus TCP\n• COM1: Modbus master for 4 devices\n• COM2: BACnet router or Modbus bridge, 32 devices\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "DCM-8446 là DDC 22 điểm trên RS-485. Phòng máy xa tủ trung tâm thì mọi điểm phải đi chung một trục RS-485 dài, polling chậm, đứt dây là mất cả trục.\n\nGắn module GW-112 vào khe trái, bộ DDC thành thiết bị IP:\n1. Ethernet 10/100: BACnet/IP hoặc Modbus TCP lên mạng BMS, cùng mạng với DCM 9000 Niagara 4.\n2. COM1: Modbus master cho tối đa 4 thiết bị dòng 8446. Thêm 4 remote IO 8 điểm, một bộ DDC quản lý 54 điểm ngay trong phòng máy.\n3. COM2: BACnet router hoặc Modbus bridge cho tối đa 32 thiết bị, ví dụ trục MS/TP của DDC FCU, VAV có sẵn khi cải tạo.\n\nLưu ý thiết kế: thiết bị sau router vẫn tính vào license Niagara, mỗi trục MS/TP cần network number riêng, và một trục chỉ chạy một giao thức.\n\nSơ đồ nguyên lý đầy đủ: https://elvconsultant.com/blog/bms/2026-12-01-gw-112-dcm-8446-ddc-ip-bacnet-router.html\n\nGửi mặt bằng phòng máy và danh sách thiết bị, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #Niagara4 #BACnet"
+ },
+ {
   "date": "2026-11-30",
   "slug": "ems-nha-may-fdi-nhat-iconics-melsec-fr",
   "title_vi": "EMS cho nhà máy FDI Nhật Bản",

@@ -213,7 +213,8 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "GW-112 biến DCM-8446 thành DDC IP: Modbus bridge và BACnet router 32 thiết bị",
-   "status": "planned"
+   "status": "published",
+   "slug": "gw-112-dcm-8446-ddc-ip-bacnet-router"
   },
   {
    "date": "2026-12-02",
