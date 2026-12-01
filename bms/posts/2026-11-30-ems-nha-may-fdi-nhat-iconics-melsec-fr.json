@@ -1,0 +1,111 @@
+{
+ "date": "2026-11-30",
+ "slug": "ems-nha-may-fdi-nhat-iconics-melsec-fr",
+ "pillar_vi": "Giải pháp theo phân khúc",
+ "pillar_en": "Solutions by segment",
+ "title_vi": "EMS cho nhà máy FDI Nhật Bản",
+ "title_en": "EMS for Japanese FDI factories",
+ "lead_vi": "Nhà máy vốn Nhật thường đã có PLC MELSEC và biến tần FR trên dây chuyền, còn khối văn phòng và HVAC chạy BMS riêng. ICONICS GENESIS gom hai nhánh này về một hệ quản lý năng lượng, đọc được kWh theo xưởng, theo máy và theo sản phẩm.",
+ "lead_en": "Japanese-owned factories usually already run MELSEC PLCs and FR inverters on the line, while offices and HVAC sit on a separate BMS. ICONICS GENESIS pulls both branches into one energy management system that reports kWh per workshop, per machine and per unit produced.",
+ "tags": [
+  "ICONICS GENESIS",
+  "EMS",
+  "MELSEC",
+  "Biến tần FR",
+  "DCM 9000",
+  "Niagara 4",
+  "Nhà máy FDI",
+  "Luật 77/2025"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1720036236694-d0a231c52563?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Xưởng sản xuất với dãy máy móc trong ánh sáng tối",
+  "credit": "Shavr IK",
+  "credit_url": "https://unsplash.com/photos/a-factory-filled-with-lots-of-machines-and-machinery-tJh73V0Jzw0"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 600\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý EMS nhà máy: ICONICS GENESIS trên cùng, nhánh sản xuất PLC MELSEC với biến tần FR và đồng hồ lưu lượng, nhánh tòa nhà DCM 9000 Niagara 4 với đồng hồ điện Modbus và DDC DCM-8446\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M240 126V230M720 126V230\"/>\n<path class=\"ln\" d=\"M120 326V420M600 326V420M835 326V420\"/>\n<path class=\"fw\" d=\"M355 326V420\"/>\n<text class=\"k\" x=\"20\" y=\"30\">ENTERPRISE LEVEL · EMS</text>\n<rect class=\"b\" x=\"20\" y=\"40\" width=\"920\" height=\"86\"/><text class=\"t\" x=\"34\" y=\"68\">ICONICS GENESIS · EMS server</text><text class=\"s\" x=\"34\" y=\"92\">kWh per unit · dashboard · alarm · FDD · carbon report</text><text class=\"s\" x=\"34\" y=\"112\">One data model for production utilities and building HVAC</text>\n<text class=\"k\" x=\"20\" y=\"220\">AUTOMATION LEVEL</text>\n<rect class=\"b\" x=\"20\" y=\"230\" width=\"440\" height=\"96\"/><text class=\"t\" x=\"34\" y=\"258\">PLC MELSEC · production utilities</text><text class=\"s\" x=\"34\" y=\"282\">Air compressors, process chilled water, pumps</text><text class=\"s\" x=\"34\" y=\"304\">Production logic stays in the PLC</text>\n<rect class=\"b\" x=\"500\" y=\"230\" width=\"440\" height=\"96\"/><text class=\"t\" x=\"514\" y=\"258\">DCM 9000 · Niagara 4.13+</text><text class=\"s\" x=\"514\" y=\"282\">Licence DCM-9025: 25 devices / 1,250 points</text><text class=\"s\" x=\"514\" y=\"304\">2× isolated RS-485 · 2× 10/100/1000 Ethernet</text>\n<text class=\"k\" x=\"20\" y=\"410\">FIELD LEVEL</text>\n<rect class=\"b2\" x=\"20\" y=\"420\" width=\"200\" height=\"80\"/><text class=\"t\" x=\"32\" y=\"446\">Inverter FR</text><text class=\"s\" x=\"32\" y=\"470\">Fans, pumps, compressor</text><text class=\"s\" x=\"32\" y=\"488\">Hz · kW · kWh · fault</text>\n<rect class=\"b2\" x=\"250\" y=\"420\" width=\"210\" height=\"80\"/><text class=\"t\" x=\"262\" y=\"446\">Flow / pressure</text><text class=\"s\" x=\"262\" y=\"470\">Compressed air, water</text><text class=\"s\" x=\"262\" y=\"488\">Analog transmitters</text>\n<rect class=\"b2\" x=\"500\" y=\"420\" width=\"200\" height=\"80\"/><text class=\"t\" x=\"512\" y=\"446\">Energy meters ×12</text><text class=\"s\" x=\"512\" y=\"470\">MDB, DB per workshop</text><text class=\"s\" x=\"512\" y=\"488\">kW · kWh · PF</text>\n<rect class=\"b2\" x=\"730\" y=\"420\" width=\"210\" height=\"80\"/><text class=\"t\" x=\"742\" y=\"446\">DCM-8446 ×6</text><text class=\"s\" x=\"742\" y=\"470\">AHU, FCU office, exhaust</text><text class=\"s\" x=\"742\" y=\"488\">22 points each</text>\n<rect x=\"172\" y=\"163\" width=\"136\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"240\" y=\"177\" text-anchor=\"middle\">Mitsubishi FA link</text>\n<rect x=\"628\" y=\"163\" width=\"185\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"720\" y=\"177\" text-anchor=\"middle\">BACnet/IP · open protocol</text>\n<rect x=\"42\" y=\"361\" width=\"157\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"120\" y=\"375\" text-anchor=\"middle\">RS-485 / network card</text>\n<rect x=\"287\" y=\"361\" width=\"136\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"355\" y=\"375\" text-anchor=\"middle\">4–20 mA hard-wired</text>\n<rect x=\"560\" y=\"361\" width=\"80\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"600\" y=\"375\" text-anchor=\"middle\">Modbus RTU</text>\n<rect x=\"788\" y=\"361\" width=\"94\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"835\" y=\"375\" text-anchor=\"middle\">BACnet MS/TP</text>\n<text class=\"k\" x=\"20\" y=\"550\">DCM-9025: 18 DEVICES · 6 × 22 = 132 DDC POINTS + 12 METERS · ONE EMS</text>\n</svg>",
+  "caption_vi": "SĐNL EMS nhà máy: nhánh sản xuất (PLC MELSEC, biến tần FR, cảm biến lưu lượng và áp suất) và nhánh tòa nhà (DCM 9000 Niagara 4, 12 đồng hồ điện Modbus RTU, 6 DDC DCM-8446 trên BACnet MS/TP) cùng đưa dữ liệu lên ICONICS GENESIS. Thông số Diamond Controls theo catalog Mitsubishi Electric Asia.",
+  "caption_en": "Factory EMS schematic: the production branch (MELSEC PLC, FR inverters, flow and pressure transmitters) and the building branch (DCM 9000 on Niagara 4, 12 Modbus RTU energy meters, 6 DCM-8446 DDCs on BACnet MS/TP) both feed ICONICS GENESIS. Diamond Controls ratings per the Mitsubishi Electric Asia catalogue."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Một nhà máy FDI Nhật điển hình có hai thế giới dữ liệu. Dây chuyền, máy nén khí, bơm và chiller công nghệ chạy trên PLC MELSEC, biến tần FR do đội bảo trì sản xuất quản lý. Văn phòng, AHU, FCU và quạt hút thuộc BMS do đội cơ điện tòa nhà phụ trách.</p><p>Khi công ty mẹ ở Nhật yêu cầu báo cáo kWh trên mỗi sản phẩm và lượng phát thải hàng tháng, hai đội xuất Excel từ hai hệ khác nhau rồi ghép tay. Từ 1/1/2026, Luật 77/2025/QH15 sửa đổi Luật sử dụng năng lượng tiết kiệm có hiệu lực, cơ sở sử dụng năng lượng trọng điểm phải có đo đếm đạt chuẩn, cân bằng năng lượng và kế hoạch hằng năm, 5 năm. Ghép tay không còn đủ.</p>",
+   "en": "<p>A typical Japanese FDI plant has two data worlds. The line, air compressors, pumps and process chillers run on MELSEC PLCs and FR inverters owned by production maintenance. Offices, AHUs, FCUs and exhaust fans belong to the BMS run by the facilities team.</p><p>When the parent company in Japan asks for kWh per unit and monthly emissions, both teams export spreadsheets from two systems and merge them by hand. Since 1 January 2026, Law 77/2025/QH15 amending the energy efficiency law is in force: designated energy users must keep compliant metering, an energy balance and annual and 5-year plans. Manual merging no longer holds up.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Giữ nguyên điều khiển ở nơi nó đang chạy tốt, chỉ thêm một tầng EMS phía trên:</p><ul><li><strong>Nhánh sản xuất:</strong> PLC MELSEC tiếp tục điều khiển. Biến tần FR báo tần số, công suất, điện năng và lỗi về PLC. ICONICS GENESIS đọc dữ liệu từ PLC qua kết nối dành cho thiết bị FA Mitsubishi Electric, không chen vào logic sản xuất.</li><li><strong>Nhánh tòa nhà:</strong> DCM 9000 chạy Niagara 4.13+ làm controller. 12 đồng hồ điện tủ MDB và tủ DB từng xưởng nối Modbus RTU vào một cổng RS-485, 6 DDC DCM-8446 cho AHU, FCU văn phòng và quạt hút nối BACnet MS/TP vào cổng còn lại. DCM 9000 đưa dữ liệu lên GENESIS qua BACnet/IP.</li><li><strong>Tầng EMS:</strong> GENESIS lo dashboard năng lượng, cảnh báo, chẩn đoán lỗi (FDD) và báo cáo carbon trên một mô hình dữ liệu chung.</li></ul>",
+   "en": "<p>Leave control where it already works and add one EMS layer on top:</p><ul><li><strong>Production branch:</strong> the MELSEC PLC keeps control. FR inverters report frequency, power, energy and faults to the PLC. ICONICS GENESIS reads the PLC through its Mitsubishi Electric FA connectivity and never touches production logic.</li><li><strong>Building branch:</strong> a DCM 9000 on Niagara 4.13+ is the controller. 12 energy meters in the MDB and workshop DBs sit on Modbus RTU on one RS-485 port; 6 DCM-8446 DDCs for AHUs, office FCUs and exhaust fans sit on BACnet MS/TP on the other. The DCM 9000 publishes to GENESIS over BACnet/IP.</li><li><strong>EMS layer:</strong> GENESIS handles energy dashboards, alarms, fault detection and diagnostics (FDD) and carbon reporting on one data model.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Dung lượng license:</strong> nhánh tòa nhà có 18 thiết bị. Điểm DDC là 6 × 22 = 132, cộng điểm đo của 12 đồng hồ. License DCM-9025 cho 25 thiết bị và 1.250 điểm là đủ, còn chỗ cho 7 thiết bị nữa.</li><li><strong>Tách mạng:</strong> DCM 9000 có 2 cổng Ethernet 10/100/1000. Một cổng vào VLAN BMS, một cổng vào mạng EMS. Mạng OT của dây chuyền giữ riêng, GENESIS chỉ đọc qua tường lửa.</li><li><strong>Hai cổng RS-485 cách ly:</strong> không trộn Modbus RTU và BACnet MS/TP trên cùng một trục. Mỗi trục có cấu hình bias và termination riêng.</li><li><strong>Đo đúng chỗ:</strong> kWh của biến tần FR cho biết tải từng động cơ, nhưng hóa đơn phải khớp đồng hồ tủ điện. Đặt đồng hồ ở MDB và đầu mỗi xưởng, dùng số biến tần để phân bổ.</li><li><strong>Tín hiệu analog:</strong> lưu lượng khí nén và áp suất nước đi 4–20 mA về module analog của PLC, rồi lên GENESIS cùng đường với dữ liệu biến tần.</li></ul>",
+   "en": "<ul><li><strong>Licence sizing:</strong> the building branch has 18 devices. DDC points are 6 × 22 = 132, plus the meter points. A DCM-9025 licence for 25 devices and 1,250 points covers it with room for 7 more devices.</li><li><strong>Network split:</strong> the DCM 9000 has 2 × 10/100/1000 Ethernet. One port goes to the BMS VLAN, the other to the EMS network. The line's OT network stays separate; GENESIS reads through a firewall.</li><li><strong>Two isolated RS-485 ports:</strong> never mix Modbus RTU and BACnet MS/TP on one trunk. Each trunk gets its own bias and termination settings.</li><li><strong>Meter at the right point:</strong> FR inverter kWh shows each motor's load, but the utility bill has to match the switchboard meter. Put meters at the MDB and each workshop incomer, then use inverter data to allocate.</li><li><strong>Analog signals:</strong> compressed air flow and water pressure run 4–20 mA into PLC analog modules and reach GENESIS on the same path as inverter data.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<ul><li>Nhà máy điện tử, linh kiện ô tô, chế biến thực phẩm vốn Nhật đã chuẩn hóa MELSEC và biến tần FR trên dây chuyền.</li><li>Nhà máy thuộc diện cơ sở sử dụng năng lượng trọng điểm cần số liệu cho kế hoạch năm và kiểm toán năng lượng.</li><li>Khối văn phòng nhà máy từ 2.500 m² trở lên thuộc phạm vi QCVN 09:2017/BXD.</li><li>Dự án mở rộng: thêm xưởng mới chỉ cần thêm đồng hồ và DDC trên trục sẵn có, không đổi kiến trúc.</li></ul><p>Theo Mitsubishi Electric Việt Nam, quản lý tập trung có thể giảm tiêu thụ năng lượng đến 30%. Con số thực tế của từng nhà máy phụ thuộc baseline đo được trong 3 tháng đầu.</p>",
+   "en": "<ul><li>Japanese-owned electronics, auto parts and food plants that already standardise on MELSEC and FR inverters.</li><li>Plants classed as designated energy users that need data for annual plans and energy audits.</li><li>Factory office blocks of 2,500 m² and above, within the scope of QCVN 09:2017/BXD.</li><li>Expansions: a new workshop only adds meters and DDCs on the existing trunks, the architecture stays.</li></ul><p>Mitsubishi Electric Vietnam states centralised management can cut energy use by up to 30%. Each plant's real figure depends on the baseline measured in the first 3 months.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Phân công dữ liệu giữa hai nhánh",
+  "caption_en": "Data split between the two branches",
+  "head": [
+   "Nguồn / Source",
+   "Thiết bị / Device",
+   "Giao thức / Protocol",
+   "Lên GENESIS / To GENESIS"
+  ],
+  "rows": [
+   [
+    "Động cơ quạt, bơm, máy nén / Motors",
+    "Biến tần FR / FR inverter",
+    "RS-485 hoặc card mạng / or network card",
+    "Qua PLC MELSEC / via PLC"
+   ],
+   [
+    "Lưu lượng, áp suất / Flow, pressure",
+    "Cảm biến / Transmitter",
+    "4–20 mA",
+    "Qua PLC MELSEC / via PLC"
+   ],
+   [
+    "Điện năng tủ điện / Switchboard kWh",
+    "12 đồng hồ / 12 meters",
+    "Modbus RTU",
+    "Qua DCM 9000 / via DCM 9000"
+   ],
+   [
+    "AHU, FCU, quạt hút / HVAC",
+    "6 × DCM-8446",
+    "BACnet MS/TP",
+    "Qua DCM 9000, BACnet/IP"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (2023) and DCM-8044/DCM-8044-D with IO Modules (2024)"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric, GENESIS64 open connectivity",
+   "url": "https://us.mitsubishielectric.com/fa/en/products/visualization/iconics-suite/genesis64/functions/connectivity"
+  },
+  {
+   "title": "LuatVietnam, Law 77/2025/QH15 amending the Law on Economical and Efficient Use of Energy"
+  }
+ ],
+ "x_post": "Japanese FDI plant, two data worlds: MELSEC PLCs and FR inverters on the line, a BMS for HVAC.\n\nOne EMS: ICONICS GENESIS reads the PLC, a DCM 9000 brings in 12 energy meters and 6 DDCs. 18 devices fit a 25-device licence.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "Nhà máy FDI Nhật thường có 2 hệ dữ liệu tách rời: PLC MELSEC và biến tần FR trên dây chuyền, BMS riêng cho văn phòng và HVAC. Khi công ty mẹ hỏi kWh trên mỗi sản phẩm, hai đội lại ghép Excel bằng tay.\n\nCách làm DHP đề xuất: giữ nguyên điều khiển, thêm một tầng EMS.\n1. Nhánh sản xuất: PLC MELSEC vẫn điều khiển, biến tần FR báo Hz, kW, kWh, lỗi. ICONICS GENESIS đọc dữ liệu từ PLC, không chạm vào logic dây chuyền.\n2. Nhánh tòa nhà: DCM 9000 Niagara 4 nối 12 đồng hồ điện Modbus RTU và 6 DDC DCM-8446 trên BACnet MS/TP. 18 thiết bị, vừa license DCM-9025 (25 thiết bị, 1.250 điểm).\n3. GENESIS gom cả hai: dashboard năng lượng, cảnh báo, FDD, báo cáo carbon.\n\nTừ 1/1/2026, Luật 77/2025/QH15 yêu cầu cơ sở sử dụng năng lượng trọng điểm có đo đếm đạt chuẩn và kế hoạch năm, 5 năm. Một EMS chung giúp số liệu khớp với hóa đơn điện.\n\nSơ đồ nguyên lý đầy đủ: https://elvconsultant.com/blog/bms/2026-11-30-ems-nha-may-fdi-nhat-iconics-melsec-fr.html\n\nGửi mặt bằng và danh sách tủ điện, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #EMS #MitsubishiElectric #Niagara4 #NhaMayFDI"
+}
