@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELV/ICT/AV Weekly W49/2026 — Cisco AgenticOps · Axis OS 13 · Schneider EcoCare · Vietnam Submarine Cable · Crestron Displays | Paul Le Consultant</title>
+  <meta name="description" content="Bản tin ELV/ICT/AV tuần 49/2026: Cisco AgenticOps AI network defense, Axis OS 13 cybersecurity, Schneider EcoCare BMS, Vietnam submarine fiber cable, Crestron State of Displays 2026.">
+  <meta name="keywords" content="ELV news 2026, ICT AV Vietnam, Cisco AgenticOps, Axis OS 13, Schneider EcoCare BMS, Vietnam submarine cable, Crestron displays 2026, smart building Vietnam">
+  <meta name="author" content="Paul Le Consultant">
+  <link rel="canonical" href="https://elvconsultant.com/blog/2026-12-01-elv-ict-av-weekly.html">
+  <meta property="og:title" content="ELV/ICT/AV Weekly W49/2026 — Cisco · Axis · Schneider · Vietnam · Crestron">
+  <meta property="og:description" content="5 tin nổi bật tuần 49/2026: Cisco AgenticOps, Axis OS 13, Schneider EcoCare BMS, Vietnam submarine cable, Crestron Displays.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1780729995785-7ebf683662f9?w=1200&h=630&q=85&auto=format&fit=crop">
+  <meta property="og:type" content="article">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:#07111F;
+      --card-bg:#101E30;
+      --card-border:#1E3550;
+      --cyan:#00C8E0;
+      --cyan-dim:rgba(0,200,224,0.10);
+      --cyan-glow:rgba(0,200,224,0.28);
+      --silver:#A0B4C8;
+      --white:#F0F4F8;
+      --steel:#4A6280;
+      --navy:#1B2A4A;
+      --navy-deep:#0D1B35;
+      --grid-line:rgba(0,200,224,0.08);
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;line-height:1.6;}
+
+    /* GRID BG */
+    .grid-bg{
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+      background-size:48px 48px;pointer-events:none;z-index:0;
+    }
+
+    /* NAV */
+    nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(7,17,31,0.96);border-bottom:1px solid var(--card-border);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;
+    }
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .logo-text{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;}
+    .logo-sub{font-size:9px;color:var(--cyan);letter-spacing:2px;font-weight:400;display:block;margin-top:-2px;}
+    .nav-links{display:flex;gap:1.5rem;list-style:none;}
+    .nav-links a{color:var(--silver);font-size:13px;font-weight:500;text-decoration:none;letter-spacing:0.5px;transition:color 0.2s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--cyan);}
+    .nav-cta{background:transparent;border:1px solid var(--cyan);color:var(--cyan);padding:7px 18px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;transition:all 0.2s;text-decoration:none;}
+    .nav-cta:hover{background:var(--cyan);color:var(--bg);}
+
+    /* LANG BAR */
+    .lang-bar{
+      position:relative;z-index:10;background:var(--navy-deep);border-bottom:1px solid var(--card-border);
+      padding:0.6rem 2rem;display:flex;align-items:center;gap:1rem;
+    }
+    .lang-label{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--steel);}
+    .lang-btn{
+      font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;
+      padding:4px 14px;border-radius:3px;border:1px solid var(--card-border);
+      background:transparent;color:var(--silver);cursor:pointer;transition:all 0.2s;
+    }
+    .lang-btn.active{background:var(--cyan);color:var(--bg);border-color:var(--cyan);}
+    .lang-btn:hover:not(.active){border-color:var(--cyan);color:var(--cyan);}
+
+    /* HERO */
+    .article-hero{
+      position:relative;z-index:1;height:460px;overflow:hidden;
+    }
+    .article-hero img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(0.55) saturate(1.2);
+    }
+    .article-hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,
+        rgba(7,17,31,0.2) 0%,
+        rgba(7,17,31,0.15) 40%,
+        rgba(7,17,31,0.75) 70%,
+        rgba(7,17,31,0.97) 100%
+      );
+    }
+    .article-hero-content{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:2.5rem 2rem 2rem;
+      max-width:900px;
+    }
+    .article-eyebrow{
+      display:flex;align-items:center;gap:12px;margin-bottom:0.75rem;
+    }
+    .eyebrow-line{width:28px;height:1px;background:var(--cyan);}
+    .eyebrow-text{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:3px;color:var(--cyan);}
+    .article-hero-content h1{
+      font-family:'Orbitron',monospace;font-size:clamp(1.3rem,3vw,2rem);font-weight:900;
+      color:var(--white);line-height:1.25;text-shadow:0 2px 20px rgba(0,0,0,0.6);
+      margin-bottom:0.75rem;
+    }
+    .article-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+    .meta-badge{
+      font-family:'Orbitron',monospace;font-size:8px;letter-spacing:1.5px;
+      padding:3px 10px;border-radius:3px;border:1px solid var(--cyan);
+      color:var(--cyan);background:rgba(0,200,224,0.08);
+    }
+    .meta-date{font-size:12px;color:var(--silver);}
+    .meta-author{font-size:12px;color:var(--steel);}
+
+    /* MAIN */
+    main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:3rem 2rem 4rem;}
+
+    /* INTRO */
+    .article-intro{
+      background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;
+      padding:1.75rem;margin-bottom:2.5rem;border-left:3px solid var(--cyan);
+    }
+    .article-intro p{font-size:14.5px;color:var(--silver);line-height:1.8;}
+
+    /* NEWS ITEMS */
+    .news-item{
+      background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;
+      padding:2rem;margin-bottom:1.75rem;position:relative;overflow:hidden;
+      transition:border-color 0.3s;
+    }
+    .news-item::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,var(--cyan),transparent);
+    }
+    .news-item:hover{border-color:rgba(0,200,224,0.35);}
+    .news-num{
+      position:absolute;top:1.5rem;right:1.75rem;
+      font-family:'Orbitron',monospace;font-size:36px;font-weight:900;
+      color:var(--cyan-dim);line-height:1;letter-spacing:-2px;
+    }
+    .news-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;}
+    .news-tag{
+      font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:1.5px;
+      padding:3px 10px;border-radius:3px;border:1px solid rgba(0,200,224,0.3);
+      color:var(--cyan);background:rgba(0,200,224,0.06);
+    }
+    .news-tag.brand{border-color:var(--cyan);background:rgba(0,200,224,0.12);}
+    .news-title-vi{font-size:16.5px;font-weight:700;color:var(--white);line-height:1.4;margin-bottom:0.5rem;}
+    .news-title-en{font-size:14px;font-weight:500;color:var(--cyan);line-height:1.4;margin-bottom:1.25rem;font-style:italic;}
+    .news-body{font-size:13.5px;color:var(--silver);line-height:1.8;margin-bottom:1.25rem;}
+    .news-source{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:11px;color:var(--steel);text-decoration:none;
+      border-bottom:1px solid var(--card-border);padding-bottom:2px;
+      transition:color 0.2s,border-color 0.2s;
+    }
+    .news-source:hover{color:var(--cyan);border-color:var(--cyan);}
+
+    /* DIAGRAM / SCHEMATIC */
+    .diagram-box{
+      background:var(--navy-deep);border:1px solid var(--card-border);border-radius:6px;
+      padding:1.5rem;margin:1.5rem 0;overflow-x:auto;
+    }
+    .diagram-box .diagram-title{
+      font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;
+      color:var(--cyan);margin-bottom:1rem;
+    }
+    .diagram{font-family:'Courier New',monospace;font-size:11px;color:var(--silver);line-height:1.5;white-space:pre;}
+
+    /* WHY BOX */
+    .why-box{
+      background:rgba(0,200,224,0.05);border:1px solid rgba(0,200,224,0.2);
+      border-radius:6px;padding:1.25rem 1.5rem;margin-top:1.5rem;
+    }
+    .why-title{
+      font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;
+      color:var(--cyan);margin-bottom:0.5rem;display:flex;align-items:center;gap:8px;
+    }
+    .why-title::before{content:'▶';font-size:7px;}
+    .why-body{font-size:13px;color:var(--silver);line-height:1.75;}
+
+    /* CTA BOX */
+    .cta-box{
+      background:linear-gradient(135deg,var(--navy) 0%,var(--navy-deep) 100%);
+      border:1px solid var(--cyan-glow);border-radius:8px;
+      padding:2.5rem;text-align:center;margin-top:3rem;
+    }
+    .cta-box h3{
+      font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:900;
+      color:var(--white);margin-bottom:0.75rem;
+    }
+    .cta-box p{font-size:13.5px;color:var(--silver);line-height:1.7;margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto;}
+    .cta-btn{
+      display:inline-block;background:var(--cyan);color:var(--bg);
+      font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:2px;
+      padding:12px 32px;border-radius:4px;text-decoration:none;
+      transition:box-shadow 0.2s,transform 0.2s;
+    }
+    .cta-btn:hover{box-shadow:0 0 24px var(--cyan-glow);transform:translateY(-2px);}
+
+    /* FOOTER */
+    footer{
+      position:relative;z-index:1;border-top:1px solid var(--card-border);
+      background:var(--navy-deep);padding:2.5rem 2rem;margin-top:2rem;
+    }
+    .footer-inner{
+      max-width:860px;margin:0 auto;
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+    }
+    .footer-brand{font-family:'Orbitron',monospace;font-size:12px;color:var(--cyan);}
+    .footer-links{display:flex;gap:1.5rem;}
+    .footer-links a{font-size:12px;color:var(--steel);text-decoration:none;transition:color 0.2s;}
+    .footer-links a:hover{color:var(--cyan);}
+    .footer-copy{font-size:11px;color:var(--steel);width:100%;text-align:center;margin-top:1rem;}
+
+    /* BACK LINK */
+    .back-link{
+      display:inline-flex;align-items:center;gap:8px;
+      font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--steel);
+      text-decoration:none;margin-bottom:2rem;transition:color 0.2s;
+    }
+    .back-link:hover{color:var(--cyan);}
+
+    @media(max-width:768px){
+      nav{padding:0 1rem;}
+      .nav-links{display:none;}
+      .article-hero{height:320px;}
+      .article-hero-content h1{font-size:1.1rem;}
+      main{padding:2rem 1rem 3rem;}
+      .news-num{font-size:24px;}
+    }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2L25.2 8.5V21.5L14 28L2.8 21.5V8.5L14 2Z" fill="none" stroke="#00C8E0" stroke-width="1.5"/>
+      <text x="14" y="18" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="7" font-weight="700" fill="#00C8E0">PL</text>
+    </svg>
+    <div>
+      <span class="logo-text">PAUL LE CONSULTANT</span>
+      <span class="logo-sub">AV · ICT · ELV DESIGN DIRECTOR</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/" class="active">Blog</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <a href="/#contact" class="nav-cta">TƯ VẤN</a>
+</nav>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span class="lang-label">NGÔN NGỮ / LANGUAGE</span>
+  <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')">🇻🇳 VI</button>
+  <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇬🇧 EN</button>
+</div>
+
+<!-- HERO -->
+<div class="article-hero">
+  <img src="https://images.unsplash.com/photo-1780729995785-7ebf683662f9?w=1400&h=520&q=85&auto=format&fit=crop"
+       alt="Glowing blue abstract wave — ELV ICT AV Weekly W49 2026" loading="eager">
+  <div class="article-hero-overlay"></div>
+  <div class="article-hero-content">
+    <div class="article-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">BẢN TIN TUẦN · WEEKLY BULLETIN · W49/2026</span>
+    </div>
+    <h1>Cisco AgenticOps · Axis OS 13 · Schneider EcoCare BMS · Vietnam Submarine Cable · Crestron Displays 2026</h1>
+    <div class="article-meta">
+      <span class="meta-badge">ELV · ICT · AV</span>
+      <span class="meta-badge">W49 · 2026</span>
+      <span class="meta-date">THỨ BA · 01 THÁNG 12, 2026</span>
+      <span class="meta-author">Paul Le Consultant</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+  <a href="/blog/" class="back-link">← BLOG INDEX</a>
+
+  <!-- INTRO -->
+  <div class="article-intro">
+    <div class="vi-content">
+      <p>Tuần 49/2026 nổi bật với 5 tin từ nhà sản xuất và thị trường: Cisco mở rộng AgenticOps - AI tự vận hành và bảo vệ mạng quan trọng; Axis phát hành AXIS OS 13 với tăng cường cybersecurity cho camera IP; Schneider Electric ra mắt EcoCare cho BMS - dịch vụ giám sát AI liên tục cắt giảm 22% năng lượng; Việt Nam dẫn đầu dự án cáp quang ngầm biển mới bảo đảm kinh tế số; và Crestron phân tích xu hướng màn hình AV 2026 với LED direct-view, ultra-wide, AI content.</p>
+    </div>
+    <div class="en-content">
+      <p>Week 49/2026 highlights: Cisco expands AgenticOps with AI-driven network operations and defense; Axis releases AXIS OS 13 with major cybersecurity upgrades for IP cameras; Schneider Electric launches EcoCare for BMS delivering AI-driven continuous monitoring with 22% energy savings; Vietnam leads new submarine fiber optic cable project to secure its digital economy; and Crestron's State of Displays 2026 sets the roadmap for LED direct-view, ultra-wide, and AI content management in modern AV spaces.</p>
+    </div>
+  </div>
+
+  <!-- ═══ NEWS 1 — CISCO ═══ -->
+  <div class="news-item">
+    <div class="news-num">01</div>
+    <div class="news-tags">
+      <span class="news-tag brand">CISCO</span>
+      <span class="news-tag">ICT NETWORKING</span>
+      <span class="news-tag">AI SECURITY</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Cisco AgenticOps: AI Tự Vận Hành và Bảo Vệ Hạ Tầng Mạng Quan Trọng</div>
+      <div class="news-title-en">Cisco Expands AgenticOps — AI Agents Operating &amp; Defending Critical IT Infrastructure</div>
+      <div class="news-body">
+        Cisco mở rộng nền tảng AgenticOps trên toàn bộ danh mục sản phẩm, cho phép các AI agent tự động vận hành, giám sát và bảo vệ hạ tầng mạng quan trọng mà không cần can thiệp thủ công liên tục. Song song đó, Cisco tái định nghĩa bảo mật cho kỷ nguyên Agentic với AI Defense mở rộng và AI-Aware SASE, kết hợp phân tích hành vi mạng thời gian thực với Zero Trust enforcement.
+        <br><br>
+        AI-Aware SASE tích hợp khả năng nhận diện traffic từ AI workloads, phân loại rủi ro và tự động điều chỉnh chính sách bảo mật theo ngữ cảnh. AgenticOps hoạt động như một "command center" AI, điều phối toàn bộ stack từ campus đến WAN đến data center.
+      </div>
+      <a href="https://newsroom.cisco.com/content/r/newsroom/en/us/a/y2026/m02/cisco-expands-agenticops-innovations-across-portfolio.html" class="news-source" target="_blank" rel="noopener">↗ Cisco Newsroom — AgenticOps Expansion 2026</a>
+    </div>
+    <div class="en-content">
+      <div class="news-title-vi">Cisco AgenticOps: AI Autonomous Network Operations &amp; Defense</div>
+      <div class="news-title-en">Cisco Expands AgenticOps — AI Agents Operating &amp; Defending Critical IT Infrastructure</div>
+      <div class="news-body">
+        Cisco expands AgenticOps across its full portfolio, enabling AI agents to autonomously operate, monitor, and defend critical IT infrastructure without constant manual intervention. Simultaneously, Cisco redefines security for the Agentic Era with expanded AI Defense and AI-Aware SASE, combining real-time network behavior analysis with Zero Trust enforcement.
+        <br><br>
+        AI-Aware SASE integrates recognition of AI workload traffic, risk classification, and automatic context-driven policy adjustment. AgenticOps acts as an AI "command center" coordinating the entire stack from campus edge to WAN to data center.
+      </div>
+      <a href="https://newsroom.cisco.com/content/r/newsroom/en/us/a/y2026/m02/cisco-expands-agenticops-innovations-across-portfolio.html" class="news-source" target="_blank" rel="noopener">↗ Cisco Newsroom — AgenticOps Expansion 2026</a>
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — CISCO AGENTICOPS ARCHITECTURE</div>
+      <div class="diagram">
+┌─────────────────────────────────────────────────────────────┐
+│              CISCO AGENTICOPS PLATFORM                      │
+│  ┌────────────────────────────────────────────────────┐    │
+│  │  AI COMMAND CENTER (Orchestration Layer)           │    │
+│  │  • Network Intent Analysis  • Policy Enforcement  │    │
+│  │  • Anomaly Detection        • Auto-Remediation    │    │
+│  └───────────┬────────────┬──────────────┬───────────┘    │
+│              │            │              │                   │
+│  ┌───────────▼──┐  ┌──────▼─────┐  ┌───▼────────────┐    │
+│  │ CAMPUS EDGE  │  │  WAN / SASE │  │  DATA CENTER   │    │
+│  │ • Catalyst   │  │ • AI-Aware  │  │  • Nexus AI    │    │
+│  │ • Meraki AI  │  │   SASE      │  │  • DC Defense  │    │
+│  │ • Aironet    │  │ • Zero Trust│  │  • AgentOps    │    │
+│  └──────────────┘  └────────────┘  └────────────────┘    │
+│                                                             │
+│  ┌────────────────────────────────────────────────────┐    │
+│  │  AI DEFENSE LAYER                                  │    │
+│  │  Behavioral Analytics → Risk Score → Auto-Block   │    │
+│  └────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘</div>
+    </div>
+
+    <div class="why-box">
+      <div class="why-title vi-content">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN ELV/ICT VIỆT NAM</div>
+      <div class="why-title en-content">WHY IT MATTERS FOR ELV/ICT PROJECTS IN VIETNAM</div>
+      <div class="why-body vi-content">
+        Cisco vẫn là backbone network cho hầu hết dự án hạng A tại Việt Nam: sân bay, bệnh viện, resort 5 sao, campus đại học. AgenticOps đánh dấu bước chuyển từ network management thủ công sang AI-autonomous, và AI-Aware SASE sẽ là tiêu chuẩn mới cho thiết kế network security từ 2027 trở đi. Các chuyên gia ICT/ELV cần cập nhật RFP và BoQ để bao gồm khả năng AI network operations thay vì chỉ specify hardware specs thông thường.
+      </div>
+      <div class="why-body en-content">
+        Cisco remains the network backbone for most Grade A projects in Vietnam: airports, hospitals, 5-star resorts, university campuses. AgenticOps marks the shift from manual network management to AI-autonomous operations, and AI-Aware SASE will be the new standard for network security design from 2027 onwards. ICT/ELV consultants should update RFPs and BoQs to include AI network operations capabilities rather than just conventional hardware specifications.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NEWS 2 — AXIS ═══ -->
+  <div class="news-item">
+    <div class="news-num">02</div>
+    <div class="news-tags">
+      <span class="news-tag brand">AXIS</span>
+      <span class="news-tag">SECURITY</span>
+      <span class="news-tag">CCTV / IP CAMERA</span>
+      <span class="news-tag">CYBERSECURITY</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Axis OS 13: Tăng Cường Cybersecurity &amp; Tích Hợp Hệ Sinh Thái VMS</div>
+      <div class="news-title-en">Axis Communications Releases AXIS OS 13 — Major Cybersecurity &amp; Integration Upgrade</div>
+      <div class="news-body">
+        Axis Communications phát hành AXIS OS 13 vào tháng 11/2026, đây là phiên bản firmware lớn nhất trong vài năm qua với những thay đổi breaking changes cho developer. AXIS OS 13 mang đến tăng cường cybersecurity đáng kể: hỗ trợ Zero Trust framework, cải tiến xác thực thiết bị, hardened TLS configuration, và secure boot cho toàn bộ dòng camera IP Axis.
+        <br><br>
+        Về tích hợp, VAPIX API được nâng cấp toàn diện cho phép kết nối sâu hơn với Milestone, Genetec, Bosch BVMS, và các VMS platform hàng đầu. AXIS Camera Application Platform (ACAP) cũng được nâng cấp để hỗ trợ AI edge application thế hệ mới dựa trên ARTPEC-9 chip.
+      </div>
+      <a href="https://securitymea.com/2026/11/06/axis-communications-unveils-axis-os-13-with-enhanced-security/" class="news-source" target="_blank" rel="noopener">↗ Security MEA — Axis OS 13 (Nov 2026)</a>
+    </div>
+    <div class="en-content">
+      <div class="news-title-vi">Axis OS 13: Cybersecurity &amp; VMS Ecosystem Integration Upgrade</div>
+      <div class="news-title-en">Axis Communications Releases AXIS OS 13 — Major Cybersecurity &amp; Integration Upgrade</div>
+      <div class="news-body">
+        Axis Communications released AXIS OS 13 in November 2026 — the largest firmware update in several years, with breaking changes for developers. AXIS OS 13 delivers significant cybersecurity enhancements: Zero Trust framework support, improved device authentication, hardened TLS configuration, and secure boot across the entire Axis IP camera lineup.
+        <br><br>
+        On integration, VAPIX API has been comprehensively upgraded for deeper connectivity with Milestone, Genetec, Bosch BVMS, and leading VMS platforms. The Axis Camera Application Platform (ACAP) is also upgraded to support next-generation AI edge applications built on the ARTPEC-9 chip.
+      </div>
+      <a href="https://securitymea.com/2026/11/06/axis-communications-unveils-axis-os-13-with-enhanced-security/" class="news-source" target="_blank" rel="noopener">↗ Security MEA — Axis OS 13 (Nov 2026)</a>
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — AXIS OS 13 SECURITY &amp; INTEGRATION STACK</div>
+      <div class="diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    AXIS OS 13 FRAMEWORK                     │
+│                                                             │
+│  CYBERSECURITY LAYER                                        │
+│  ┌──────────────┐ ┌────────────────┐ ┌──────────────────┐ │
+│  │  Zero Trust  │ │  Secure Boot   │ │  Hardened TLS    │ │
+│  │  Framework   │ │  ARTPEC-9      │ │  Mutual Auth     │ │
+│  └──────────────┘ └────────────────┘ └──────────────────┘ │
+│                                                             │
+│  INTEGRATION / API LAYER (VAPIX v4+)                       │
+│  ┌────────────┐ ┌────────────┐ ┌───────────┐ ┌─────────┐ │
+│  │ Milestone  │ │  Genetec   │ │ Bosch BVMS│ │ Lenel   │ │
+│  │ XProtect   │ │  Security  │ │           │ │ IndigoV │ │
+│  └────────────┘ └────────────┘ └───────────┘ └─────────┘ │
+│                                                             │
+│  EDGE AI (ACAP v5 / ARTPEC-9)                              │
+│  ┌────────────────────────────────────────────────────┐    │
+│  │  Object Detection · Behavior Analytics · LPR       │    │
+│  │  Cross-Line · Crowd Density · Anomaly Detection    │    │
+│  └────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘</div>
+    </div>
+
+    <div class="why-box">
+      <div class="why-title vi-content">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN SECURITY TẠI VIỆT NAM</div>
+      <div class="why-title en-content">WHY IT MATTERS FOR SECURITY PROJECTS IN VIETNAM</div>
+      <div class="why-body vi-content">
+        Axis là một trong những thương hiệu camera IP premium phổ biến nhất trong các dự án bệnh viện, sân bay, khách sạn 5 sao tại Việt Nam. AXIS OS 13 cần được cập nhật cho toàn bộ thiết bị Axis đang hoạt động để đáp ứng tiêu chuẩn an ninh mạng mới của Nghị định 13/2023 về bảo vệ dữ liệu cá nhân. Khi design hệ thống mới, cần specify OS 13+ và VAPIX v4 trong RFP để đảm bảo tương thích với VMS thế hệ mới.
+      </div>
+      <div class="why-body en-content">
+        Axis is one of the most popular premium IP camera brands for hospitals, airports, and 5-star hotels in Vietnam. AXIS OS 13 should be updated across all deployed Axis devices to meet new network security standards under Decree 13/2023 on personal data protection. When designing new systems, specify OS 13+ and VAPIX v4 in RFPs to ensure compatibility with next-generation VMS platforms.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NEWS 3 — SCHNEIDER ELECTRIC ═══ -->
+  <div class="news-item">
+    <div class="news-num">03</div>
+    <div class="news-tags">
+      <span class="news-tag brand">SCHNEIDER ELECTRIC</span>
+      <span class="news-tag">BMS</span>
+      <span class="news-tag">SMART BUILDING</span>
+      <span class="news-tag">AI</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Schneider Electric EcoCare cho BMS: AI Giám Sát Liên Tục, Tiết Kiệm 22% Năng Lượng</div>
+      <div class="news-title-en">Schneider Electric Launches EcoCare for BMS — AI-Driven Continuous Monitoring, 22% Energy Savings</div>
+      <div class="news-body">
+        Schneider Electric ra mắt EcoCare for BMS, dịch vụ BMS-as-a-Service đầu tiên của hãng sử dụng AI để giám sát liên tục, phân tích operational intelligence thời gian thực và dự báo lỗi trước khi xảy ra. EcoCare kết hợp EcoStruxure Building Operation với lớp AI phân tích dữ liệu từ toàn bộ thiết bị BMS, HVAC, chiếu sáng và hệ thống điện.
+        <br><br>
+        Nghiên cứu từ Schneider Electric cho thấy AI tích hợp vào BMS có thể cắt giảm 22% tiêu thụ năng lượng. EcoCare cung cấp 3 tier dịch vụ: Essential (monitoring cơ bản), Advanced (AI analytics + predictive maintenance), và Premium (full managed service với SLA 24/7).
+      </div>
+      <a href="https://www.prnewswire.com/news-releases/schneider-electric-launches-ecocare-for-bms-to-deliver-real-time-operational-intelligence-for-modern-buildings-302787588.html" class="news-source" target="_blank" rel="noopener">↗ PR Newswire — Schneider EcoCare for BMS</a>
+    </div>
+    <div class="en-content">
+      <div class="news-title-vi">Schneider EcoCare for BMS: AI Continuous Monitoring &amp; 22% Energy Savings</div>
+      <div class="news-title-en">Schneider Electric Launches EcoCare for BMS — AI-Driven Continuous Monitoring, 22% Energy Savings</div>
+      <div class="news-body">
+        Schneider Electric launches EcoCare for BMS, its first BMS-as-a-Service offering using AI for continuous monitoring, real-time operational intelligence analysis, and predictive fault detection before failures occur. EcoCare combines EcoStruxure Building Operation with an AI analytics layer processing data from all BMS devices, HVAC, lighting, and electrical systems.
+        <br><br>
+        Schneider Electric research shows AI integration into BMS can cut energy consumption by 22%. EcoCare offers 3 service tiers: Essential (basic monitoring), Advanced (AI analytics + predictive maintenance), and Premium (full managed service with 24/7 SLA).
+      </div>
+      <a href="https://www.prnewswire.com/news-releases/schneider-electric-launches-ecocare-for-bms-to-deliver-real-time-operational-intelligence-for-modern-buildings-302787588.html" class="news-source" target="_blank" rel="noopener">↗ PR Newswire — Schneider EcoCare for BMS</a>
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — ECOCARE FOR BMS ARCHITECTURE</div>
+      <div class="diagram">
+┌──────────────────────────────────────────────────────────────┐
+│          SCHNEIDER ELECTRIC ECOCARE FOR BMS                  │
+│                                                              │
+│  FIELD LAYER (Physical Building Systems)                     │
+│  ┌────────┐ ┌────────┐ ┌──────────┐ ┌────────┐ ┌────────┐  │
+│  │  HVAC  │ │Lighting│ │ Electrical│ │  UPS   │ │ Access │  │
+│  │  AHU   │ │  DALI  │ │   MCC    │ │  PDU   │ │Control │  │
+│  └────┬───┘ └────┬───┘ └────┬─────┘ └────┬───┘ └────┬───┘  │
+│       └──────────┴──────────┴────────────┴──────────┘       │
+│                             │                                │
+│  ECOSTRUXURE BUILDING OPERATION LAYER                        │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  BACnet / Modbus / LonWorks / KNX Integration       │    │
+│  │  Real-time Data Collection · Setpoint Control       │    │
+│  └───────────────────────┬─────────────────────────────┘    │
+│                           │                                   │
+│  ECOCARE AI CLOUD LAYER                                      │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  ML Anomaly Detection  │  Energy Optimization AI    │    │
+│  │  Predictive Maintenance│  Digital Twin Analytics    │    │
+│  │  22% Energy Reduction  │  24/7 Expert Monitoring    │    │
+│  └─────────────────────────────────────────────────────┘    │
+│         ▼ TIERS: Essential | Advanced | Premium              │
+└──────────────────────────────────────────────────────────────┘</div>
+    </div>
+
+    <div class="why-box">
+      <div class="why-title vi-content">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN BMS TẠI VIỆT NAM</div>
+      <div class="why-title en-content">WHY IT MATTERS FOR BMS PROJECTS IN VIETNAM</div>
+      <div class="why-body vi-content">
+        EcoCare đánh dấu xu hướng BMS chuyển từ one-time installation sang subscription service model. Với bệnh viện, trường đại học, và tòa nhà văn phòng hạng A tại Việt Nam, EcoCare tier Advanced là lựa chọn tối ưu để reduce OPEX và đáp ứng chứng chỉ LOTUS/LEED về energy performance. Tiết kiệm 22% năng lượng có thể ROI trong 2-3 năm với hệ thống BMS quy mô trung bình từ 50,000 m².
+      </div>
+      <div class="why-body en-content">
+        EcoCare marks the shift from one-time BMS installation to a subscription service model. For hospitals, universities, and Grade A office buildings in Vietnam, EcoCare Advanced tier is the optimal choice to reduce OPEX and meet LOTUS/LEED energy performance certifications. The 22% energy savings can deliver ROI within 2-3 years for medium-scale BMS systems from 50,000 m² upward.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NEWS 4 — VIETNAM SUBMARINE CABLE ═══ -->
+  <div class="news-item">
+    <div class="news-num">04</div>
+    <div class="news-tags">
+      <span class="news-tag brand">VIETNAM</span>
+      <span class="news-tag">CABLING</span>
+      <span class="news-tag">ICT INFRASTRUCTURE</span>
+      <span class="news-tag">DIGITAL ECONOMY</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Việt Nam Dẫn Đầu Dự Án Cáp Quang Ngầm Biển Mới Bảo Đảm Kinh Tế Số</div>
+      <div class="news-title-en">Vietnam Leads New Submarine Fiber Optic Cable Project to Secure Digital Economy</div>
+      <div class="news-body">
+        Việt Nam chính thức dẫn đầu consortium đặt tuyến cáp quang ngầm biển mới nhằm đảm bảo hạ tầng viễn thông và kinh tế số bền vững. Dự án sẽ tăng đáng kể dung lượng kết nối quốc tế, giảm thiểu rủi ro đứt cáp từ các tuyến cũ đang tải quá mức, và đặt nền tảng cho hạ tầng AI cloud và data center quy mô lớn tại Việt Nam.
+        <br><br>
+        Song song đó, Việt Nam tiếp tục thu hút đầu tư data center từ các ông lớn công nghệ toàn cầu với cam kết hàng tỷ USD, khẳng định vị thế điểm nóng DC Đông Nam Á cạnh tranh trực tiếp với Singapore và Malaysia.
+      </div>
+      <a href="https://en.vietnamplus.vn/vietnam-leads-submarine-internet-cable-project-to-ensure-digital-economy-post356299.vnp" class="news-source" target="_blank" rel="noopener">↗ Vietnam Plus — Submarine Cable &amp; Digital Economy</a>
+    </div>
+    <div class="en-content">
+      <div class="news-title-vi">Vietnam Submarine Fiber Cable &amp; Digital Economy Infrastructure Surge</div>
+      <div class="news-title-en">Vietnam Leads New Submarine Fiber Optic Cable Project to Secure Digital Economy</div>
+      <div class="news-body">
+        Vietnam officially leads a consortium to lay new submarine fiber optic cables to ensure resilient telecommunications and digital economy infrastructure. The project will significantly increase international connectivity capacity, reduce risks from overloaded legacy cable routes, and lay the foundation for large-scale AI cloud and data center infrastructure in Vietnam.
+        <br><br>
+        In parallel, Vietnam continues attracting data center investments from global tech giants with multi-billion dollar commitments, cementing its position as Southeast Asia's hottest data center destination competing directly with Singapore and Malaysia.
+      </div>
+      <a href="https://en.vietnamplus.vn/vietnam-leads-submarine-internet-cable-project-to-ensure-digital-economy-post356299.vnp" class="news-source" target="_blank" rel="noopener">↗ Vietnam Plus — Submarine Cable &amp; Digital Economy</a>
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — VIETNAM ICT INFRASTRUCTURE ECOSYSTEM 2026</div>
+      <div class="diagram">
+┌──────────────────────────────────────────────────────────────┐
+│          VIETNAM DIGITAL INFRASTRUCTURE BACKBONE             │
+│                                                              │
+│  SUBMARINE FIBER CABLES (International)                      │
+│  ┌────────────────────────────────────────────────────┐     │
+│  │  AAG · APG · SMW3 · PEACE · New 2026 Consortium   │     │
+│  │  → Terabit-class capacity, redundant routing      │     │
+│  └───────────────────────────┬────────────────────────┘     │
+│                               │                              │
+│  LANDING STATIONS                                            │
+│  ┌────────────┐  ┌────────────┐  ┌────────────────────┐    │
+│  │  HCM City  │  │  Đà Nẵng  │  │  Hà Nội (via VNPT) │    │
+│  └─────┬──────┘  └─────┬──────┘  └──────────┬─────────┘    │
+│        └───────────────┴──────────────────────┘             │
+│                               │                              │
+│  NATIONAL BACKBONE (VNPT / Viettel / FPT)                   │
+│  ┌────────────────────────────────────────────────────┐     │
+│  │  Fiber Metro · SDH/DWDM · IP/MPLS Core Network    │     │
+│  └───────────────────────────┬────────────────────────┘     │
+│                               │                              │
+│  DATA CENTERS (Hyperscale AI)                                │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────────────┐  │
+│  │ Viettel  │ │  VNG     │ │  VNPT    │ │ Global Hyper  │  │
+│  │  IDC     │ │  Cloud   │ │  IDC     │ │ (AWS/Azure/..)│  │
+│  └──────────┘ └──────────┘ └──────────┘ └───────────────┘  │
+└──────────────────────────────────────────────────────────────┘</div>
+    </div>
+
+    <div class="why-box">
+      <div class="why-title vi-content">TẠI SAO QUAN TRỌNG VỚI THỊ TRƯỜNG ELV/ICT VIỆT NAM</div>
+      <div class="why-title en-content">WHY IT MATTERS FOR VIETNAM ELV/ICT MARKET</div>
+      <div class="why-body vi-content">
+        Hạ tầng backbone internet được nâng cấp đồng nghĩa nhu cầu về structured cabling, active networking, data center build-out, và BMS/ELV cho các facility data center sẽ bùng nổ trong 2027-2030. Đây là cơ hội lớn cho các chuyên gia ELV/ICT Việt Nam: từ thiết kế hệ thống cáp Cat6A/OM4/OM5 cho hyperscale DC, đến thiết kế BMS/ELV cho tòa nhà data center quy mô lớn, đến tích hợp hệ thống security/access control cho facility DC.
+      </div>
+      <div class="why-body en-content">
+        An upgraded internet backbone means booming demand for structured cabling, active networking, data center build-out, and BMS/ELV systems for data center facilities through 2027-2030. This is a major opportunity for Vietnamese ELV/ICT professionals: from Cat6A/OM4/OM5 cabling design for hyperscale DCs, to BMS/ELV design for large-scale data center buildings, to security/access control system integration for DC facilities.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ NEWS 5 — CRESTRON ═══ -->
+  <div class="news-item">
+    <div class="news-num">05</div>
+    <div class="news-tags">
+      <span class="news-tag brand">CRESTRON</span>
+      <span class="news-tag">AV</span>
+      <span class="news-tag">DISPLAYS</span>
+      <span class="news-tag">COLLABORATION</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Crestron "State of Displays 2026": LED Direct-View, Ultra-Wide &amp; AI Content Management</div>
+      <div class="news-title-en">Crestron State of Displays 2026 — LED Direct-View Displaces LCD, Ultra-Wide &amp; AI Content Management Rise</div>
+      <div class="news-body">
+        Crestron công bố phân tích xu hướng màn hình AV 2026, xác nhận LED direct-view (dvLED) đang thay thế LCD trong không gian hội trường, phòng họp lớn và trung tâm điều hành (EOC/NOC). Ultra-wide format ratio 21:9 và 32:9 trở thành tiêu chuẩn mới cho executive boardroom và collaborative spaces.
+        <br><br>
+        AI content management tự động điều chỉnh nguồn tín hiệu, layout hiển thị và âm thanh dựa trên số người tham dự và loại cuộc họp. Crestron DM NVX AV-over-IP kết hợp với AI scheduling để tối ưu không gian họp. Cisco Webex và Microsoft Teams Rooms integration trở thành yêu cầu bắt buộc trong mọi thiết kế phòng họp 2026.
+      </div>
+      <a href="https://www.avnetwork.com/business/expert-opinions/the-state-of-displays-2026-crestron" class="news-source" target="_blank" rel="noopener">↗ AV Network — State of Displays 2026: Crestron</a>
+    </div>
+    <div class="en-content">
+      <div class="news-title-vi">Crestron State of Displays 2026: LED, Ultra-Wide &amp; AI Content Trends</div>
+      <div class="news-title-en">Crestron State of Displays 2026 — LED Direct-View Displaces LCD, Ultra-Wide &amp; AI Content Management Rise</div>
+      <div class="news-body">
+        Crestron's State of Displays 2026 analysis confirms LED direct-view (dvLED) is displacing LCD in auditoriums, large meeting rooms, and operations centers (EOC/NOC). Ultra-wide format ratios of 21:9 and 32:9 are becoming the new standard for executive boardrooms and collaborative spaces.
+        <br><br>
+        AI content management automatically adjusts signal sources, display layouts, and audio based on attendance count and meeting type. Crestron DM NVX AV-over-IP combined with AI scheduling optimizes meeting space utilization. Cisco Webex and Microsoft Teams Rooms integration has become mandatory in all 2026 meeting room designs.
+      </div>
+      <a href="https://www.avnetwork.com/business/expert-opinions/the-state-of-displays-2026-crestron" class="news-source" target="_blank" rel="noopener">↗ AV Network — State of Displays 2026: Crestron</a>
+    </div>
+
+    <div class="diagram-box">
+      <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — CRESTRON AV ROOM 2026 ARCHITECTURE</div>
+      <div class="diagram">
+┌──────────────────────────────────────────────────────────────┐
+│          CRESTRON MEETING ROOM 2026 — AV DESIGN              │
+│                                                              │
+│  DISPLAY LAYER                                               │
+│  ┌────────────────────────────────────────────────────┐     │
+│  │  dvLED Direct-View  │  Ultra-Wide 21:9 / 32:9      │     │
+│  │  (Crestron / Samsung│  (Executive Board / EOC)     │     │
+│  │   / LG dvLED)       │  LCD → dvLED Migration       │     │
+│  └────────────┬────────┘                               │     │
+│               │                                         │     │
+│  SIGNAL DISTRIBUTION (AV-over-IP)                      │     │
+│  ┌────────────────────────────────────────────────────┐│     │
+│  │  Crestron DM NVX (AV-over-IP, 4K60 uncompressed)  ││     │
+│  │  HDMI 2.1 · USB-C · HDBaseT · SDVoE               ││     │
+│  └───────────────────────┬────────────────────────────┘│     │
+│                           │                              │     │
+│  CONTROL &amp; AI LAYER                                        │
+│  ┌────────────────────────────────────────────────────┐│     │
+│  │  Crestron Control Processor (CP4N/DMPS3)           ││     │
+│  │  AI Room Scheduling · Occupancy Sensor             ││     │
+│  │  Auto Source Select · Auto Layout                  ││     │
+│  └───────────┬───────────────┬────────────────────────┘│     │
+│               │               │                              │
+│  ┌────────────▼──┐  ┌─────────▼──────┐                      │
+│  │ Cisco Webex   │  │ MS Teams Rooms │                      │
+│  │ Board Pro     │  │ Surface Hub 3  │                      │
+│  └───────────────┘  └────────────────┘                      │
+└──────────────────────────────────────────────────────────────┘</div>
+    </div>
+
+    <div class="why-box">
+      <div class="why-title vi-content">TẠI SAO QUAN TRỌNG VỚI THIẾT KẾ AV TẠI VIỆT NAM</div>
+      <div class="why-title en-content">WHY IT MATTERS FOR AV DESIGN IN VIETNAM</div>
+      <div class="why-body vi-content">
+        Các dự án phòng họp, hội trường, trung tâm điều hành (EOC/NOC) tại Việt Nam đang trong giai đoạn chuyển đổi mạnh từ LCD projection sang dvLED. State of Displays 2026 xác nhận xu hướng này là không thể đảo ngược. Khi design AV cho dự án mới từ 2027, cần mặc định dùng dvLED cho màn hình >100" và specify DM NVX AV-over-IP thay vì HDMI analog truyền thống. AI room scheduling và Teams/Webex integration phải là yêu cầu bắt buộc trong RFP.
+      </div>
+      <div class="why-body en-content">
+        Meeting room, auditorium, and EOC/NOC projects in Vietnam are in a strong transition from LCD projection to dvLED. State of Displays 2026 confirms this trend is irreversible. When designing AV for new projects from 2027, default to dvLED for displays over 100" and specify DM NVX AV-over-IP instead of traditional HDMI analog. AI room scheduling and Teams/Webex integration must be mandatory requirements in RFPs.
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BOX -->
+  <div class="cta-box">
+    <h3 class="vi-content">CẦN TƯ VẤN THIẾT KẾ ELV/ICT/AV?</h3>
+    <h3 class="en-content">NEED ELV/ICT/AV DESIGN CONSULTATION?</h3>
+    <p class="vi-content">Paul Le Consultant cung cấp dịch vụ tư vấn, thiết kế, lập RFP, BoQ và specification cho dự án ELV, ICT, AV tại Việt Nam. Từ bệnh viện, sân bay, khách sạn 5 sao đến data center và smart campus.</p>
+    <p class="en-content">Paul Le Consultant provides advisory, design, RFP, BoQ, and specification services for ELV, ICT, AV projects in Vietnam — from hospitals, airports, 5-star hotels to data centers and smart campuses.</p>
+    <a href="https://elvconsultant.com/#contact" class="cta-btn">LIÊN HỆ TƯ VẤN / CONTACT</a>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">⬡ PAUL LE CONSULTANT</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#services">Services</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 Paul Le Consultant — ELV · ICT · AV Design Director | elvconsultant.com</div>
+</footer>
+
+<script>
+function setLang(l){
+  document.querySelectorAll('.vi-content').forEach(e=>e.style.display=l==='vi'?'':'none');
+  document.querySelectorAll('.en-content').forEach(e=>e.style.display=l==='en'?'':'none');
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  try{localStorage.setItem('lang',l);}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  try{setLang(localStorage.getItem('lang')||'vi');}catch(e){setLang('vi');}
+});
+</script>
+</body>
+</html>
