@@ -221,7 +221,8 @@
    "pillar": "So sánh kỹ thuật & giải pháp",
    "pillar_en": "Technical comparison",
    "topic": "BACnet BTL nghĩa là gì và vì sao ghi vào hồ sơ mời thầu",
-   "status": "planned"
+   "status": "published",
+   "slug": "bacnet-btl-ho-so-moi-thau"
   },
   {
    "date": "2026-12-03",
