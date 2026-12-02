@@ -5,7 +5,7 @@
   "title_vi": "BACnet BTL trong hồ sơ mời thầu",
   "title_en": "BACnet BTL in tender specifications",
   "url": "https://elvconsultant.com/blog/bms/2026-12-02-bacnet-btl-ho-so-moi-thau.html",
-  "x_post": "\"Supports BACnet\" in a BMS tender binds almost nothing.\n\nSpecify instead:\n• Device profile per role: B-BC, B-AAC, B-ASC\n• PICS for every model\n• BTL listing matching model and firmware\n• Site test by BIBB\n\nFull schematic on the blog, link in bio.",
+  "x_post": "\"Supports BACnet\" fits a 1-value sensor and a building controller alike. In a BMS tender it binds nothing.\n\nSpecify instead:\n• Device profile per role: B-BC, B-AAC, B-ASC\n• PICS for every model\n• BTL listing matching model and firmware\n• Site test by BIBB\n\nFull schematic on the blog, link in bio.",
   "fb_post": "Hồ sơ mời thầu BMS ghi \"hỗ trợ BACnet\" thì gần như không ràng buộc được gì: 1 cảm biến trả về 1 giá trị cũng là thiết bị BACnet.\n\nCách ghi để nhà thầu phải chứng minh:\n1. Device profile theo vai trò: controller tòa nhà B-BC (cảnh báo, lịch, trend, sao lưu), DDC phòng máy tối thiểu B-AAC, DDC FCU/VAV B-ASC. Router MS/TP thì cộng thêm B-RTR.\n2. Nộp PICS cho từng model: bản khai profile và danh sách BIBB.\n3. BTL listing đúng model và firmware, tra trên btl.org. PICS là lời khai, BTL là bằng chứng đã thử.\n4. Nghiệm thu theo BIBB: đọc, ghi, cảnh báo, lịch, trend, sao lưu.\n\nVí dụ: catalog Mitsubishi Electric liệt kê chứng nhận BTL cho DDC IP DCM-8044 / 8044-D.\n\nBài đầy đủ kèm sơ đồ nguyên lý và bảng profile: https://elvconsultant.com/blog/bms/2026-12-02-bacnet-btl-ho-so-moi-thau.html\n\nGửi mặt bằng và danh sách thiết bị, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #BACnet #MitsubishiElectric #DiamondControls #Niagara4"
  },
  {
