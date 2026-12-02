@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELV/ICT/AV Weekly W49 | 02 Tháng 12, 2026 — Paul Le Consultant</title>
+  <meta name="description" content="Bản tin ELV/ICT/AV tuần 49/2026: Cisco Silicon One G300, Extron Ecofficient, Vietnam HCMC $480M Data Center, Secutech Vietnam 2026, Crestron Collab Compute Platform.">
+  <meta name="keywords" content="ELV news, ICT AV Vietnam, Cisco Silicon One, Extron 2026, Secutech Vietnam, smart building, data center HCMC, Paul Le Consultant">
+  <meta name="author" content="Paul Le Consultant">
+  <link rel="canonical" href="https://elvconsultant.com/blog/2026-12-02-elv-ict-av-weekly.html">
+
+  <!-- OG -->
+  <meta property="og:title" content="ELV/ICT/AV Weekly W49 · 02 Tháng 12, 2026">
+  <meta property="og:description" content="Cisco Silicon One G300 · Extron Ecofficient · Vietnam HCMC $480M DC · Secutech Vietnam 2026 · Crestron Collab Compute">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1707332287886-84315bbb04bb?w=1200&h=630&q=85&auto=format&fit=crop">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:#07111F; --card-bg:#101E30; --card-border:#1E3550;
+      --cyan:#00C8E0; --cyan-dim:rgba(0,200,224,0.10); --cyan-glow:rgba(0,200,224,0.28);
+      --silver:#A0B4C8; --white:#F0F4F8; --steel:#4A6280;
+      --navy:#1B2A4A; --navy-deep:#0D1B35; --grid-line:rgba(0,200,224,0.08);
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;line-height:1.6;}
+
+    /* GRID BG */
+    body::before{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+      background-size:48px 48px;
+    }
+    body::after{
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+      background:radial-gradient(900px 600px at -10% 20%,rgba(0,200,224,.06),transparent 60%),
+                 radial-gradient(900px 700px at 110% 70%,rgba(27,42,74,.55),transparent 60%);
+    }
+
+    /* NAV */
+    nav{
+      position:sticky;top:0;z-index:100;
+      background:rgba(7,17,31,0.95);border-bottom:1px solid var(--card-border);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;
+    }
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .logo-text{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--white);letter-spacing:1px;}
+    .logo-sub{font-size:9px;color:var(--cyan);letter-spacing:2px;font-weight:400;display:block;margin-top:-2px;}
+    .nav-links{display:flex;gap:1.75rem;list-style:none;}
+    .nav-links a{color:var(--silver);font-size:13px;font-weight:500;text-decoration:none;letter-spacing:0.5px;transition:color .2s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--cyan);}
+    .nav-cta{background:transparent;border:1px solid var(--cyan);color:var(--cyan);padding:7px 18px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:0.5px;transition:all .2s;text-decoration:none;}
+    .nav-cta:hover{background:var(--cyan);color:var(--bg);}
+    @media(max-width:768px){.nav-links{display:none;}nav{padding:0 1rem;}}
+
+    /* LANG BAR */
+    .lang-bar{
+      position:relative;z-index:10;
+      display:flex;align-items:center;justify-content:flex-end;gap:8px;
+      padding:10px 2rem;background:rgba(16,30,48,0.6);border-bottom:1px solid var(--card-border);
+      font-size:11px;color:var(--steel);
+    }
+    .lang-btn{
+      background:transparent;border:1px solid var(--card-border);color:var(--silver);
+      padding:4px 12px;border-radius:3px;font-size:11px;font-family:'Orbitron',monospace;
+      letter-spacing:1px;cursor:pointer;transition:all .2s;
+    }
+    .lang-btn.active,.lang-btn:hover{background:var(--cyan-dim);border-color:var(--cyan);color:var(--cyan);}
+
+    /* HERO */
+    .article-hero{
+      position:relative;z-index:1;
+      width:100%;height:clamp(300px,42vw,520px);overflow:hidden;
+    }
+    .article-hero img{width:100%;height:100%;object-fit:cover;filter:brightness(0.65) saturate(0.8);}
+    .article-hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,transparent 0%,rgba(7,17,31,0.4) 40%,rgba(7,17,31,0.92) 100%);
+    }
+    .article-hero-content{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:clamp(1.5rem,4vw,3rem) clamp(1.5rem,6vw,4rem);
+    }
+    .hero-eyebrow{
+      font-family:'Orbitron',monospace;font-size:10px;letter-spacing:3px;
+      color:var(--cyan);margin-bottom:0.75rem;
+      display:flex;align-items:center;gap:10px;
+    }
+    .hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--cyan);}
+    .hero-title{
+      font-family:'Orbitron',monospace;
+      font-size:clamp(1.2rem,3.2vw,2.4rem);font-weight:900;
+      color:var(--white);line-height:1.15;max-width:900px;
+      text-shadow:0 2px 20px rgba(0,0,0,0.5);
+    }
+
+    /* MAIN */
+    main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:3rem 2rem;}
+    @media(max-width:768px){main{padding:2rem 1rem;}}
+
+    /* NEWS ITEM */
+    .news-item{
+      background:var(--card-bg);border:1px solid var(--card-border);
+      border-radius:10px;padding:2rem 2.25rem;margin-bottom:1.75rem;
+      position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s;
+    }
+    .news-item::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,var(--cyan),transparent);
+      opacity:0;transition:opacity .3s;
+    }
+    .news-item:hover{border-color:rgba(0,200,224,0.35);box-shadow:0 0 0 1px rgba(0,200,224,.2),0 8px 32px -8px rgba(0,200,224,.2);}
+    .news-item:hover::before{opacity:1;}
+    @media(max-width:768px){.news-item{padding:1.5rem 1.25rem;}}
+
+    .news-num{
+      font-family:'Orbitron',monospace;font-size:36px;font-weight:900;
+      color:rgba(0,200,224,0.12);position:absolute;top:1rem;right:1.5rem;
+      line-height:1;user-select:none;
+    }
+    .news-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;}
+    .tag{
+      font-family:'Orbitron',monospace;font-size:9px;letter-spacing:1.5px;font-weight:700;
+      padding:3px 9px;border-radius:3px;border:1px solid rgba(0,200,224,0.3);
+      color:var(--cyan);background:var(--cyan-dim);
+    }
+
+    .news-title-vi{font-family:'Orbitron',monospace;font-size:clamp(14px,1.5vw,17px);font-weight:700;color:var(--white);line-height:1.3;margin-bottom:0.35rem;}
+    .news-title-en{font-size:13px;color:var(--steel);font-style:italic;margin-bottom:1.25rem;}
+
+    .news-body{font-size:14px;color:var(--silver);line-height:1.8;margin-bottom:1.25rem;}
+    .news-body strong{color:var(--white);}
+    .news-body ul{margin:0.75rem 0 0.75rem 1.25rem;}
+    .news-body li{margin-bottom:0.4rem;}
+
+    /* DIAGRAM / SCHEMATIC */
+    .diagram-box{
+      background:rgba(13,27,53,0.8);border:1px solid rgba(0,200,224,0.15);
+      border-radius:8px;padding:1.5rem;margin:1.25rem 0;overflow-x:auto;
+    }
+    .diagram-box .diagram-title{
+      font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;
+      color:var(--cyan);margin-bottom:1rem;
+    }
+    .diagram-box pre{
+      font-family:'Courier New',monospace;font-size:11px;color:var(--silver);
+      line-height:1.6;white-space:pre;
+    }
+    .diagram-box .hi{color:var(--cyan);}
+    .diagram-box .hi2{color:#7DD8FF;}
+
+    /* WHY BOX */
+    .why-box{
+      background:rgba(0,200,224,0.06);border-left:3px solid var(--cyan);
+      border-radius:0 6px 6px 0;padding:1rem 1.25rem;margin-top:1.25rem;
+    }
+    .why-box .why-label{
+      font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;
+      color:var(--cyan);margin-bottom:0.5rem;
+    }
+    .why-box p{font-size:13px;color:var(--silver);line-height:1.75;}
+
+    /* SOURCE */
+    .news-source{font-size:11px;color:var(--steel);margin-top:1rem;}
+    .news-source a{color:var(--cyan);text-decoration:none;opacity:0.8;}
+    .news-source a:hover{opacity:1;}
+
+    /* CTA */
+    .cta-box{
+      background:var(--navy-deep);border:1px solid var(--card-border);
+      border-radius:10px;padding:2.5rem;text-align:center;margin:3rem 0;
+      position:relative;z-index:1;
+    }
+    .cta-box h3{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;}
+    .cta-box p{font-size:13px;color:var(--silver);margin-bottom:1.5rem;line-height:1.7;}
+    .cta-btn{
+      display:inline-block;background:var(--cyan);color:var(--bg);
+      padding:12px 32px;border-radius:6px;font-family:'Orbitron',monospace;
+      font-size:11px;font-weight:700;letter-spacing:1.5px;text-decoration:none;
+      transition:opacity .2s,transform .2s;
+    }
+    .cta-btn:hover{opacity:0.88;transform:translateY(-2px);}
+
+    /* FOOTER */
+    footer{position:relative;z-index:1;border-top:1px solid var(--card-border);background:var(--card-bg);padding:2.5rem 2rem;margin-top:2rem;}
+    .footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+    .footer-copy{font-size:12px;color:var(--steel);}
+    .footer-links{display:flex;gap:1.5rem;}
+    .footer-links a{font-size:12px;color:var(--steel);text-decoration:none;transition:color .2s;}
+    .footer-links a:hover{color:var(--cyan);}
+    .footer-domain{font-family:'Orbitron',monospace;font-size:11px;color:var(--cyan);}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 2L25.2 8.5V21.5L14 28L2.8 21.5V8.5L14 2Z" fill="none" stroke="#00C8E0" stroke-width="1.5"/>
+      <text x="14" y="18" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="7" font-weight="700" fill="#00C8E0">PL</text>
+    </svg>
+    <div>
+      <span class="logo-text">PAUL LE CONSULTANT</span>
+      <span class="logo-sub">AV · ICT · ELV</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/" class="active">Blog</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <a href="/#contact" class="nav-cta">TƯ VẤN / CONSULT</a>
+</nav>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span>Ngôn ngữ / Language:</span>
+  <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')">🇻🇳 VI</button>
+  <button class="lang-btn" data-lang="en" onclick="setLang('en')">🇬🇧 EN</button>
+</div>
+
+<!-- HERO -->
+<div class="article-hero">
+  <img src="https://images.unsplash.com/photo-1707332287886-84315bbb04bb?w=1400&h=520&q=85&auto=format&fit=crop"
+       alt="Dark blue abstract tech grid — ELV ICT AV Weekly W49 2026" loading="eager">
+  <div class="article-hero-overlay"></div>
+  <div class="article-hero-content">
+    <div class="hero-eyebrow">
+      <span class="vi-content">BẢN TIN ELV/ICT/AV · TUẦN 49 · 02 THÁNG 12, 2026</span>
+      <span class="en-content">ELV/ICT/AV WEEKLY · WEEK 49 · DECEMBER 02, 2026</span>
+    </div>
+    <div class="hero-title vi-content">Cisco Silicon One G300 · Extron Ecofficient · Vietnam HCMC $480M Data Center · Secutech Vietnam 2026 · Crestron Collab Compute</div>
+    <div class="hero-title en-content">Cisco Silicon One G300 · Extron Ecofficient · Vietnam HCMC $480M Data Center · Secutech Vietnam 2026 · Crestron Collab Compute</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ══════════════════════════════════════════════
+       TIN 1 — CISCO
+  ══════════════════════════════════════════════ -->
+  <article class="news-item">
+    <div class="news-num">01</div>
+    <div class="news-tags">
+      <span class="tag">CISCO</span>
+      <span class="tag">NETWORKING</span>
+      <span class="tag">AI SWITCHING</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Cisco Silicon One G300 &amp; N9000/8000 Series: Chip mạng 102.4 Tb/s cho AI Data Center</div>
+      <div class="news-title-en">Cisco Silicon One G300 &amp; N9000/8000 Series: 102.4 Tb/s Network ASIC for AI Data Centers</div>
+      <div class="news-body">
+        Tại <strong>Cisco Live EMEA 2026</strong> ở Amsterdam, Cisco ra mắt loạt sản phẩm phần cứng thế hệ tiếp theo phục vụ AI và data center hiệu năng cao:
+        <ul>
+          <li><strong>Silicon One G300 ASIC</strong> — chip chuyển mạch tốc độ 102.4 Tb/s, lập trình được sau khi triển khai. Cải thiện 33% hiệu suất sử dụng mạng và cắt giảm 28% thời gian hoàn thành tác vụ AI so với non-optimized path.</li>
+          <li><strong>N9000 &amp; 8000 Series Ethernet</strong> — fixed và modular, dùng chip G300 và P200, hiệu suất năng lượng tốt hơn 70%, 1 unit tương đương băng thông 6 thiết bị thế hệ cũ. Hỗ trợ liquid-cooled và air-cooled.</li>
+          <li><strong>1.6T &amp; 800G pluggable optics</strong> — module quang 1.6 Tbps cho AI scale-out links, 800G giảm 50% tiêu thụ điện so với retimed modules.</li>
+          <li><strong>Nexus One Platform</strong> — fabric control plane thống nhất spanning silicon, systems, optics &amp; software. Tích hợp Splunk phân tích telemetry từ tháng 3.</li>
+          <li><strong>IOS XE 26</strong> — bổ sung post-quantum cryptography cho 8000 Series Secure Routers &amp; C9000 Smart Switches.</li>
+        </ul>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — CISCO AI DATA CENTER FABRIC (G300 / N9000)</div>
+        <pre>
+  ┌─────────────────────────────────────────────────────────────────┐
+  │                    CISCO NEXUS ONE PLATFORM                      │
+  │             (Unified Fabric Control Plane + Splunk Telemetry)    │
+  └────────────┬──────────────────────────────────┬─────────────────┘
+               │                                  │
+  ┌────────────▼────────────┐        ┌────────────▼────────────────┐
+  │  <span class="hi">Cisco N9000 Series</span>       │        │  <span class="hi">Cisco 8000 Series</span>          │
+  │  Silicon One G300 ASIC  │        │  Silicon One G300/P200      │
+  │  102.4 Tb/s switching   │        │  Secure Router              │
+  │  70% ↑ energy eff.      │        │  IOS XE 26 + Post-Quantum   │
+  └──────────┬──────────────┘        └────────────┬────────────────┘
+             │  800G / 1.6T Pluggable Optics       │
+  ┌──────────▼──────────────────────────────────────▼──────────────┐
+  │                     AI COMPUTE FABRIC                           │
+  │   GPU Cluster / LLM Nodes  ←→  Storage / NVMe  ←→  CDN PoP    │
+  │   (1.6 Tbps links · 33% better utilization · 28% faster job)   │
+  └────────────────────────────────────────────────────────────────┘
+        </pre>
+      </div>
+
+      <div class="why-box">
+        <div class="why-label">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN VIỆT NAM?</div>
+        <p>Với làn sóng data center bùng nổ tại TP.HCM và Hà Nội (2026-2028), các nhà thiết kế ICT cần chỉ định thiết bị switching/routing cho AI fabric. Silicon One G300 và N9000 với hiệu suất 70% tốt hơn thế hệ cũ là lựa chọn rất phù hợp cho DC Tier III/IV, giảm footprint và chi phí điện — đặc biệt quan trọng khi PUE ngày càng được kiểm soát chặt tại Việt Nam.</p>
+      </div>
+    </div>
+
+    <div class="en-content">
+      <div class="news-title-vi">Cisco Silicon One G300 &amp; N9000/8000 Series: 102.4 Tb/s ASIC for AI Data Centers</div>
+      <div class="news-body">
+        At <strong>Cisco Live EMEA 2026</strong> in Amsterdam, Cisco unveiled next-generation hardware for AI and high-performance data centers:
+        <ul>
+          <li><strong>Silicon One G300 ASIC</strong> — 102.4 Tb/s switching chip, field-programmable post-deployment. Improves network utilization by 33% and cuts AI job completion time by 28% vs. non-optimized path selection.</li>
+          <li><strong>N9000 &amp; 8000 Series Ethernet</strong> — fixed and modular systems using G300 and P200 ASICs; 70% better energy efficiency; one unit matches bandwidth of six previous-generation systems. Available in liquid-cooled and air-cooled versions.</li>
+          <li><strong>1.6T &amp; 800G pluggable optics</strong> — 1.6 Tbps modules for AI scale-out links; 800G modules cut optical power consumption by 50% vs. retimed modules.</li>
+          <li><strong>Nexus One Platform</strong> — unified fabric control plane across silicon, systems, optics, and software. Splunk integration for in-place telemetry analysis from March.</li>
+          <li><strong>IOS XE 26</strong> — adds post-quantum cryptography to 8000 Series Secure Routers and C9000 Smart Switches.</li>
+        </ul>
+      </div>
+      <div class="why-box">
+        <div class="why-label">WHY THIS MATTERS FOR VIETNAM PROJECTS?</div>
+        <p>With the Vietnam data center boom (HCMC + Hanoi, 2026-2028), ICT designers must specify switching/routing for AI fabric. The N9000 with G300 — 70% better power efficiency — is ideal for Tier III/IV DC designs where PUE compliance is increasingly mandated. One unit replacing six previous-gen units also reduces rack footprint significantly.</p>
+      </div>
+    </div>
+
+    <div class="news-source">📡 Source: <a href="https://www.sdxcentral.com/news/next-gen-switches-servers-everything-unveiled-at-cisco-live-emea-2026/" target="_blank" rel="noopener">SDxCentral — Cisco Live EMEA 2026</a></div>
+  </article>
+
+
+  <!-- ══════════════════════════════════════════════
+       TIN 2 — EXTRON
+  ══════════════════════════════════════════════ -->
+  <article class="news-item">
+    <div class="news-num">02</div>
+    <div class="news-tags">
+      <span class="tag">EXTRON</span>
+      <span class="tag">AV</span>
+      <span class="tag">ECO-EFFICIENCY</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Extron ra mắt chuẩn Ecofficient™ &amp; New Products Brochure 2nd Edition 2026</div>
+      <div class="news-title-en">Extron Launches Ecofficient™ Standard &amp; 2026 New Products Brochure 2nd Edition</div>
+      <div class="news-body">
+        <strong>Extron</strong> — một trong những hãng AV infrastructure hàng đầu — đã công bố hai cột mốc quan trọng trong nửa cuối 2026:
+        <ul>
+          <li><strong>Ecofficient™ Standard</strong>: Chương trình hiệu quả năng lượng mới của Extron, áp dụng cho dòng sản phẩm AV infrastructure. Các thiết bị đạt chuẩn Ecofficient tiêu thụ điện thấp hơn, hỗ trợ các dự án green building đạt chứng chỉ LEED, EDGE. Extron cam kết giảm carbon footprint trong toàn bộ lifecycle sản phẩm AV.</li>
+          <li><strong>New Products Brochure 2026 — 2nd Edition</strong>: Catalog sản phẩm mới nhất bao gồm các dòng: matrix switchers, signal processors, control systems, và AV over IP solutions. Brochure 2nd Edition bổ sung thêm nhiều sản phẩm mới ra mắt giữa năm, đặc biệt cho phòng họp hybrid và auditorium.</li>
+          <li>Các sản phẩm highlight: DTP3 XTP II Cross-Point matrices, SME signal management, IPCP Pro xi control processors.</li>
+        </ul>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — EXTRON AV INFRASTRUCTURE (HỘI TRƯỜNG / PHÒNG HỌP HYBRID)</div>
+        <pre>
+  ┌────────────────────────────────────────────────────────────────┐
+  │            EXTRON AV SYSTEM — ECO-EFFICIENT DESIGN             │
+  └────────┬──────────────────────────────────────────┬───────────┘
+           │                                          │
+  ┌────────▼──────────┐                   ┌──────────▼─────────────┐
+  │  <span class="hi">Nguồn tín hiệu</span>    │                   │  <span class="hi">Hiển thị / Output</span>      │
+  │  PC / Laptop HDMI │                   │  Projector (4K)        │
+  │  Wireless Collab  │                   │  LED Display           │
+  │  Camera PTZ (NDI) │                   │  Confidence Monitor    │
+  │  Mic Array (Dante)│                   │  HDBT Extender ≤100m   │
+  └────────┬──────────┘                   └──────────▲─────────────┘
+           │                                         │
+  ┌────────▼─────────────────────────────────────────┴─────────────┐
+  │            <span class="hi">EXTRON DTP3 XTP II MATRIX SWITCHER</span>                │
+  │      HDMI 2.0 · HDBaseT · 4K60 4:4:4 · HDCP 2.3              │
+  │      Ecofficient™ — Low standby power / Auto-switch off        │
+  └────────────────────┬───────────────────┬───────────────────────┘
+                       │                   │
+         ┌─────────────▼──────┐  ┌─────────▼──────────────┐
+         │  <span class="hi2">IPCP Pro xi</span>        │  │  SME Signal Processor  │
+         │  Control Processor │  │  Audio Mix / AEC/NR    │
+         │  Extron Global     │  │  Dante Network Audio   │
+         │  Configurator      │  └────────────────────────┘
+         └────────────────────┘
+        </pre>
+      </div>
+
+      <div class="why-box">
+        <div class="why-label">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN VIỆT NAM?</div>
+        <p>Các dự án văn phòng và trường học cao cấp tại Việt Nam ngày càng yêu cầu chứng chỉ xanh (LEED, EDGE). Chuẩn Ecofficient™ của Extron giúp designer AV đưa vào BoM các thiết bị đã được nhà sản xuất chứng nhận tiết kiệm năng lượng — dễ dàng justify trong hồ sơ thiết kế và tender. Products Brochure 2nd Ed. 2026 là tài liệu tham khảo chuẩn cho team thiết kế cập nhật danh mục sản phẩm.</p>
+      </div>
+    </div>
+
+    <div class="en-content">
+      <div class="news-title-vi">Extron Launches Ecofficient™ Standard &amp; 2026 New Products Brochure 2nd Edition</div>
+      <div class="news-body">
+        <strong>Extron</strong>, a leading AV infrastructure manufacturer, announced two major milestones in H2 2026:
+        <ul>
+          <li><strong>Ecofficient™ Standard</strong>: A new energy-efficiency certification program for Extron AV infrastructure products. Ecofficient-rated devices support green building certifications (LEED, EDGE) and are aligned with Extron's commitment to reducing the carbon footprint across the full AV product lifecycle.</li>
+          <li><strong>New Products Brochure 2026 — 2nd Edition</strong>: Updated catalog featuring the latest additions in matrix switchers, signal processors, control systems, and AV over IP solutions. The 2nd Edition adds products released mid-year, particularly for hybrid meeting rooms and large auditoria.</li>
+          <li>Highlight products include: DTP3 XTP II Cross-Point matrices, SME signal management processors, and IPCP Pro xi control processors.</li>
+        </ul>
+      </div>
+      <div class="why-box">
+        <div class="why-label">WHY THIS MATTERS FOR VIETNAM PROJECTS?</div>
+        <p>Premium office and school projects in Vietnam increasingly require green certifications (LEED, EDGE). The Ecofficient™ label allows AV designers to include manufacturer-certified energy-saving devices in BoM — easy to justify in design documentation and tenders. The 2nd Edition Products Brochure 2026 is the standard reference for updating your AV product portfolio.</p>
+      </div>
+    </div>
+
+    <div class="news-source">📡 Source: <a href="https://www.extron.com/article/npb_1894pr" target="_blank" rel="noopener">Extron.com — 2026 New Products Brochure 2nd Ed.</a> · <a href="https://www.avnation.tv/2026/06/30/extron-eco-efficiency-standard-av-products-2026/" target="_blank" rel="noopener">AVNation — Ecofficient 2026</a></div>
+  </article>
+
+
+  <!-- ══════════════════════════════════════════════
+       TIN 3 — VIETNAM DATA CENTER
+  ══════════════════════════════════════════════ -->
+  <article class="news-item">
+    <div class="news-num">03</div>
+    <div class="news-tags">
+      <span class="tag">VIETNAM</span>
+      <span class="tag">DATA CENTER</span>
+      <span class="tag">SEMBCORP</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">TP.HCM: Khởi công Data Center $480 triệu USD — Starmason/Sembcorp tại Khu CNC Sài Gòn, 03/12/2026</div>
+      <div class="news-title-en">HCMC: $480M Hyperscale Data Center Breaks Ground Dec 3 — Starmason/Sembcorp at Saigon Hi-Tech Park</div>
+      <div class="news-body">
+        Ngày <strong>03 tháng 12, 2026</strong>, TP.HCM chính thức khởi công trung tâm dữ liệu hyperscale trị giá <strong>480 triệu USD</strong> tại Khu Công nghệ cao Sài Gòn (SHTP):
+        <ul>
+          <li><strong>Chủ đầu tư</strong>: Starmason — liên doanh giữa <strong>Sembcorp Development</strong> (Singapore) và <strong>BB Holding</strong> (Việt Nam).</li>
+          <li><strong>Quy mô</strong>: 60 MW IT load ban đầu, mở rộng lên 90 MW. Tiêu chuẩn Uptime Institute Tier III, hướng tới Tier IV.</li>
+          <li><strong>Mục tiêu</strong>: Phục vụ AI, cloud computing, big-data processing và HPC. Lễ khởi công có sự tham dự của Chủ tịch HĐND TP.HCM Võ Văn Minh.</li>
+          <li><strong>Bối cảnh</strong>: Năm 2026, TP.HCM thu hút hàng loạt DC lớn: SAM DigitalHub ($1.5B), AIC ($2.1B), Evolution DC VN ($508M). Việt Nam đang nổi lên là điểm đến DC hàng đầu Đông Nam Á.</li>
+        </ul>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — HYPERSCALE DATA CENTER TIER III (60-90 MW IT LOAD)</div>
+        <pre>
+  ┌─────────────────────────────────────────────────────────────────┐
+  │       STARMASON DC — SAIGON HI-TECH PARK (60→90 MW)            │
+  │                   UPTIME TIER III / TIER IV                     │
+  └───────┬─────────────────────────────────────────────┬──────────┘
+          │                                             │
+  ┌───────▼────────────┐                   ┌───────────▼──────────┐
+  │  <span class="hi">POWER INFRA</span>         │                   │  <span class="hi">COOLING INFRA</span>       │
+  │  HV substation     │                   │  Chiller Plant (N+1) │
+  │  UPS 2N redundant  │                   │  CRAC / CRAH units   │
+  │  Generator backup  │                   │  Liquid Cooling (AI) │
+  │  PUE target ≤1.35  │                   │  Free-cooling econ.  │
+  └───────┬────────────┘                   └───────────┬──────────┘
+          │                                            │
+  ┌───────▼────────────────────────────────────────────▼──────────┐
+  │                    <span class="hi2">IT HALL — 60 MW (expand→90 MW)</span>              │
+  │   AI GPU Clusters │ Cloud Servers │ HPC Nodes │ Storage NAS  │
+  │   Cisco N9000 Spine-Leaf Fabric (100G/400G/1.6T backbone)    │
+  └───────────────────────────────────────────────────────────────┘
+  │  SECURITY &amp; ELV: Access Control · CCTV AI · BMS EcoStruxure  │
+  │  CONNECTIVITY: Multi-carrier · Cross-connect · Dark fiber ring  │
+  └─────────────────────────────────────────────────────────────────
+        </pre>
+      </div>
+
+      <div class="why-box">
+        <div class="why-label">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN VIỆT NAM?</div>
+        <p>Hyperscale DC 60-90 MW tại SHTP mở ra cơ hội lớn cho các nhà thiết kế ELV/ICT: hệ thống Security &amp; Access Control quy mô enterprise, BMS tích hợp, cabling infrastructure 100G/400G/1.6T, fire suppression FM-200/Novec cho IT hall, và UPS/power monitoring. Với 4-5 dự án DC lớn đồng loạt tại TP.HCM, cơ hội công việc cho ELV consultant và SI tại Việt Nam là rất lớn trong 2027-2029.</p>
+      </div>
+    </div>
+
+    <div class="en-content">
+      <div class="news-title-vi">HCMC: $480M Hyperscale Data Center Breaks Ground Dec 3 — Starmason/Sembcorp at Saigon Hi-Tech Park</div>
+      <div class="news-body">
+        On <strong>December 3, 2026</strong>, Ho Chi Minh City officially breaks ground on a <strong>$480 million hyperscale data center</strong> at Saigon Hi-Tech Park (SHTP):
+        <ul>
+          <li><strong>Developer</strong>: Starmason — a joint venture between <strong>Sembcorp Development</strong> (Singapore) and <strong>BB Holding</strong> (Vietnam).</li>
+          <li><strong>Scale</strong>: 60 MW IT load initially, expandable to 90 MW. Designed to Uptime Institute Tier III standard, targeting Tier IV.</li>
+          <li><strong>Purpose</strong>: AI, cloud computing, big-data processing, and HPC workloads. HCMC People's Council Chairman Vo Van Minh expected to attend the ceremony.</li>
+          <li><strong>Context</strong>: 2026 has seen a cluster of major DC investments in HCMC: SAM DigitalHub ($1.5B), AIC ($2.1B), Evolution DC VN ($508M). Vietnam is emerging as Southeast Asia's leading data center destination.</li>
+        </ul>
+      </div>
+      <div class="why-box">
+        <div class="why-label">WHY THIS MATTERS FOR VIETNAM PROJECTS?</div>
+        <p>A 60-90 MW hyperscale DC at SHTP opens major opportunities for ELV/ICT designers: enterprise-scale security &amp; access control, BMS integration, 100G/400G/1.6T cabling infrastructure, FM-200/Novec fire suppression for IT halls, and UPS/power monitoring systems. With 4-5 large DC projects simultaneously in HCMC, demand for ELV consultants and system integrators in Vietnam is set to be enormous through 2027-2029.</p>
+      </div>
+    </div>
+
+    <div class="news-source">📡 Source: <a href="https://technode.global/2026/11/30/vietnam-hcmc-to-begin-building-480m-data-center-on-december-3/" target="_blank" rel="noopener">TechNode Global — Vietnam HCMC $480M DC</a></div>
+  </article>
+
+
+  <!-- ══════════════════════════════════════════════
+       TIN 4 — SECUTECH VIETNAM 2026
+  ══════════════════════════════════════════════ -->
+  <article class="news-item">
+    <div class="news-num">04</div>
+    <div class="news-tags">
+      <span class="tag">SECUTECH</span>
+      <span class="tag">VIETNAM</span>
+      <span class="tag">AI SECURITY</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Secutech Vietnam 2026: AI-Integrated Security &amp; Smart Infrastructure tại Hà Nội</div>
+      <div class="news-title-en">Secutech Vietnam 2026: AI-Integrated Security &amp; Smart Infrastructure in Hanoi</div>
+      <div class="news-body">
+        <strong>Secutech Vietnam 2026</strong> — triển lãm an ninh và công nghệ thông minh quy mô lớn nhất tại Việt Nam — diễn ra tại Hà Nội, tập trung vào ba chủ đề chính:
+        <ul>
+          <li><strong>AI-Integrated Security</strong>: Các hệ thống CCTV AI phân tích hành vi, nhận diện khuôn mặt, đếm người, phát hiện xâm nhập theo thời gian thực. Hikvision, Dahua, Axis, Bosch đều có gian hàng lớn.</li>
+          <li><strong>Smart Infrastructure &amp; Connected Safety</strong>: Tích hợp ELV — Fire Alarm, Access Control, BMS — vào nền tảng IoT thống nhất. Xu hướng "open platform" thay thế hệ thống độc quyền.</li>
+          <li><strong>Digital Transformation</strong>: Chuyển đổi số trong quản lý tòa nhà, bệnh viện, trường học và khu công nghiệp. Giải pháp Cloud-based VMS (Video Management System) và remote monitoring phổ biến.</li>
+          <li>Các nhà sản xuất ELV lớn: Hikvision, Dahua, Bosch Security, Honeywell, Hanwha Vision, Genetec đều tham dự và ra mắt giải pháp mới cho thị trường Việt Nam.</li>
+        </ul>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — HỆ THỐNG SECURITY TÍCH HỢP AI (CCTV + ACCESS + FIRE)</div>
+        <pre>
+  ┌─────────────────────────────────────────────────────────────────┐
+  │            UNIFIED SECURITY PLATFORM (AI-Powered)               │
+  │        Cloud VMS / On-Premise Server / Hybrid Deployment        │
+  └───────────┬────────────────┬──────────────────┬────────────────┘
+              │                │                  │
+  ┌───────────▼──────┐  ┌──────▼──────────┐  ┌───▼──────────────────┐
+  │  <span class="hi">IP CCTV AI Layer</span> │  │  <span class="hi">ACCESS CONTROL</span>  │  │  <span class="hi">FIRE ALARM</span>           │
+  │  PTZ 4K AI       │  │  Face Recognition│  │  Addressable Panel   │
+  │  Behavior Detect │  │  Multi-factor    │  │  Heat / Smoke AI     │
+  │  People Counter  │  │  Turnstile/Gate  │  │  Aspirating Detector │
+  │  ANPR/LPR        │  │  Intercom IP     │  │  Sprinkler (deluge)  │
+  │  Hikvision/Axis  │  │  Bosch/Honeywell │  │  Hochiki / Notifier  │
+  └────────┬─────────┘  └──────┬──────────┘  └─────────┬────────────┘
+           │                   │                        │
+  ┌────────▼───────────────────▼────────────────────────▼──────────┐
+  │             <span class="hi2">BMS / IBMS INTEGRATION LAYER (OPC-UA / BACnet)</span>       │
+  │   Energy · HVAC · Lighting · Elevator · Security Fusion        │
+  └─────────────────────────────────────────────────────────────────┘
+        </pre>
+      </div>
+
+      <div class="why-box">
+        <div class="why-label">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN VIỆT NAM?</div>
+        <p>Secutech Vietnam 2026 phản ánh xu hướng thị trường rõ ràng: các chủ đầu tư Việt Nam đang chuyển từ hệ thống độc quyền sang nền tảng mở, tích hợp AI và cloud. ELV consultant cần cập nhật spec cho CCTV AI, Access Control đa yếu tố và BMS/IBMS tích hợp để thắng thầu các dự án văn phòng, bệnh viện và khu công nghiệp. Đây cũng là cơ hội để tìm nhà phân phối mới và update BoM theo xu hướng 2027.</p>
+      </div>
+    </div>
+
+    <div class="en-content">
+      <div class="news-title-vi">Secutech Vietnam 2026: AI-Integrated Security &amp; Smart Infrastructure in Hanoi</div>
+      <div class="news-body">
+        <strong>Secutech Vietnam 2026</strong> — Vietnam's largest security and smart technology exhibition — took place in Hanoi, centered on three main themes:
+        <ul>
+          <li><strong>AI-Integrated Security</strong>: AI CCTV systems with behavior analytics, facial recognition, people counting, and real-time intrusion detection. Hikvision, Dahua, Axis, and Bosch all featured major booths.</li>
+          <li><strong>Smart Infrastructure &amp; Connected Safety</strong>: Integrating ELV systems — Fire Alarm, Access Control, BMS — into unified IoT platforms. The trend toward "open platforms" replacing proprietary systems was clearly dominant.</li>
+          <li><strong>Digital Transformation</strong>: Digitalization of building management for hospitals, schools, and industrial parks. Cloud-based VMS and remote monitoring solutions were widely showcased.</li>
+          <li>Major ELV manufacturers: Hikvision, Dahua, Bosch Security, Honeywell, Hanwha Vision, and Genetec all launched new solutions for the Vietnamese market.</li>
+        </ul>
+      </div>
+      <div class="why-box">
+        <div class="why-label">WHY THIS MATTERS FOR VIETNAM PROJECTS?</div>
+        <p>Secutech Vietnam 2026 clearly signals market direction: Vietnamese clients are shifting from proprietary systems to open platforms with AI and cloud. ELV consultants need to update specs for AI CCTV, multi-factor access control, and BMS/IBMS integration to win bids for offices, hospitals, and industrial parks. It is also an opportunity to source new distributors and update BoMs for 2027 projects.</p>
+      </div>
+    </div>
+
+    <div class="news-source">📡 Source: <a href="https://www.securityinformed.com/news/ai-integrated-solutions-secutech-vietnam-2026-co-5478-ga.1789724404.html" target="_blank" rel="noopener">Security Informed — AI Solutions Secutech Vietnam 2026</a> · <a href="https://secutechvietnam.tw.messefrankfurt.com/hochiminhcity/en/press/press-releases/2026/STVN26_OR.html" target="_blank" rel="noopener">Secutech Vietnam Press Release</a></div>
+  </article>
+
+
+  <!-- ══════════════════════════════════════════════
+       TIN 5 — CRESTRON
+  ══════════════════════════════════════════════ -->
+  <article class="news-item">
+    <div class="news-num">05</div>
+    <div class="news-tags">
+      <span class="tag">CRESTRON</span>
+      <span class="tag">AV</span>
+      <span class="tag">COLLABORATION</span>
+    </div>
+
+    <div class="vi-content">
+      <div class="news-title-vi">Crestron ra mắt Collab Compute Platform — Nền tảng AV thế hệ mới cho phòng họp AI</div>
+      <div class="news-title-en">Crestron Announces Collab Compute Platform — Next-Gen AV for AI-Ready Meeting Rooms</div>
+      <div class="news-body">
+        <strong>Crestron</strong> công bố <strong>Collab Compute Platform</strong> — một giải pháp compute tích hợp AI được thiết kế riêng cho collaboration room hiệu năng cao:
+        <ul>
+          <li><strong>Compute module tích hợp</strong>: Mini-PC/compute engine tích hợp trực tiếp vào hệ thống AV room, chạy các ứng dụng collaboration (Teams, Zoom Rooms, Webex) với AI noise cancellation và video enhancement on-device.</li>
+          <li><strong>AI-ready architecture</strong>: Tích hợp AI inferencing trực tiếp trên thiết bị — không phụ thuộc cloud. Phân tích transcript, real-time translation, và smart camera tracking chạy locally.</li>
+          <li><strong>Supporting Solutions</strong>: Kèm theo là các AV accessories được thiết kế tương thích — touch panels, cameras, và audio devices đều hỗ trợ ecosystem Crestron One. Tương thích với XiO Cloud management platform.</li>
+          <li>Crestron khẳng định giải pháp này giảm complexity hệ thống AV: 1 device thay thế AV receiver + UC compute + control system cũ.</li>
+        </ul>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">SƠ ĐỒ NGUYÊN LÝ — CRESTRON COLLAB COMPUTE PLATFORM (AI MEETING ROOM)</div>
+        <pre>
+  ┌─────────────────────────────────────────────────────────────────┐
+  │         CRESTRON COLLAB COMPUTE PLATFORM (1U / Wall-mount)      │
+  │   MS Teams Rooms / Zoom Rooms / Webex — AI Processing on-device │
+  └──────────┬─────────────────────────────────────┬───────────────┘
+             │                                     │
+  ┌──────────▼─────────────┐          ┌────────────▼───────────────┐
+  │  <span class="hi">AV INPUTS</span>              │          │  <span class="hi">AV OUTPUTS</span>              │
+  │  Camera PTZ (NDI/USB)  │          │  Display 1 (HDMI 2.1)      │
+  │  Wireless Collab (WPD) │          │  Display 2 (Confidence)    │
+  │  Tabletop Mic (Dante)  │          │  Ceiling Speaker (Dante)   │
+  │  Laptop (HDMI/USB-C)   │          │  HDBT Extender (remote mon)│
+  └──────────┬─────────────┘          └────────────▲───────────────┘
+             │                                     │
+  ┌──────────▼─────────────────────────────────────┴───────────────┐
+  │                <span class="hi2">AI ENGINE (On-Device Inferencing)</span>                │
+  │   Noise Cancellation · Smart Framing · Live Transcript/Trans.  │
+  │   Echo Cancellation · Speaker Attribution · Content Zoom       │
+  └─────────────────────────────────────────────────────────────────┘
+  │  MANAGEMENT: Crestron XiO Cloud · IT Dashboard · Remote Reboot │
+  └─────────────────────────────────────────────────────────────────
+        </pre>
+      </div>
+
+      <div class="why-box">
+        <div class="why-label">TẠI SAO QUAN TRỌNG VỚI DỰ ÁN VIỆT NAM?</div>
+        <p>Phòng họp hybrid AI là xu hướng thiết kế chủ đạo cho văn phòng và trường đại học cao cấp tại Việt Nam 2026-2028. Crestron Collab Compute Platform giúp AV designer đơn giản hóa hệ thống — ít SKU, ít điểm lỗi — đồng thời đưa AI on-device vào spec mà không cần hạ tầng cloud phức tạp. Đây là lựa chọn phù hợp để tư vấn cho các dự án văn phòng A+ và campus đại học tại TP.HCM và Hà Nội.</p>
+      </div>
+    </div>
+
+    <div class="en-content">
+      <div class="news-title-vi">Crestron Announces Collab Compute Platform — Next-Gen AV for AI-Ready Meeting Rooms</div>
+      <div class="news-body">
+        <strong>Crestron</strong> announced the <strong>Collab Compute Platform</strong> — an AI-integrated compute solution designed specifically for high-performance collaboration rooms:
+        <ul>
+          <li><strong>Integrated compute module</strong>: A mini-PC/compute engine built directly into the AV room system, running collaboration apps (Teams, Zoom Rooms, Webex) with on-device AI noise cancellation and video enhancement.</li>
+          <li><strong>AI-ready architecture</strong>: AI inferencing runs on-device without cloud dependency — live transcription, real-time translation, and smart camera tracking all processed locally.</li>
+          <li><strong>Supporting Solutions</strong>: Paired with compatible AV accessories — touch panels, cameras, and audio devices all supporting the Crestron One ecosystem. Compatible with XiO Cloud management platform.</li>
+          <li>Crestron positions this as a system simplification: one device replacing AV receiver + UC compute + legacy control system.</li>
+        </ul>
+      </div>
+      <div class="why-box">
+        <div class="why-label">WHY THIS MATTERS FOR VIETNAM PROJECTS?</div>
+        <p>AI hybrid meeting rooms are the dominant design trend for premium offices and universities in Vietnam 2026-2028. The Crestron Collab Compute Platform helps AV designers simplify the system — fewer SKUs, fewer failure points — while introducing on-device AI without complex cloud infrastructure. It is the right choice to specify for Grade A+ office and university campus projects in HCMC and Hanoi.</p>
+      </div>
+    </div>
+
+    <div class="news-source">📡 Source: <a href="https://www.avnetwork.com/products/crestron-announces-collab-compute-platform-and-supporting-solutions" target="_blank" rel="noopener">AVNetwork — Crestron Collab Compute Platform</a></div>
+  </article>
+
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h3 class="vi-content">CẦN TƯ VẤN ELV/ICT/AV CHO DỰ ÁN CỦA BẠN?</h3>
+    <h3 class="en-content">NEED ELV/ICT/AV CONSULTING FOR YOUR PROJECT?</h3>
+    <p class="vi-content">Paul Le — ELV/ICT/AV Design Director với kinh nghiệm thiết kế hàng trăm dự án văn phòng, bệnh viện, trường học và data center tại Việt Nam. Liên hệ để tư vấn chuyên sâu về BoM, thiết kế hệ thống và hỗ trợ tender.</p>
+    <p class="en-content">Paul Le — ELV/ICT/AV Design Director with proven experience across hundreds of office, hospital, school, and data center projects in Vietnam. Contact for expert advice on BoM, system design, and tender support.</p>
+    <a href="https://elvconsultant.com/#contact" class="cta-btn">LIÊN HỆ TƯ VẤN / CONTACT →</a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L25.2 8.5V21.5L14 28L2.8 21.5V8.5L14 2Z" fill="none" stroke="#00C8E0" stroke-width="1.5"/>
+          <text x="14" y="18" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="7" font-weight="700" fill="#00C8E0">PL</text>
+        </svg>
+        <span class="logo-text" style="font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:#F0F4F8;">PAUL LE CONSULTANT</span>
+      </a>
+      <p class="footer-copy" style="margin-top:0.5rem;">© 2026 Paul Le. ELV · ICT · AV Design Director.</p>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#services">Services</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <div class="footer-domain">elvconsultant.com</div>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.querySelectorAll('.vi-content').forEach(e=>e.style.display=l==='vi'?'':'none');
+  document.querySelectorAll('.en-content').forEach(e=>e.style.display=l==='en'?'':'none');
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  try{localStorage.setItem('lang',l);}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  try{setLang(localStorage.getItem('lang')||'vi');}catch(e){setLang('vi');}
+});
+</script>
+</body>
+</html>
