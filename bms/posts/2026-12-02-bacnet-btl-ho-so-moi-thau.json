@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-02",
+ "slug": "bacnet-btl-ho-so-moi-thau",
+ "pillar_vi": "So sánh kỹ thuật & giải pháp",
+ "pillar_en": "Technical comparison",
+ "title_vi": "BACnet BTL trong hồ sơ mời thầu",
+ "title_en": "BACnet BTL in tender specifications",
+ "lead_vi": "Ghi \"hỗ trợ BACnet\" trong hồ sơ mời thầu gần như không ràng buộc gì. Ghi đúng device profile và yêu cầu BTL listing theo model, nhà thầu phải chứng minh bằng hồ sơ và bằng phép thử tại công trường.",
+ "lead_en": "Writing \"BACnet compatible\" in a tender binds almost nothing. Name the device profile and require a BTL listing per model, and the contractor has to prove it on paper and on site.",
+ "tags": [
+  "BACnet",
+  "BTL",
+  "Device profile",
+  "PICS",
+  "Hồ sơ mời thầu",
+  "Diamond Controls",
+  "Niagara 4",
+  "Mitsubishi Electric"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1758101755915-462eddc23f57?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Kỹ sư đo kiểm tủ điều khiển bằng đồng hồ vạn năng",
+  "credit": "Toolmash Expo",
+  "credit_url": "https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 650\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SĐNL các device profile BACnet và chuỗi kiểm tra BTL trong hồ sơ mời thầu\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em;}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.p{fill:#C9A96A;font-size:12px;}</style><path class=\"ln\" d=\"M290 144V176M290 264V296M290 384V416M290 504V536\"/><path class=\"ln\" d=\"M770 144V176M770 264V296M770 384V416\"/><rect class=\"b2\" x=\"20\" y=\"56\" width=\"540\" height=\"88\"/><text class=\"t\" x=\"36\" y=\"82\">B-OWS / B-AWS · Operator workstation</text><text class=\"s\" x=\"36\" y=\"103\">Niagara 4 web client · graphics · alarm acknowledge</text><text class=\"s\" x=\"36\" y=\"120\">Reads and writes every controller below</text><rect class=\"b\" x=\"20\" y=\"176\" width=\"540\" height=\"88\"/><text class=\"t\" x=\"36\" y=\"202\">B-BC · Building controller</text><text class=\"s\" x=\"36\" y=\"223\">Data share · alarm · schedule · trend · backup / restore</text><text class=\"s\" x=\"36\" y=\"240\">Typical spec role: Niagara controller, e.g. DCM 9000</text><rect class=\"b\" x=\"20\" y=\"296\" width=\"540\" height=\"88\"/><text class=\"t\" x=\"36\" y=\"322\">B-AAC · Advanced application controller</text><text class=\"s\" x=\"36\" y=\"343\">Data share · alarm · schedule · no trend required</text><text class=\"s\" x=\"36\" y=\"360\">Typical spec role: plant DDC for AHU, chiller, pumps</text><rect class=\"b\" x=\"20\" y=\"416\" width=\"540\" height=\"88\"/><text class=\"t\" x=\"36\" y=\"442\">B-ASC · Application specific controller</text><text class=\"s\" x=\"36\" y=\"463\">Data share only · no alarm, schedule or trend</text><text class=\"s\" x=\"36\" y=\"480\">Typical spec role: FCU, VAV, unitary controllers</text><rect class=\"b2\" x=\"20\" y=\"536\" width=\"540\" height=\"88\"/><text class=\"t\" x=\"36\" y=\"562\">B-SA / B-SS · Smart actuator / sensor</text><text class=\"s\" x=\"36\" y=\"583\">Serves or accepts one value</text><text class=\"s\" x=\"36\" y=\"600\">Valve actuator, room sensor on the bus</text><text class=\"p\" x=\"302\" y=\"168\">BACnet/IP</text><text class=\"p\" x=\"302\" y=\"288\">BACnet/IP</text><text class=\"p\" x=\"302\" y=\"408\">BACnet MS/TP or BACnet/IP</text><text class=\"p\" x=\"302\" y=\"528\">BACnet MS/TP</text><rect class=\"b\" x=\"600\" y=\"56\" width=\"340\" height=\"88\"/><text class=\"t\" x=\"616\" y=\"82\">Tender specification</text><text class=\"s\" x=\"616\" y=\"103\">Required profile per device role</text><text class=\"s\" x=\"616\" y=\"120\">BTL listed · ANSI/ASHRAE 135 revision</text><rect class=\"b\" x=\"600\" y=\"176\" width=\"340\" height=\"88\"/><text class=\"t\" x=\"616\" y=\"202\">Submittal</text><text class=\"s\" x=\"616\" y=\"223\">PICS + BTL listing per model</text><text class=\"s\" x=\"616\" y=\"240\">Firmware revision matches the listing</text><rect class=\"b\" x=\"600\" y=\"296\" width=\"340\" height=\"88\"/><text class=\"t\" x=\"616\" y=\"322\">Engineer review</text><text class=\"s\" x=\"616\" y=\"343\">Profile line and BIBB list vs spec</text><text class=\"s\" x=\"616\" y=\"360\">Reject brochure-only claims</text><rect class=\"b\" x=\"600\" y=\"416\" width=\"340\" height=\"88\"/><text class=\"t\" x=\"616\" y=\"442\">Commissioning test</text><text class=\"s\" x=\"616\" y=\"463\">Run the BIBBs on site: read, write,</text><text class=\"s\" x=\"616\" y=\"480\">alarm, schedule, trend, backup</text><text class=\"p\" x=\"782\" y=\"168\">contractor submits</text><text class=\"p\" x=\"782\" y=\"288\">review</text><text class=\"p\" x=\"782\" y=\"408\">site test</text><rect class=\"b2\" x=\"600\" y=\"536\" width=\"340\" height=\"88\"/><text class=\"t\" x=\"616\" y=\"562\">Stackable profiles</text><text class=\"s\" x=\"616\" y=\"583\">B-RTR router · B-BBMD · B-GW gateway</text><text class=\"s\" x=\"616\" y=\"600\">Add on top of B-BC / B-AAC if used</text><text class=\"k\" x=\"20\" y=\"34\">BACNET DEVICE PROFILES · ANNEX L</text><text class=\"k\" x=\"600\" y=\"34\">TENDER CHAIN</text></svg>",
+  "caption_vi": "SĐNL: 5 bậc device profile BACnet theo Annex L của ANSI/ASHRAE 135, vị trí điển hình của từng loại thiết bị trên mạng BACnet/IP và MS/TP, và chuỗi kiểm tra BTL từ hồ sơ mời thầu đến nghiệm thu.",
+  "caption_en": "Five BACnet device profile tiers per ANSI/ASHRAE 135 Annex L, the typical place of each device type on BACnet/IP and MS/TP, and the BTL check chain from tender to commissioning."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Phần lớn hồ sơ mời thầu BMS chỉ ghi một dòng: \"thiết bị hỗ trợ giao thức mở BACnet\". Dòng này đúng với một cảm biến chỉ trả về 1 giá trị, và cũng đúng với một controller cấp tòa nhà có cảnh báo, lịch, trend và sao lưu. Hai thiết bị đó khác nhau hoàn toàn về chức năng.</p><p>Hậu quả thường gặp khi nghiệm thu: DDC phòng máy đọc được điểm nhưng không tự sinh cảnh báo, không giữ lịch chạy khi mất kết nối với server, hoặc server không ghi được giá trị xuống. Lúc đó hợp đồng không có căn cứ để yêu cầu sửa, vì thiết bị vẫn \"hỗ trợ BACnet\".</p>",
+   "en": "<p>Most BMS tenders carry one line: \"devices shall support the open BACnet protocol\". That line is true of a sensor that serves a single value, and equally true of a building controller with alarms, schedules, trends and backup. The two devices do very different jobs.</p><p>The typical result at commissioning: a plant DDC whose points can be read but which raises no alarms of its own, loses its schedule when the server link drops, or refuses writes from the supervisor. The contract gives no grounds to demand a fix, because the device still \"supports BACnet\".</p>"
+  },
+  {
+   "h_vi": "Giải pháp: profile, PICS và BTL",
+   "h_en": "Solution: profile, PICS and BTL",
+   "vi": "<p>BACnet có sẵn công cụ để ghi yêu cầu chính xác. Đưa 3 thứ vào hồ sơ mời thầu:</p><ul><li><strong>Device profile cho từng vai trò:</strong> Annex L của ANSI/ASHRAE 135 định nghĩa các bậc B-BC, B-AAC, B-ASC, B-SA, B-SS cho controller và cảm biến, B-OWS/B-AWS cho trạm vận hành. Mỗi profile là một danh sách chức năng bắt buộc.</li><li><strong>PICS (Protocol Implementation Conformance Statement):</strong> bản khai của hãng về profile và danh sách BIBB (BACnet Interoperability Building Block) mà thiết bị thực hiện. Yêu cầu nộp PICS cho từng model trong hồ sơ đệ trình vật tư.</li><li><strong>BTL listing:</strong> BTL (BACnet Testing Laboratories) kiểm thử độc lập và đưa sản phẩm đạt vào danh sách tra cứu công khai trên btl.org. Chỉ sản phẩm có trong danh sách mới được dùng BTL Mark.</li></ul><p>PICS là lời khai. BTL listing là bằng chứng đã được thử. Hồ sơ mời thầu nên đòi cả hai.</p>",
+   "en": "<p>BACnet already has the tools to write a precise requirement. Put three things in the tender:</p><ul><li><strong>A device profile per role:</strong> Annex L of ANSI/ASHRAE 135 defines the B-BC, B-AAC, B-ASC, B-SA and B-SS tiers for controllers and sensors, and B-OWS/B-AWS for operator workstations. Each profile is a list of mandatory functions.</li><li><strong>PICS (Protocol Implementation Conformance Statement):</strong> the manufacturer's statement of the profile and the list of BIBBs (BACnet Interoperability Building Blocks) the device implements. Require a PICS for every model in the material submittal.</li><li><strong>BTL listing:</strong> BTL (BACnet Testing Laboratories) tests products independently and lists those that pass in a public database at btl.org. Only listed products may carry the BTL Mark.</li></ul><p>A PICS is a declaration. A BTL listing is evidence of testing. The tender should ask for both.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Chọn profile theo chức năng cần, không theo tên hãng:</strong> controller Niagara giữ lịch, trend, cảnh báo cho cả tòa nhà thì ghi B-BC. DDC phòng máy (AHU, chiller, bơm) cần tự cảnh báo và chạy lịch khi mất mạng thì tối thiểu B-AAC. DDC FCU, VAV chỉ trao đổi dữ liệu thì B-ASC là đủ, ghi cao hơn chỉ thu hẹp lựa chọn thiết bị.</li><li><strong>Profile xếp chồng:</strong> B-RTR (router), B-BBMD, B-GW (gateway) cộng thêm lên profile chính. Thiết bị vừa là DDC vừa route trục MS/TP lên BACnet/IP thì ghi ví dụ B-AAC + B-RTR.</li><li><strong>Khớp model và firmware:</strong> BTL listing gắn với model và phiên bản firmware cụ thể. Đối chiếu số model, firmware trên bản listing với thiết bị giao tại công trường.</li><li><strong>Ví dụ Diamond Controls:</strong> catalog Mitsubishi Electric Asia liệt kê chứng nhận BTL cho DCM-8044 / DCM-8044-D (DDC IP 16 điểm: 8 UI, 4 DO, 4 AO, BACnet/IP và MS/TP 9,6–115,2 kbps). Controller DCM 9000 được liệt kê UL 916, CE, FCC, RCM, CCC. Với model nào cần BTL theo hồ sơ mời thầu, DHP nộp bản listing theo đúng model và firmware.</li><li><strong>Nghiệm thu theo BIBB:</strong> mỗi BIBB là một hành vi cụ thể, ví dụ SCHED-I-B (lịch nội bộ) hay AE-N-I-B (tự phát thông báo cảnh báo). Biến danh sách BIBB của profile thành checklist thử tại công trường: đọc, ghi, cảnh báo, lịch, trend, sao lưu.</li></ul>",
+   "en": "<ul><li><strong>Pick the profile by function, not by brand:</strong> a Niagara controller that holds schedules, trends and alarms for the building is a B-BC. A plant DDC (AHU, chiller, pumps) that must raise alarms and run schedules when the network is down needs at least B-AAC. FCU and VAV controllers that only exchange data are fine as B-ASC; asking for more only narrows the device choice.</li><li><strong>Stacked profiles:</strong> B-RTR (router), B-BBMD and B-GW (gateway) add on top of the main profile. A DDC that also routes an MS/TP trunk onto BACnet/IP is specified as, for example, B-AAC + B-RTR.</li><li><strong>Match model and firmware:</strong> a BTL listing covers a specific model and firmware revision. Check the model number and firmware on the listing against the device delivered to site.</li><li><strong>Diamond Controls example:</strong> the Mitsubishi Electric Asia catalogue lists BTL certification for the DCM-8044 / DCM-8044-D (16-point IP DDC: 8 UI, 4 DO, 4 AO, BACnet/IP and MS/TP at 9.6–115.2 kbps). The DCM 9000 controller is listed with UL 916, CE, FCC, RCM and CCC. For any model a tender requires to be BTL listed, DHP submits the listing for that exact model and firmware.</li><li><strong>Commission by BIBB:</strong> each BIBB is a specific behaviour, such as SCHED-I-B (internal scheduling) or AE-N-I-B (originates alarm notifications). Turn the profile's BIBB list into a site test checklist: read, write, alarm, schedule, trend, backup.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<ul><li>Hồ sơ mời thầu và thuyết minh thiết kế BMS cho tòa văn phòng, khách sạn, bệnh viện: thêm một bảng profile theo vai trò thiết bị như bảng dưới.</li><li>Dự án nhiều gói thầu (HVAC, chiller, BMS do các nhà thầu khác nhau): profile và BTL là ngôn ngữ chung để các gói kết nối được với nhau mà không phải đàm phán lại.</li><li>Cải tạo, mở rộng hệ thống có sẵn: đọc PICS của thiết bị cũ trước để biết controller mới cần profile nào để ghi, đọc và nhận cảnh báo từ chúng.</li><li>Đánh giá hồ sơ dự thầu: loại bỏ thiết bị chỉ có tuyên bố trên brochure, không có PICS hoặc listing.</li></ul>",
+   "en": "<ul><li>BMS tenders and design statements for offices, hotels and hospitals: add a profile-per-role table like the one below.</li><li>Projects split across packages (HVAC, chiller, BMS by different contractors): profiles and BTL are the shared language that lets the packages connect without renegotiation.</li><li>Retrofits and extensions: read the existing devices' PICS first to know which profile the new controller needs to read, write and receive alarms from them.</li><li>Bid evaluation: reject devices backed only by a brochure claim, with no PICS or listing.</li></ul>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Chức năng bắt buộc theo device profile (tóm tắt theo Annex L)",
+  "caption_en": "Mandatory functions by device profile (summary of Annex L)",
+  "head": [
+   "Profile",
+   "Vai trò / Role",
+   "Cảnh báo / Alarm",
+   "Lịch / Schedule",
+   "Trend",
+   "Sao lưu / Backup"
+  ],
+  "rows": [
+   [
+    "B-BC",
+    "Controller tòa nhà / Building controller",
+    "Có / Yes",
+    "Có / Yes",
+    "Có / Yes",
+    "Có / Yes"
+   ],
+   [
+    "B-AAC",
+    "DDC phòng máy / Plant DDC",
+    "Có / Yes",
+    "Có / Yes",
+    "Không bắt buộc / Not required",
+    "Không bắt buộc / Not required"
+   ],
+   [
+    "B-ASC",
+    "DDC FCU, VAV / Unitary DDC",
+    "Không bắt buộc / Not required",
+    "Không bắt buộc / Not required",
+    "Không bắt buộc / Not required",
+    "Không bắt buộc / Not required"
+   ],
+   [
+    "B-SA / B-SS",
+    "Actuator, cảm biến / Actuator, sensor",
+    "Không / No",
+    "Không / No",
+    "Không / No",
+    "Không / No"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Chipkin, BACnet Device Profiles: a \"BACnet device\" is many different things (ANSI/ASHRAE 135-2024 Annex L)",
+   "url": "https://docs.chipkin.com/news/bacnet-device-profiles/"
+  },
+  {
+   "title": "BACnet International, BTL FAQs",
+   "url": "https://bacnet.org/faq-category/btl-faqs/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (2023) and DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "\"Supports BACnet\" fits a 1-value sensor and a building controller alike. In a BMS tender it binds nothing.\n\nSpecify instead:\n• Device profile per role: B-BC, B-AAC, B-ASC\n• PICS for every model\n• BTL listing matching model and firmware\n• Site test by BIBB\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "Hồ sơ mời thầu BMS ghi \"hỗ trợ BACnet\" thì gần như không ràng buộc được gì: 1 cảm biến trả về 1 giá trị cũng là thiết bị BACnet.\n\nCách ghi để nhà thầu phải chứng minh:\n1. Device profile theo vai trò: controller tòa nhà B-BC (cảnh báo, lịch, trend, sao lưu), DDC phòng máy tối thiểu B-AAC, DDC FCU/VAV B-ASC. Router MS/TP thì cộng thêm B-RTR.\n2. Nộp PICS cho từng model: bản khai profile và danh sách BIBB.\n3. BTL listing đúng model và firmware, tra trên btl.org. PICS là lời khai, BTL là bằng chứng đã thử.\n4. Nghiệm thu theo BIBB: đọc, ghi, cảnh báo, lịch, trend, sao lưu.\n\nVí dụ: catalog Mitsubishi Electric liệt kê chứng nhận BTL cho DDC IP DCM-8044 / 8044-D.\n\nBài đầy đủ kèm sơ đồ nguyên lý và bảng profile: https://elvconsultant.com/blog/bms/2026-12-02-bacnet-btl-ho-so-moi-thau.html\n\nGửi mặt bằng và danh sách thiết bị, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #BACnet #MitsubishiElectric #DiamondControls #Niagara4"
+}

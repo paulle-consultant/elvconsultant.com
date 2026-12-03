@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-03",
+ "slug": "reset-nhiet-do-nuoc-lanh-chiller-plant",
+ "pillar_vi": "Năng lượng & pháp lý",
+ "pillar_en": "Energy & compliance",
+ "title_vi": "Reset nhiệt độ nước lạnh chiller plant",
+ "title_en": "Chilled water reset for chiller plants",
+ "lead_vi": "Nước lạnh 7 °C cố định quanh năm là thói quen, không phải yêu cầu của tải. Cho các AHU gửi request và để DCM 9000 trim setpoint lên tới 10 °C khi tải thấp.",
+ "lead_en": "A fixed 7 °C chilled water setpoint is a habit, not a load requirement. Let the AHUs send requests and let the DCM 9000 trim the setpoint up to 10 °C when load is low.",
+ "tags": [
+  "Chiller plant",
+  "CHW reset",
+  "Trim & Respond",
+  "ASHRAE Guideline 36",
+  "DCM 9000",
+  "Niagara 4",
+  "Mitsubishi Electric"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1660543228680-748e1abd1f9e?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Đường ống trong phòng máy",
+  "credit": "iSawRed",
+  "credit_url": "https://unsplash.com/photos/a-close-up-of-a-machine-pCZsRKT-_Ns"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 560\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SĐNL reset nhiệt độ nước lạnh theo Trim and Respond trên DCM 9000\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}</style><path class=\"ln\" d=\"M310 130V462M310 242H220M310 352H220\"/><path class=\"ln\" d=\"M310 462H220\"/><path class=\"ln\" d=\"M650 130V462M650 242H730M650 352H730\"/><path class=\"fw\" d=\"M650 462H730\"/><rect class=\"b\" x=\"290\" y=\"30\" width=\"380\" height=\"100\"/><text class=\"t\" x=\"306\" y=\"56\">DCM 9000 · Niagara 4</text><text class=\"s\" x=\"306\" y=\"77\">Plant supervisor · trend · alarm</text><text class=\"s\" x=\"306\" y=\"94\">Reads CHW requests, writes setpoints</text><text class=\"s\" x=\"306\" y=\"111\">IO-R-34 on the expansion bus</text><rect class=\"b\" x=\"20\" y=\"200\" width=\"200\" height=\"84\"/><text class=\"t\" x=\"36\" y=\"226\">AHU-1 · DCM-8044</text><text class=\"s\" x=\"36\" y=\"247\">CHW valve % · SAT</text><text class=\"s\" x=\"36\" y=\"264\">Sends CHW request</text><rect class=\"b\" x=\"20\" y=\"310\" width=\"200\" height=\"84\"/><text class=\"t\" x=\"36\" y=\"336\">AHU-2 · DCM-8044</text><text class=\"s\" x=\"36\" y=\"357\">CHW valve % · SAT</text><text class=\"s\" x=\"36\" y=\"374\">BACnet router for MS/TP</text><rect class=\"b2\" x=\"20\" y=\"420\" width=\"200\" height=\"84\"/><text class=\"t\" x=\"36\" y=\"446\">FCU zone · DCM-8446</text><text class=\"s\" x=\"36\" y=\"467\">Zone temp · valve %</text><text class=\"s\" x=\"36\" y=\"484\">Request via AHU-2 router</text><rect class=\"b2\" x=\"340\" y=\"200\" width=\"270\" height=\"304\"/><text class=\"t\" x=\"356\" y=\"226\">Trim &amp; Respond · CHWST</text><text class=\"s\" x=\"356\" y=\"247\">Range 7.0 °C to 10.0 °C</text><text class=\"s\" x=\"356\" y=\"264\">Every 5 min: trim +0.2 °C</text><text class=\"s\" x=\"356\" y=\"281\">Per request: respond -0.3 °C</text><text class=\"s\" x=\"356\" y=\"298\">Ignore the first 2 requests</text><text class=\"s\" x=\"356\" y=\"315\">Max step: -0.6 °C per cycle</text><text class=\"s\" x=\"356\" y=\"332\">Request: valve &gt; 95% for 2 min</text><text class=\"s\" x=\"356\" y=\"349\">Clear: valve &lt; 85%</text><text class=\"s\" x=\"356\" y=\"366\">Cap max by AHU off-coil dew point</text><text class=\"s\" x=\"356\" y=\"383\">Reset pump ΔP first,</text><text class=\"s\" x=\"356\" y=\"400\">then raise CHWST</text><text class=\"s\" x=\"356\" y=\"417\">Fallback 7.0 °C on comms loss</text><rect class=\"b\" x=\"730\" y=\"200\" width=\"210\" height=\"84\"/><text class=\"t\" x=\"746\" y=\"226\">Chillers ×3</text><text class=\"s\" x=\"746\" y=\"247\">CHWST setpoint write</text><text class=\"s\" x=\"746\" y=\"264\">Status · alarm · kW</text><rect class=\"b\" x=\"730\" y=\"310\" width=\"210\" height=\"84\"/><text class=\"t\" x=\"746\" y=\"336\">CHW pumps VSD ×3</text><text class=\"s\" x=\"746\" y=\"357\">Speed from header ΔP</text><text class=\"s\" x=\"746\" y=\"374\">ΔP setpoint resets first</text><rect class=\"b2\" x=\"730\" y=\"420\" width=\"210\" height=\"84\"/><text class=\"t\" x=\"746\" y=\"446\">Plant sensors</text><text class=\"s\" x=\"746\" y=\"467\">CHWS / CHWR temp</text><text class=\"s\" x=\"746\" y=\"484\">Header ΔP · flow</text><text class=\"p\" x=\"304\" y=\"236\" text-anchor=\"end\">BACnet/IP</text><text class=\"p\" x=\"304\" y=\"346\" text-anchor=\"end\">BACnet/IP</text><text class=\"p\" x=\"304\" y=\"456\" text-anchor=\"end\">BACnet MS/TP</text><text class=\"p\" x=\"656\" y=\"236\">BACnet/IP</text><text class=\"p\" x=\"656\" y=\"346\">Modbus RTU</text><text class=\"p\" x=\"656\" y=\"456\">Hard-wired</text><text class=\"p\" x=\"320\" y=\"160\">Requests up</text><text class=\"p\" x=\"640\" y=\"160\" text-anchor=\"end\">Setpoints down</text></svg>",
+  "caption_vi": "SĐNL: DDC AHU gửi request nước lạnh qua BACnet/IP và MS/TP, DCM 9000 chạy Trim & Respond, ghi setpoint xuống chiller và setpoint ΔP cho bơm biến tần; cảm biến plant đi dây cứng về IO-R-34.",
+  "caption_en": "Schematic: AHU DDCs send chilled water requests over BACnet/IP and MS/TP, the DCM 9000 runs Trim & Respond and writes the chiller setpoint and the VSD pump ΔP setpoint; plant sensors are hard-wired to an IO-R-34."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Phần lớn chiller plant ở Việt Nam chạy nước lạnh cố định 7 °C quanh năm, kể cả lúc tòa nhà chỉ còn 30 đến 40% tải vào buổi tối hay mùa mưa. Chiller phải nâng chênh áp môi chất để giữ một nhiệt độ thấp hơn mức các AHU thực sự cần, và phần điện năng đó không mang lại gì cho người dùng.</p><p>Cách sửa thường gặp là vận hành viên tự chỉnh setpoint lên 8 hoặc 9 °C. Không có logic đi kèm, một phòng họp đông người hay một AHU xử lý khí tươi sẽ thiếu lạnh, độ ẩm tăng, và setpoint lại bị kéo về 7 °C rồi để nguyên đó.</p>",
+   "en": "<p>Most chiller plants in Vietnam hold 7 °C chilled water all year, even when the building sits at 30 to 40% load in the evening or the rainy season. The chiller keeps a higher refrigerant lift to hold a temperature lower than any AHU actually needs, and that energy buys the occupants nothing.</p><p>The usual fix is an operator raising the setpoint to 8 or 9 °C by hand. With no logic behind it, one crowded meeting room or a fresh-air AHU runs short of cooling, humidity climbs, and the setpoint goes back to 7 °C and stays there.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Cho phụ tải quyết định nhiệt độ nước lạnh. Mỗi DDC AHU gửi một \"request\" khi van nước lạnh mở trên 95% liên tục 2 phút. Controller DCM 9000 chạy Niagara 4 đếm request và chạy vòng Trim &amp; Respond, cách reset được ASHRAE Guideline 36 đề xuất cho setpoint nước lạnh và nước nóng của plant:</p><ul><li>Không có request: cứ 5 phút <strong>trim</strong> setpoint lên 0,2 °C, tối đa 10 °C.</li><li>Có request: <strong>respond</strong> hạ 0,3 °C cho mỗi request sau khi bỏ qua 2 request đầu, tối đa 0,6 °C mỗi chu kỳ, thấp nhất 7 °C.</li><li>Trước khi nâng nhiệt độ, hạ setpoint chênh áp bơm về mức thấp nhất còn đủ cho van xa nhất. Bơm biến tần giảm tốc trước, chiller hưởng lợi sau.</li></ul><p>Một nghiên cứu của PNNL mô phỏng các chiến lược reset trong Guideline 36 ghi nhận mức tiết kiệm tới 20% mùa cấp lạnh so với điều khiển cơ sở. Đây là kết quả mô phỏng, con số thực của từng tòa nhà phải đo bằng trend trước và sau.</p>",
+   "en": "<p>Let the loads decide the chilled water temperature. Each AHU DDC raises a \"request\" when its chilled water valve stays above 95% for 2 minutes. The DCM 9000 controller on Niagara 4 counts requests and runs a Trim &amp; Respond loop, the reset method ASHRAE Guideline 36 suggests for plant chilled and hot water setpoints:</p><ul><li>No requests: every 5 minutes <strong>trim</strong> the setpoint up by 0.2 °C, up to 10 °C.</li><li>Requests present: <strong>respond</strong> down 0.3 °C per request after ignoring the first 2, at most 0.6 °C per cycle, never below 7 °C.</li><li>Before raising the temperature, bring the pump differential pressure setpoint down to the lowest value the most remote valve still accepts. The VSD pumps slow first, the chillers gain after.</li></ul><p>A PNNL study simulating the Guideline 36 reset strategies reports savings of up to 20% in the cooling season against baseline control. That is a simulation; the real figure for a given building has to be measured with before and after trends.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Giới hạn ẩm:</strong> khí hậu Việt Nam ẩm, nên giới hạn trên của setpoint không cố định 10 °C mà lấy min(10 °C, điểm sương yêu cầu sau coil AHU khí tươi trừ 1 °C). AHU khí tươi nên luôn được phép gửi request.</li><li><strong>Request có trễ:</strong> bật ở 95%, xóa ở 85%. Không có dải trễ, vòng reset dao động theo chu kỳ 5 phút.</li><li><strong>Bỏ qua request:</strong> số request bỏ qua (ở đây 2) loại bỏ một phòng \"rogue\" có van kẹt. Niagara nên có trang thống kê request theo từng AHU để tìm phòng đó.</li><li><strong>Mất kết nối:</strong> nếu DCM 9000 mất liên lạc với chiller quá 10 phút, setpoint quay về 7 °C ở phía chiller.</li><li><strong>Phần cứng:</strong> AHU dùng DCM-8044 (8 UI, 4 DO, 4 AO, BACnet IP). DCM-8044 làm BACnet router cho DCM-8446 ở FCU zone qua MS/TP. Cảm biến CHWS, CHWR, ΔP header đi dây cứng về IO-R-34 (16 UI, 10 DO, 8 AO) trên DCM 9000.</li></ul>",
+   "en": "<ul><li><strong>Humidity cap:</strong> Vietnam is humid, so the upper limit is not a flat 10 °C but min(10 °C, required fresh-air AHU off-coil dew point minus 1 °C). Fresh-air AHUs should always be allowed to send requests.</li><li><strong>Request hysteresis:</strong> set at 95%, clear at 85%. Without it the reset loop hunts on the 5-minute cycle.</li><li><strong>Ignored requests:</strong> ignoring the first 2 filters out one rogue zone with a stuck valve. Niagara should show a request count per AHU so that zone can be found.</li><li><strong>Comms loss:</strong> if the DCM 9000 loses a chiller for more than 10 minutes, the chiller falls back to 7 °C locally.</li><li><strong>Hardware:</strong> AHUs on DCM-8044 (8 UI, 4 DO, 4 AO, BACnet IP). The DCM-8044 routes BACnet MS/TP to DCM-8446 zone controllers. CHWS, CHWR and header ΔP sensors are hard-wired to an IO-R-34 (16 UI, 10 DO, 8 AO) on the DCM 9000.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Hợp nhất với plant nước lạnh có bơm biến tần và AHU có van điều khiển tỷ lệ: văn phòng, khách sạn, trung tâm thương mại, bệnh viện (trừ các AHU phòng mổ, nên khóa nhiệt độ riêng). Với tòa nhà cải tạo, điều kiện là DDC AHU đọc được vị trí van và chiller nhận setpoint qua BACnet hoặc Modbus.</p><p>Không nên áp dụng khi plant chỉ có bơm lưu lượng cố định và van 3 ngã: nhiệt độ cao hơn kéo theo lưu lượng không đổi, phần tiết kiệm nhỏ.</p>",
+   "en": "<p>Best fit: chilled water plants with VSD pumps and AHUs with modulating valves, in offices, hotels, malls and hospitals (operating theatre AHUs excepted, they get their own fixed limits). For retrofits the conditions are AHU DDCs that read valve position and chillers that accept a setpoint over BACnet or Modbus.</p><p>Skip it where the plant has constant-speed pumps and 3-way valves: a warmer setpoint with fixed flow saves little.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Tham số Trim & Respond nhiệt độ nước lạnh (giá trị khởi đầu, chỉnh khi chạy thử)",
+  "caption_en": "Chilled water Trim & Respond parameters (starting values, tuned at commissioning)",
+  "head": [
+   "Tham số / Parameter",
+   "Giá trị / Value",
+   "Ghi chú / Note"
+  ],
+  "rows": [
+   [
+    "SPmin",
+    "7,0 °C",
+    "Thiết kế / Design CHWST"
+   ],
+   [
+    "SPmax",
+    "10,0 °C",
+    "Hoặc giới hạn điểm sương / Or dew point cap"
+   ],
+   [
+    "Chu kỳ / Time step",
+    "5 min",
+    "Delay 10 min sau khởi động / after start"
+   ],
+   [
+    "Ignore (I)",
+    "2",
+    "Lọc phòng rogue / Filters rogue zone"
+   ],
+   [
+    "Trim",
+    "+0,2 °C",
+    "Khi request ≤ I / When requests ≤ I"
+   ],
+   [
+    "Respond",
+    "-0,3 °C",
+    "Mỗi request vượt I / Per request above I"
+   ],
+   [
+    "Max respond",
+    "-0,6 °C",
+    "Mỗi chu kỳ / Per cycle"
+   ],
+   [
+    "Request on / off",
+    "95% / 85%",
+    "Van CHW 2 min / CHW valve 2 min"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "PNNL (2025), Energy saving estimation of ASHRAE Guideline 36 supervisory setpoint reset controls",
+   "url": "https://www.pnnl.gov/publications/energy-saving-estimation-ashrae-guideline-36-supervisory-setpoint-reset-controls"
+  },
+  {
+   "title": "Trane Engineers Newsletter 50-2 (2021), ASHRAE Guideline 36 High-Performance Sequences of Operation",
+   "url": "https://www.trane.com/content/dam/Trane/Commercial/global/learning-center/engineers-newsletters/ADM-APN078-EN.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (2023) and DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "Most chiller plants hold 7 °C chilled water all year, even at 30% load.\n\nTrim & Respond reset:\n• AHU valve > 95% for 2 min = 1 request\n• No requests: +0.2 °C every 5 min, max 10 °C\n• Requests: -0.3 °C each\n• Reset pump ΔP first\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "Nước lạnh 7 °C cố định quanh năm, kể cả lúc tòa nhà chỉ còn 30% tải, là phần điện chiller chạy cho không ai dùng.\n\nCách reset nhiệt độ nước lạnh theo Trim & Respond (ASHRAE Guideline 36) trên DCM 9000 chạy Niagara 4:\n1. Mỗi AHU gửi 1 request khi van nước lạnh mở trên 95% liên tục 2 phút, xóa khi dưới 85%.\n2. Không có request: cứ 5 phút nâng setpoint 0,2 °C, tối đa 10 °C.\n3. Có request: hạ 0,3 °C mỗi request, bỏ qua 2 request đầu để lọc phòng có van kẹt.\n4. Hạ setpoint chênh áp bơm biến tần trước, rồi mới nâng nhiệt độ nước.\n5. Khí hậu ẩm: giới hạn trên lấy theo điểm sương sau coil AHU khí tươi.\n\nBài đầy đủ kèm sơ đồ nguyên lý và bảng tham số: https://elvconsultant.com/blog/bms/2026-12-03-reset-nhiet-do-nuoc-lanh-chiller-plant.html\n\nGửi mặt bằng và danh sách thiết bị, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #Chiller #MitsubishiElectric #DiamondControls #Niagara4"
+}

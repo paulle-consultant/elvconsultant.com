@@ -213,21 +213,24 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "GW-112 biến DCM-8446 thành DDC IP: Modbus bridge và BACnet router 32 thiết bị",
-   "status": "planned"
+   "status": "published",
+   "slug": "gw-112-dcm-8446-ddc-ip-bacnet-router"
   },
   {
    "date": "2026-12-02",
    "pillar": "So sánh kỹ thuật & giải pháp",
    "pillar_en": "Technical comparison",
    "topic": "BACnet BTL nghĩa là gì và vì sao ghi vào hồ sơ mời thầu",
-   "status": "planned"
+   "status": "published",
+   "slug": "bacnet-btl-ho-so-moi-thau"
   },
   {
    "date": "2026-12-03",
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "Chiến lược tối ưu chiller plant: reset nhiệt độ nước lạnh",
-   "status": "planned"
+   "status": "published",
+   "slug": "reset-nhiet-do-nuoc-lanh-chiller-plant"
   },
   {
    "date": "2026-12-04",

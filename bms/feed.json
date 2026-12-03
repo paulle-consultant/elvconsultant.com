@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-03",
+  "slug": "reset-nhiet-do-nuoc-lanh-chiller-plant",
+  "title_vi": "Reset nhiệt độ nước lạnh chiller plant",
+  "title_en": "Chilled water reset for chiller plants",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-03-reset-nhiet-do-nuoc-lanh-chiller-plant.html",
+  "x_post": "Most chiller plants hold 7 °C chilled water all year, even at 30% load.\n\nTrim & Respond reset:\n• AHU valve > 95% for 2 min = 1 request\n• No requests: +0.2 °C every 5 min, max 10 °C\n• Requests: -0.3 °C each\n• Reset pump ΔP first\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Nước lạnh 7 °C cố định quanh năm, kể cả lúc tòa nhà chỉ còn 30% tải, là phần điện chiller chạy cho không ai dùng.\n\nCách reset nhiệt độ nước lạnh theo Trim & Respond (ASHRAE Guideline 36) trên DCM 9000 chạy Niagara 4:\n1. Mỗi AHU gửi 1 request khi van nước lạnh mở trên 95% liên tục 2 phút, xóa khi dưới 85%.\n2. Không có request: cứ 5 phút nâng setpoint 0,2 °C, tối đa 10 °C.\n3. Có request: hạ 0,3 °C mỗi request, bỏ qua 2 request đầu để lọc phòng có van kẹt.\n4. Hạ setpoint chênh áp bơm biến tần trước, rồi mới nâng nhiệt độ nước.\n5. Khí hậu ẩm: giới hạn trên lấy theo điểm sương sau coil AHU khí tươi.\n\nBài đầy đủ kèm sơ đồ nguyên lý và bảng tham số: https://elvconsultant.com/blog/bms/2026-12-03-reset-nhiet-do-nuoc-lanh-chiller-plant.html\n\nGửi mặt bằng và danh sách thiết bị, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #Chiller #MitsubishiElectric #DiamondControls #Niagara4"
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "bacnet-btl-ho-so-moi-thau",
+  "title_vi": "BACnet BTL trong hồ sơ mời thầu",
+  "title_en": "BACnet BTL in tender specifications",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-02-bacnet-btl-ho-so-moi-thau.html",
+  "x_post": "\"Supports BACnet\" fits a 1-value sensor and a building controller alike. In a BMS tender it binds nothing.\n\nSpecify instead:\n• Device profile per role: B-BC, B-AAC, B-ASC\n• PICS for every model\n• BTL listing matching model and firmware\n• Site test by BIBB\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Hồ sơ mời thầu BMS ghi \"hỗ trợ BACnet\" thì gần như không ràng buộc được gì: 1 cảm biến trả về 1 giá trị cũng là thiết bị BACnet.\n\nCách ghi để nhà thầu phải chứng minh:\n1. Device profile theo vai trò: controller tòa nhà B-BC (cảnh báo, lịch, trend, sao lưu), DDC phòng máy tối thiểu B-AAC, DDC FCU/VAV B-ASC. Router MS/TP thì cộng thêm B-RTR.\n2. Nộp PICS cho từng model: bản khai profile và danh sách BIBB.\n3. BTL listing đúng model và firmware, tra trên btl.org. PICS là lời khai, BTL là bằng chứng đã thử.\n4. Nghiệm thu theo BIBB: đọc, ghi, cảnh báo, lịch, trend, sao lưu.\n\nVí dụ: catalog Mitsubishi Electric liệt kê chứng nhận BTL cho DDC IP DCM-8044 / 8044-D.\n\nBài đầy đủ kèm sơ đồ nguyên lý và bảng profile: https://elvconsultant.com/blog/bms/2026-12-02-bacnet-btl-ho-so-moi-thau.html\n\nGửi mặt bằng và danh sách thiết bị, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #BACnet #MitsubishiElectric #DiamondControls #Niagara4"
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "gw-112-dcm-8446-ddc-ip-bacnet-router",
+  "title_vi": "GW-112 biến DCM-8446 thành DDC IP",
+  "title_en": "GW-112 turns DCM-8446 into IP DDC",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-01-gw-112-dcm-8446-ddc-ip-bacnet-router.html",
+  "x_post": "A DCM-8446 is a 22-point RS-485 DDC. Add a GW-112 and it joins the IP network.\n\n• Ethernet: BACnet/IP or Modbus TCP\n• COM1: Modbus master for 4 devices\n• COM2: BACnet router or Modbus bridge, 32 devices\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "DCM-8446 là DDC 22 điểm trên RS-485. Phòng máy xa tủ trung tâm thì mọi điểm phải đi chung một trục RS-485 dài, polling chậm, đứt dây là mất cả trục.\n\nGắn module GW-112 vào khe trái, bộ DDC thành thiết bị IP:\n1. Ethernet 10/100: BACnet/IP hoặc Modbus TCP lên mạng BMS, cùng mạng với DCM 9000 Niagara 4.\n2. COM1: Modbus master cho tối đa 4 thiết bị dòng 8446. Thêm 4 remote IO 8 điểm, một bộ DDC quản lý 54 điểm ngay trong phòng máy.\n3. COM2: BACnet router hoặc Modbus bridge cho tối đa 32 thiết bị, ví dụ trục MS/TP của DDC FCU, VAV có sẵn khi cải tạo.\n\nLưu ý thiết kế: thiết bị sau router vẫn tính vào license Niagara, mỗi trục MS/TP cần network number riêng, và một trục chỉ chạy một giao thức.\n\nSơ đồ nguyên lý đầy đủ: https://elvconsultant.com/blog/bms/2026-12-01-gw-112-dcm-8446-ddc-ip-bacnet-router.html\n\nGửi mặt bằng phòng máy và danh sách thiết bị, DHP gửi lại SĐNL và BoM trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #Niagara4 #BACnet"
+ },
+ {
   "date": "2026-11-30",
   "slug": "ems-nha-may-fdi-nhat-iconics-melsec-fr",
   "title_vi": "EMS cho nhà máy FDI Nhật Bản",
