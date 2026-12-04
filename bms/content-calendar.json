@@ -213,28 +213,32 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "GW-112 biến DCM-8446 thành DDC IP: Modbus bridge và BACnet router 32 thiết bị",
-   "status": "planned"
+   "status": "published",
+   "slug": "gw-112-dcm-8446-ddc-ip-bacnet-router"
   },
   {
    "date": "2026-12-02",
    "pillar": "So sánh kỹ thuật & giải pháp",
    "pillar_en": "Technical comparison",
    "topic": "BACnet BTL nghĩa là gì và vì sao ghi vào hồ sơ mời thầu",
-   "status": "planned"
+   "status": "published",
+   "slug": "bacnet-btl-ho-so-moi-thau"
   },
   {
    "date": "2026-12-03",
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "Chiến lược tối ưu chiller plant: reset nhiệt độ nước lạnh",
-   "status": "planned"
+   "status": "published",
+   "slug": "reset-nhiet-do-nuoc-lanh-chiller-plant"
   },
   {
    "date": "2026-12-04",
    "pillar": "Tích hợp hệ thống",
    "pillar_en": "System integration",
    "topic": "BMS và GRMS khách sạn: ai điều khiển FCU phòng",
-   "status": "planned"
+   "status": "published",
+   "slug": "bms-grms-khach-san-ai-dieu-khien-fcu"
   },
   {
    "date": "2026-12-05",
@@ -276,6 +280,104 @@
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "BMS làm nền đo đếm và kiểm chứng tiết kiệm năng lượng (M&V)",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-11",
+   "pillar": "Tích hợp hệ thống",
+   "pillar_en": "System integration",
+   "topic": "Tích hợp máy phát điện và ATS vào BMS qua Modbus",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-12",
+   "pillar": "Bài toán thực tế",
+   "pillar_en": "Worked example",
+   "topic": "Point schedule hệ bơm nước sinh hoạt và bể chứa tòa 25 tầng",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-13",
+   "pillar": "Hỏi đáp & tổng hợp",
+   "pillar_en": "Q&A and recap",
+   "topic": "Hỏi đáp: BMS cũ đổi sang Niagara có giữ được DDC cũ?",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-14",
+   "pillar": "Giải pháp theo phân khúc",
+   "pillar_en": "Solutions by segment",
+   "topic": "BMS trung tâm thương mại: AHU theo khu, đo đếm khách thuê",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-15",
+   "pillar": "Kỹ thuật sản phẩm",
+   "pillar_en": "Product engineering",
+   "topic": "DCM 9000 với IO-R-16 và IO-R-34: điều khiển cục bộ không cần DDC",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-16",
+   "pillar": "So sánh kỹ thuật & giải pháp",
+   "pillar_en": "Technical comparison",
+   "topic": "BACnet MS/TP và Modbus RTU: chọn bus RS-485 nào cho hiện trường",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-17",
+   "pillar": "Năng lượng & pháp lý",
+   "pillar_en": "Energy & compliance",
+   "topic": "Điều khiển AHU theo CO2: thông gió theo nhu cầu",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-18",
+   "pillar": "Tích hợp hệ thống",
+   "pillar_en": "System integration",
+   "topic": "Tích hợp hệ chiếu sáng DALI/KNX vào Niagara 4",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-19",
+   "pillar": "Bài toán thực tế",
+   "pillar_en": "Worked example",
+   "topic": "Sơ đồ điều khiển quạt tăng áp, hút khói: phần BMS giám sát",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-20",
+   "pillar": "Hỏi đáp & tổng hợp",
+   "pillar_en": "Q&A and recap",
+   "topic": "Tổng hợp: 10 điểm cần ghi trong thuyết minh BMS",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-21",
+   "pillar": "Giải pháp theo phân khúc",
+   "pillar_en": "Solutions by segment",
+   "topic": "BMS trường học và đại học nhiều tòa nhà",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-22",
+   "pillar": "Kỹ thuật sản phẩm",
+   "pillar_en": "Product engineering",
+   "topic": "DCM-8044 làm Modbus master đọc 4 thiết bị: cấu hình từng bước",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-23",
+   "pillar": "So sánh kỹ thuật & giải pháp",
+   "pillar_en": "Technical comparison",
+   "topic": "Niagara 4 và BMS độc quyền: bàn giao file chương trình",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-24",
+   "pillar": "Năng lượng & pháp lý",
+   "pillar_en": "Energy & compliance",
+   "topic": "Lịch vận hành và tối ưu khởi động sớm (optimum start)",
    "status": "planned"
   }
  ]

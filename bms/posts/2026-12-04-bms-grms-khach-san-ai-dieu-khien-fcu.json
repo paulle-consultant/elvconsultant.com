@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-04",
+ "slug": "bms-grms-khach-san-ai-dieu-khien-fcu",
+ "pillar_vi": "Tích hợp hệ thống",
+ "pillar_en": "System integration",
+ "title_vi": "GRMS hay BMS điều khiển FCU phòng",
+ "title_en": "Who controls the guest room FCU",
+ "lead_vi": "Ở khách sạn, FCU phòng nghỉ nằm giữa hai hệ thống: GRMS của phòng và BMS của tòa nhà. Bài này chia ranh giới điều khiển, danh sách điểm BMS cần đọc và giới hạn license Niagara khi gom 300 phòng.",
+ "lead_en": "In a hotel the guest room FCU sits between two systems: the room's GRMS and the building's BMS. This post draws the control boundary, the points the BMS should read, and the Niagara licence limit when 300 rooms come in.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "GRMS",
+  "FCU",
+  "Khách sạn / Hotel",
+  "BACnet/IP"
+ ],
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 620\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SĐNL phân quyền điều khiển FCU phòng khách sạn giữa GRMS và BMS Diamond Controls\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M150 118V160H480M480 118V226M610 79H680M60 118V226\"/>\n<path class=\"fw\" d=\"M250 400V360H420V318M520 318V400M680 450H610\"/>\n<rect class=\"b\" x=\"20\" y=\"40\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"36\" y=\"66\">Niagara 4 · DCM 9000</text><text class=\"s\" x=\"36\" y=\"88\">Chiller plant, PAU, alarm, trend</text><text class=\"s\" x=\"36\" y=\"106\">GRMS counts as 1 device</text>\n<rect class=\"b\" x=\"350\" y=\"40\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"366\" y=\"66\">GRMS server</text><text class=\"s\" x=\"366\" y=\"88\">Room states, scenes, setpoints</text><text class=\"s\" x=\"366\" y=\"106\">BACnet/IP server, 1 device</text>\n<rect class=\"b2\" x=\"680\" y=\"40\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"696\" y=\"66\">Hotel PMS</text><text class=\"s\" x=\"696\" y=\"88\">Check-in / check-out</text><text class=\"s\" x=\"696\" y=\"106\">Rented / unrented flag</text>\n<rect class=\"b\" x=\"20\" y=\"226\" width=\"260\" height=\"92\"/><text class=\"t\" x=\"36\" y=\"252\">DCM-8446 + IO-6020</text><text class=\"s\" x=\"36\" y=\"274\">PAU: 14AI · 4DI · 6AO · 6DO</text><text class=\"s\" x=\"36\" y=\"291\">Fresh air to corridors, rooms</text><text class=\"s\" x=\"36\" y=\"308\">Controlled by BMS only</text>\n<rect class=\"b\" x=\"350\" y=\"226\" width=\"260\" height=\"92\"/><text class=\"t\" x=\"366\" y=\"252\">GRMS room controller</text><text class=\"s\" x=\"366\" y=\"274\">1 per room, on floor bus</text><text class=\"s\" x=\"366\" y=\"291\">Thermostat, key card, scenes</text><text class=\"s\" x=\"366\" y=\"308\">Sole writer to the FCU</text>\n<rect class=\"b2\" x=\"680\" y=\"226\" width=\"260\" height=\"92\"/><text class=\"t\" x=\"696\" y=\"252\">Single writer rule</text><text class=\"s\" x=\"696\" y=\"274\">FCU, room setpoint: GRMS</text><text class=\"s\" x=\"696\" y=\"291\">CHW, PAU, fresh air: BMS</text><text class=\"s\" x=\"696\" y=\"308\">BMS writes 3 global values</text>\n<rect class=\"b2\" x=\"20\" y=\"400\" width=\"260\" height=\"92\"/><text class=\"t\" x=\"36\" y=\"426\">Room inputs</text><text class=\"s\" x=\"36\" y=\"448\">Key card switch (DI)</text><text class=\"s\" x=\"36\" y=\"465\">Door / balcony contact (DI)</text><text class=\"s\" x=\"36\" y=\"482\">Room temp NTC 10K</text>\n<rect class=\"b\" x=\"350\" y=\"400\" width=\"260\" height=\"92\"/><text class=\"t\" x=\"366\" y=\"426\">Room FCU</text><text class=\"s\" x=\"366\" y=\"448\">Fan: 3-speed relay or EC 0–10 V</text><text class=\"s\" x=\"366\" y=\"465\">2-way valve 24 VAC on/off</text><text class=\"s\" x=\"366\" y=\"482\">Condensate float switch</text>\n<rect class=\"b2\" x=\"680\" y=\"400\" width=\"260\" height=\"92\"/><text class=\"t\" x=\"696\" y=\"426\">Services from BMS</text><text class=\"s\" x=\"696\" y=\"448\">Chilled water from plant</text><text class=\"s\" x=\"696\" y=\"465\">Fresh air from PAU</text><text class=\"s\" x=\"696\" y=\"482\">Not switched per room</text>\n<text class=\"k\" x=\"20\" y=\"28\">MANAGEMENT · BMS + GRMS + PMS</text>\n<text class=\"p\" x=\"190\" y=\"150\">BMS VLAN · BACnet/IP</text>\n<text class=\"p\" x=\"70\" y=\"200\">BACnet MS/TP</text>\n<text class=\"p\" x=\"490\" y=\"200\">GRMS floor bus</text>\n<text class=\"p\" x=\"618\" y=\"70\">PMS I/F</text>\n<text class=\"p\" x=\"262\" y=\"352\">hard-wired DI · NTC</text>\n<text class=\"p\" x=\"530\" y=\"365\">relay · 0–10 V</text>\n<text class=\"p\" x=\"618\" y=\"440\">CHW · OA</text>\n<text class=\"k\" x=\"20\" y=\"388\">GUEST ROOM · FIELD</text>\n<text class=\"s\" x=\"20\" y=\"548\">BMS reads per room: occupancy · rented · room temp · setpoint · FCU alarm (5 points)</text>\n<text class=\"s\" x=\"20\" y=\"572\">BMS writes to GRMS server only: season mode · unrented setback 27 °C · demand-limit flag</text>\n<text class=\"s\" x=\"20\" y=\"596\">Never map 300 room controllers as 300 BACnet devices: DCM-9200 stops at 200</text>\n</svg>",
+  "caption_vi": "SĐNL phân quyền FCU phòng: GRMS là hệ duy nhất ghi lệnh xuống FCU; BMS (Niagara 4 trên DCM 9000) điều khiển nước lạnh và PAU, đọc 5 điểm mỗi phòng và chỉ ghi 3 giá trị toàn cục vào GRMS server qua BACnet/IP. Thông số controller theo catalog Mitsubishi Electric Asia.",
+  "caption_en": "Guest room FCU authority: the GRMS is the only system that writes to the FCU; the BMS (Niagara 4 on DCM 9000) runs chilled water and the PAU, reads 5 points per room and writes only 3 global values to the GRMS server over BACnet/IP. Controller ratings per Mitsubishi Electric Asia catalogue."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Hồ sơ khách sạn thường ghi hai dòng mâu thuẫn: gói GRMS \"điều khiển FCU phòng\", gói BMS \"giám sát và điều khiển toàn bộ FCU\". Khi chạy thử, hai hệ cùng ghi lệnh xuống một FCU. GRMS tắt quạt vì khách rút thẻ, 5 phút sau lịch BMS bật lại theo giờ. Kết quả là khách phàn nàn phòng không mát, nhà thầu đổ lỗi cho nhau, và không ai chịu trách nhiệm về điểm đặt nhiệt độ.</p><p>Lỗi thứ hai nằm ở tích hợp: nếu mỗi bộ điều khiển phòng hiện lên Niagara như một thiết bị BACnet, khách sạn 300 phòng cần 300 thiết bị, vượt license lớn nhất DCM-9200 (200 thiết bị, 10.000 điểm).</p>",
+   "en": "<p>Hotel tender documents often carry two conflicting lines: the GRMS package \"controls the room FCU\", the BMS package \"monitors and controls all FCUs\". At commissioning both systems write to the same FCU. The GRMS stops the fan when the guest pulls the key card, and 5 minutes later the BMS schedule starts it again. Guests complain, contractors blame each other, and nobody owns the room setpoint.</p><p>The second mistake is in integration: if every room controller appears in Niagara as its own BACnet device, a 300-room hotel needs 300 devices, more than the largest licence, DCM-9200 (200 devices, 10,000 points).</p>"
+  },
+  {
+   "h_vi": "Giải pháp: một hệ ghi, hệ kia đọc",
+   "h_en": "Solution: one writer, one reader",
+   "vi": "<ul><li><strong>GRMS là hệ duy nhất ghi xuống FCU phòng:</strong> tốc độ quạt (relay 3 cấp hoặc EC 0–10 V), van 2 ngã 24 VAC, điểm đặt khách chọn, chế độ theo thẻ từ và tiếp điểm cửa ban công.</li><li><strong>BMS điều khiển nguồn cấp cho phòng:</strong> chiller plant, bơm, PAU cấp gió tươi. PAU dùng DCM-8446 + IO-6020 (14AI/4DI/6AO/6DO) trên BACnet MS/TP về DCM 9000.</li><li><strong>Tích hợp ở tầng server:</strong> GRMS server mở BACnet/IP server, gom toàn bộ phòng thành object trong 1 thiết bị (hoặc vài thiết bị theo khối). Niagara 4 đọc trạng thái, không ghi xuống từng phòng.</li><li><strong>BMS chỉ ghi 3 giá trị toàn cục</strong> vào GRMS server: chế độ mùa, điểm đặt setback phòng chưa cho thuê, cờ cắt giảm tải khi đồng hồ tổng vượt ngưỡng. GRMS tự thực thi xuống từng phòng.</li><li><strong>PMS nối thẳng GRMS:</strong> check-in, check-out cho biết phòng đã cho thuê hay chưa. BMS nhận lại cờ này qua GRMS, không cần interface riêng với PMS.</li></ul>",
+   "en": "<ul><li><strong>The GRMS is the only system that writes to the room FCU:</strong> fan speed (3-speed relays or EC 0–10 V), 24 VAC two-way valve, guest setpoint, key card and balcony door logic.</li><li><strong>The BMS runs what feeds the room:</strong> chiller plant, pumps, the fresh-air PAU. The PAU uses a DCM-8446 + IO-6020 (14AI/4DI/6AO/6DO) on BACnet MS/TP to the DCM 9000.</li><li><strong>Integrate at server level:</strong> the GRMS server exposes a BACnet/IP server with all rooms as objects in one device (or a few, one per block). Niagara 4 reads status and never writes to individual rooms.</li><li><strong>The BMS writes only 3 global values</strong> to the GRMS server: season mode, the unrented-room setback, and a load-shed flag when the main meter crosses its limit. The GRMS applies them room by room.</li><li><strong>The PMS talks to the GRMS:</strong> check-in and check-out set rented or unrented. The BMS gets that flag back through the GRMS, with no separate PMS interface.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Ngân sách điểm:</strong> đọc 5 điểm mỗi phòng (có người, đã cho thuê, nhiệt độ phòng, điểm đặt, alarm FCU) cho 300 phòng là 1.500 điểm, vượt DCM-9025 (1.250 điểm). Hoặc chọn DCM-9100 (100 thiết bị, 5.000 điểm), hoặc chỉ đọc 3 điểm mỗi phòng (900 điểm) và để chi tiết trên giao diện GRMS.</li><li><strong>Ngân sách thiết bị:</strong> GRMS server là 1 thiết bị trong license. Ghi rõ trong hồ sơ: GRMS phải cung cấp BACnet/IP server tập trung kèm PICS, không đưa từng bộ phòng lên mạng BMS.</li><li><strong>Logic setback theo tham chiếu quốc tế:</strong> bộ luật năng lượng bang Washington (Mỹ), mục C403.7.4, áp dụng cho khách sạn trên 50 phòng: trong 30 phút sau khi khách rời phòng, nâng điểm đặt làm lạnh tối thiểu 2 °C; phòng chưa cho thuê đặt không thấp hơn 27 °C; tắt quạt gió tươi và hút phòng trong 20 phút. Việt Nam chưa bắt buộc các ngưỡng này, nhưng đây là cấu hình tham chiếu hợp lý để ghi vào thuyết minh GRMS.</li><li><strong>Alarm nước ngưng:</strong> phao nước ngưng FCU đấu vào bộ phòng, GRMS dừng van và quạt; BMS chỉ nhận alarm để kỹ thuật xử lý.</li><li><strong>Mạng:</strong> GRMS server và DCM 9000 nằm cùng VLAN BMS, tách khỏi mạng khách và mạng PMS; chỉ mở cổng BACnet/IP UDP 47808 giữa hai server.</li></ol>",
+   "en": "<ol><li><strong>Point budget:</strong> reading 5 points per room (occupied, rented, room temperature, setpoint, FCU alarm) for 300 rooms is 1,500 points, more than DCM-9025 (1,250 points). Either choose DCM-9100 (100 devices, 5,000 points) or read only 3 points per room (900 points) and keep the detail on the GRMS front end.</li><li><strong>Device budget:</strong> the GRMS server is 1 device on the licence. Write it into the tender: the GRMS shall provide a central BACnet/IP server with PICS, and shall not put each room controller on the BMS network.</li><li><strong>Setback logic, international reference:</strong> the Washington State (US) energy code, section C403.7.4, applies to hotels with more than 50 rooms: within 30 minutes of the guest leaving, raise the cooling setpoint by at least 2 °C; unrented rooms go no lower than 27 °C; room ventilation and exhaust fans stop within 20 minutes. Vietnam does not mandate these values, but they are a sound reference for the GRMS specification.</li><li><strong>Condensate alarm:</strong> the FCU float switch is wired to the room controller, and the GRMS closes the valve and stops the fan; the BMS only receives the alarm for maintenance.</li><li><strong>Network:</strong> the GRMS server and DCM 9000 share the BMS VLAN, isolated from guest and PMS networks; only BACnet/IP UDP 47808 is open between the two servers.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p><strong>Khách sạn mới 200 đến 400 phòng:</strong> ghi ma trận trách nhiệm dưới đây vào cả hai gói thầu GRMS và BMS ngay từ thiết kế. <strong>Khách sạn cải tạo:</strong> giữ GRMS hiện hữu nếu có cổng BACnet/IP hoặc Modbus TCP, DCM 9000 đọc trạng thái phòng để tổng hợp năng lượng. <strong>Căn hộ dịch vụ:</strong> cùng nguyên tắc, chỉ đổi PMS bằng phần mềm quản lý tòa nhà. <strong>Resort nhiều villa:</strong> mỗi villa có thể có FCU hoặc VRF riêng; GRMS vẫn là hệ ghi lệnh, BMS gom theo khối.</p>",
+   "en": "<p><strong>New 200 to 400 room hotels:</strong> put the responsibility matrix below into both the GRMS and BMS packages at design stage. <strong>Hotel refurbishments:</strong> keep the existing GRMS if it has BACnet/IP or Modbus TCP, and let the DCM 9000 read room status for energy totals. <strong>Serviced apartments:</strong> same rule, with the building management software in place of the PMS. <strong>Multi-villa resorts:</strong> each villa may have its own FCU or VRF; the GRMS still writes, the BMS aggregates by block.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Ma trận trách nhiệm FCU phòng (ví dụ thiết kế)",
+  "caption_en": "Guest room FCU responsibility matrix (design example)",
+  "head": [
+   "Chức năng / Function",
+   "GRMS",
+   "BMS (Niagara 4)"
+  ],
+  "rows": [
+   [
+    "Tốc độ quạt FCU / FCU fan speed",
+    "Ghi / Write",
+    "Đọc / Read"
+   ],
+   [
+    "Van 2 ngã FCU / FCU 2-way valve",
+    "Ghi / Write",
+    "Không / None"
+   ],
+   [
+    "Điểm đặt phòng / Room setpoint",
+    "Ghi / Write",
+    "Đọc / Read"
+   ],
+   [
+    "Setback phòng chưa thuê / Unrented setback",
+    "Thực thi / Apply",
+    "Gửi giá trị 27 °C / Send 27 °C"
+   ],
+   [
+    "Nước lạnh, PAU / Chilled water, PAU",
+    "Không / None",
+    "Ghi / Write"
+   ],
+   [
+    "Alarm nước ngưng / Condensate alarm",
+    "Dừng FCU / Stop FCU",
+    "Hiển thị, trend / Display, trend"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000 licences DCM-9005 to DCM-9200, DCM-8446, IO-6020)"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Washington State Energy Code, WAC 51-11C-40374, C403.7.4 Hotel and motel guestroom controls",
+   "url": "https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/htm/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-40374.htm"
+  }
+ ],
+ "x_post": "300 hotel rooms mapped one by one = 300 BACnet devices. The biggest Niagara licence on DCM 9000 takes 200.\n\nFCU rule:\n• GRMS is the only writer\n• BMS runs chilled water and PAU\n• BMS reads 5 points/room via one GRMS server\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "Khách sạn 300 phòng mà đưa từng bộ điều khiển phòng lên BMS là 300 thiết bị BACnet, trong khi license Niagara lớn nhất trên DCM 9000 dừng ở 200.\n\nNguyên tắc cho FCU phòng nghỉ:\n1. GRMS là hệ duy nhất ghi lệnh xuống FCU: tốc độ quạt, van 2 ngã, điểm đặt, thẻ từ, tiếp điểm cửa.\n2. BMS điều khiển nguồn cấp: chiller plant, bơm, PAU gió tươi.\n3. Tích hợp qua 1 GRMS server có BACnet/IP server. BMS đọc 5 điểm mỗi phòng, chỉ ghi 3 giá trị toàn cục: chế độ mùa, setback phòng chưa thuê 27 °C, cờ cắt giảm tải.\n4. 300 phòng × 5 điểm = 1.500 điểm, vượt DCM-9025 (1.250 điểm). Chọn DCM-9100 hoặc giảm còn 3 điểm mỗi phòng.\n\nHai gói thầu GRMS và BMS cùng ghi \"điều khiển FCU\" là nguồn tranh chấp thường gặp khi chạy thử. Bài viết có SĐNL và ma trận trách nhiệm để đưa thẳng vào hồ sơ:\nhttps://elvconsultant.com/blog/bms/2026-12-04-bms-grms-khach-san-ai-dieu-khien-fcu.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #GRMS #MitsubishiElectric #Niagara4 #KhachSan",
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1776142519715-e4e5371f10ae?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Hành lang khách sạn ánh sáng dịu, cửa phòng hai bên",
+  "credit": "Fabio Sasso",
+  "credit_url": "https://unsplash.com/photos/dimly-lit-hotel-hallway-with-doors-on-both-sides-fsRRFQo-83M"
+ }
+}
