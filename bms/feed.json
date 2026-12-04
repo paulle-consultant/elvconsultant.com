@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-04",
+  "slug": "bms-grms-khach-san-ai-dieu-khien-fcu",
+  "title_vi": "GRMS hay BMS điều khiển FCU phòng",
+  "title_en": "Who controls the guest room FCU",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-04-bms-grms-khach-san-ai-dieu-khien-fcu.html",
+  "x_post": "300 hotel rooms mapped one by one = 300 BACnet devices. The biggest Niagara licence on DCM 9000 takes 200.\n\nFCU rule:\n• GRMS is the only writer\n• BMS runs chilled water and PAU\n• BMS reads 5 points/room via one GRMS server\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Khách sạn 300 phòng mà đưa từng bộ điều khiển phòng lên BMS là 300 thiết bị BACnet, trong khi license Niagara lớn nhất trên DCM 9000 dừng ở 200.\n\nNguyên tắc cho FCU phòng nghỉ:\n1. GRMS là hệ duy nhất ghi lệnh xuống FCU: tốc độ quạt, van 2 ngã, điểm đặt, thẻ từ, tiếp điểm cửa.\n2. BMS điều khiển nguồn cấp: chiller plant, bơm, PAU gió tươi.\n3. Tích hợp qua 1 GRMS server có BACnet/IP server. BMS đọc 5 điểm mỗi phòng, chỉ ghi 3 giá trị toàn cục: chế độ mùa, setback phòng chưa thuê 27 °C, cờ cắt giảm tải.\n4. 300 phòng × 5 điểm = 1.500 điểm, vượt DCM-9025 (1.250 điểm). Chọn DCM-9100 hoặc giảm còn 3 điểm mỗi phòng.\n\nHai gói thầu GRMS và BMS cùng ghi \"điều khiển FCU\" là nguồn gốc của phần lớn tranh chấp khi chạy thử. Bài viết có SĐNL và ma trận trách nhiệm để đưa thẳng vào hồ sơ:\nhttps://elvconsultant.com/blog/bms/2026-12-04-bms-grms-khach-san-ai-dieu-khien-fcu.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #GRMS #MitsubishiElectric #Niagara4 #KhachSan"
+ },
+ {
   "date": "2026-12-03",
   "slug": "reset-nhiet-do-nuoc-lanh-chiller-plant",
   "title_vi": "Reset nhiệt độ nước lạnh chiller plant",
