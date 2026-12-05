@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-05",
+  "slug": "mang-bms-ip-vlan-ip-plan-niagara-fox-tls",
+  "title_vi": "Mạng BMS IP: VLAN và Fox TLS",
+  "title_en": "BMS IP network: VLANs, Fox TLS",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-05-mang-bms-ip-vlan-ip-plan-niagara-fox-tls.html",
+  "x_post": "One flat 192.168.1.0/24 for controllers, CCTV and Wi-Fi is the most common BMS network finding at acceptance.\n\nFix:\n• 4 VLANs, deny-all between them\n• Foxs 4911 only, Fox 1911 off\n• DCM 9000 ETH2 = field LAN, no gateway\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "BMS mà controller, đồng hồ điện, camera và Wi-Fi chung một dải 192.168.1.0/24 là lỗi mạng gặp nhiều nhất khi nghiệm thu.\n\nCách chúng tôi thiết kế mạng BMS IP trên Niagara 4:\n1. 4 VLAN: Supervisor, Controller, Tích hợp (chiller, thang máy, GRMS), Vận hành. Giữa các VLAN chặn hết, chỉ mở cổng cần dùng.\n2. Tắt Fox 1911 và HTTP 80. Chỉ giữ Foxs 4911, HTTPS 443, platform TLS 5011, chứng chỉ do chủ đầu tư cấp.\n3. DCM 9000 có 2 cổng Ethernet gigabit: ETH1 lên VLAN Controller, ETH2 xuống switch hiện trường không gateway. BACnet/IP của DDC và Modbus TCP của đồng hồ không bao giờ ra mạng lõi.\n4. BACnet/IP qua nhiều subnet thì phải có BBMD hoặc foreign device, ghi rõ trong thuyết minh.\n\nBài viết có SĐNL, bảng IP plan và ma trận cổng để đưa thẳng vào hồ sơ thiết kế:\nhttps://elvconsultant.com/blog/bms/2026-12-05-mang-bms-ip-vlan-ip-plan-niagara-fox-tls.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #MitsubishiElectric #VLAN #AnNinhMang"
+ },
+ {
   "date": "2026-12-04",
   "slug": "bms-grms-khach-san-ai-dieu-khien-fcu",
   "title_vi": "GRMS hay BMS điều khiển FCU phòng",

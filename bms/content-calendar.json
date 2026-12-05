@@ -245,7 +245,8 @@
    "pillar": "Bài toán thực tế",
    "pillar_en": "Worked example",
    "topic": "Thiết kế mạng BMS IP: VLAN, IP plan, bảo mật Niagara Fox TLS",
-   "status": "planned"
+   "status": "published",
+   "slug": "mang-bms-ip-vlan-ip-plan-niagara-fox-tls"
   },
   {
    "date": "2026-12-06",

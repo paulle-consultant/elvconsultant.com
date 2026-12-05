@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-05",
+ "slug": "mang-bms-ip-vlan-ip-plan-niagara-fox-tls",
+ "pillar_vi": "Bài toán thực tế",
+ "pillar_en": "Worked example",
+ "title_vi": "Mạng BMS IP: VLAN và Fox TLS",
+ "title_en": "BMS IP network: VLANs, Fox TLS",
+ "lead_vi": "Một mạng BMS phẳng chung dải IP với camera là lỗi hay gặp nhất khi nghiệm thu. Bài này đưa ra IP plan 4 VLAN, ma trận cổng tường lửa và cách dùng 2 cổng Ethernet của DCM 9000 để tách mạng hiện trường.",
+ "lead_en": "A flat BMS network sharing an IP range with CCTV is the most common finding at acceptance. This post gives a 4-VLAN IP plan, a firewall port matrix, and how to use the DCM 9000's two Ethernet ports to isolate the field network.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "DCM 9000",
+  "VLAN",
+  "Fox TLS",
+  "BACnet/IP",
+  "An ninh mạng / Cybersecurity"
+ ],
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 660\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SĐNL mạng BMS IP: VLAN, IP plan, Foxs TLS, mạng hiện trường tách riêng sau DCM 9000\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M150 118V200M480 118V200M810 118V200M150 270V330M480 270V330M810 270V330M480 408V450M480 514V537M150 537H810M150 537V560M480 537V560M810 537V560\"/>\n<rect class=\"b\" x=\"20\" y=\"40\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"36\" y=\"66\">Operator workstation</text><text class=\"s\" x=\"36\" y=\"88\">VLAN 40 · 10.20.40.0/24</text><text class=\"s\" x=\"36\" y=\"106\">Browser only, HTTPS</text>\n<rect class=\"b\" x=\"350\" y=\"40\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"366\" y=\"66\">Niagara 4 Supervisor</text><text class=\"s\" x=\"366\" y=\"88\">VLAN 10 · 10.20.10.10</text><text class=\"s\" x=\"366\" y=\"106\">Alarm, trend, history, graphics</text>\n<rect class=\"b2\" x=\"680\" y=\"40\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"696\" y=\"66\">Building IT / remote</text><text class=\"s\" x=\"696\" y=\"88\">No route to VLAN 20, 30</text><text class=\"s\" x=\"696\" y=\"106\">Reaches Supervisor only</text>\n<rect class=\"b\" x=\"20\" y=\"200\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"36\" y=\"228\">L3 core switch + OT firewall</text><text class=\"s\" x=\"36\" y=\"250\">Inter-VLAN ACL: deny all, allow only the listed ports</text>\n<rect class=\"b2\" x=\"20\" y=\"330\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"36\" y=\"356\">DCM 9000 · zone B</text><text class=\"s\" x=\"36\" y=\"378\">ETH1 VLAN 20 · 10.20.20.12</text><text class=\"s\" x=\"36\" y=\"396\">ETH2 own field LAN</text>\n<rect class=\"b\" x=\"350\" y=\"330\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"366\" y=\"356\">DCM 9000 · zone A</text><text class=\"s\" x=\"366\" y=\"378\">ETH1 VLAN 20 · 10.20.20.11</text><text class=\"s\" x=\"366\" y=\"396\">ETH2 172.16.1.1, no routing</text>\n<rect class=\"b2\" x=\"680\" y=\"330\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"696\" y=\"356\">VLAN 30 integration</text><text class=\"s\" x=\"696\" y=\"378\">Chiller, lift, GRMS servers</text><text class=\"s\" x=\"696\" y=\"396\">10.20.30.0/24</text>\n<rect class=\"b\" x=\"350\" y=\"450\" width=\"260\" height=\"64\"/><text class=\"t\" x=\"366\" y=\"476\">Field switch</text><text class=\"s\" x=\"366\" y=\"497\">172.16.1.0/24, no gateway</text>\n<rect class=\"b\" x=\"20\" y=\"560\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"36\" y=\"586\">DCM-8044-D</text><text class=\"s\" x=\"36\" y=\"608\">8 UI, 4 DO, 4 AO each</text><text class=\"s\" x=\"36\" y=\"626\">172.16.1.21 onwards</text>\n<rect class=\"b\" x=\"350\" y=\"560\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"366\" y=\"586\">GW-112 + DCM-8446</text><text class=\"s\" x=\"366\" y=\"608\">COM2 BACnet router, max 32</text><text class=\"s\" x=\"366\" y=\"626\">MS/TP field bus below</text>\n<rect class=\"b2\" x=\"680\" y=\"560\" width=\"260\" height=\"78\"/><text class=\"t\" x=\"696\" y=\"586\">Energy meters, VSD</text><text class=\"s\" x=\"696\" y=\"608\">Polled by DCM 9000 only</text><text class=\"s\" x=\"696\" y=\"626\">172.16.1.101 onwards</text>\n<text class=\"p\" x=\"158\" y=\"165\">HTTPS 443</text><text class=\"p\" x=\"488\" y=\"165\">Foxs 4911 · HTTPS 443</text><text class=\"p\" x=\"818\" y=\"165\">VPN, MFA</text>\n<text class=\"p\" x=\"158\" y=\"305\">Foxs 4911</text><text class=\"p\" x=\"488\" y=\"305\">Foxs 4911</text><text class=\"p\" x=\"818\" y=\"305\">BACnet/IP, BBMD</text>\n<text class=\"p\" x=\"488\" y=\"434\">ETH2 · field LAN</text>\n<text class=\"p\" x=\"158\" y=\"553\">BACnet/IP 47808</text><text class=\"p\" x=\"488\" y=\"553\">BACnet/IP</text><text class=\"p\" x=\"818\" y=\"553\">Modbus TCP 502</text>\n</svg>",
+  "caption_vi": "SĐNL mạng BMS IP: 4 VLAN qua switch lõi L3 và tường lửa OT; Supervisor nói chuyện với DCM 9000 qua Foxs 4911; BACnet/IP và Modbus TCP của DDC, đồng hồ nằm trên mạng hiện trường không gateway sau cổng ETH2. Địa chỉ IP là ví dụ thiết kế. Thông số controller theo catalog Mitsubishi Electric Asia.",
+  "caption_en": "BMS IP network schematic: 4 VLANs through an L3 core switch and OT firewall; the Supervisor talks to each DCM 9000 over Foxs 4911; DDC and meter BACnet/IP and Modbus TCP stay on a gateway-less field network behind ETH2. IP addresses are a design example. Controller ratings per Mitsubishi Electric Asia catalogue."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Nhiều hồ sơ BMS chỉ ghi một dòng cho phần mạng: \"switch mạng LAN cho BMS\". Khi lắp đặt, controller, máy chủ, đồng hồ điện và máy trạm nằm chung một dải 192.168.1.0/24, chung với camera hoặc Wi-Fi văn phòng. Broadcast BACnet/IP (UDP 47808) đi khắp mạng, một lỗi trùng địa chỉ IP làm mất cả một tầng điểm, và ai cắm được vào switch là mở được giao diện controller.</p><p>Lỗi thứ hai là để Niagara chạy Fox thường (1911) và HTTP 80 vì \"cho nhanh lúc chạy thử\", rồi bàn giao nguyên trạng. Mật khẩu đi trên mạng không mã hóa, và không ai đổi lại sau nghiệm thu.</p>",
+   "en": "<p>Many BMS tender documents give the network one line: \"LAN switch for BMS\". On site the controllers, server, energy meters and workstations end up in one 192.168.1.0/24 range, often shared with CCTV or office Wi-Fi. BACnet/IP broadcasts (UDP 47808) flood the whole network, one duplicate IP drops a floor of points, and anyone who can plug into a switch can open a controller's web page.</p><p>The second mistake is running plain Fox (1911) and HTTP 80 in Niagara \"to save time during commissioning\" and handing over as is. Passwords cross the network unencrypted and nobody changes it after acceptance.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Chia mạng BMS thành 4 VLAN và một mạng hiện trường riêng sau mỗi DCM 9000:</p><ul><li><strong>VLAN 10 Supervisor:</strong> máy chủ Niagara 4, cơ sở dữ liệu lịch sử.</li><li><strong>VLAN 20 Controller:</strong> cổng ETH1 của các DCM 9000, chỉ nói chuyện với Supervisor qua Foxs 4911.</li><li><strong>VLAN 30 Tích hợp:</strong> chiller, thang máy, GRMS, hệ bên thứ ba có BACnet/IP hoặc Modbus TCP.</li><li><strong>VLAN 40 Vận hành:</strong> máy trạm, chỉ mở HTTPS 443 tới Supervisor.</li></ul><p>DCM 9000 có 2 cổng Ethernet 10/100/1000. Cổng ETH2 nối switch hiện trường dải 172.16.x.0/24 không có gateway, nơi đặt DCM-8044-D, GW-112 và đồng hồ Modbus TCP. BACnet/IP của DDC không bao giờ ra tới mạng lõi; Supervisor chỉ thấy DCM 9000 qua kênh Fox mã hóa TLS.</p>",
+   "en": "<p>Split the BMS network into 4 VLANs plus a separate field network behind each DCM 9000:</p><ul><li><strong>VLAN 10 Supervisor:</strong> Niagara 4 server and history database.</li><li><strong>VLAN 20 Controllers:</strong> ETH1 of each DCM 9000, talking to the Supervisor over Foxs 4911 only.</li><li><strong>VLAN 30 Integration:</strong> chillers, lifts, GRMS and other third-party systems on BACnet/IP or Modbus TCP.</li><li><strong>VLAN 40 Operators:</strong> workstations, HTTPS 443 to the Supervisor and nothing else.</li></ul><p>The DCM 9000 has 2 × 10/100/1000 Ethernet ports. ETH2 goes to a field switch on 172.16.x.0/24 with no gateway, where the DCM-8044-D, GW-112 and Modbus TCP meters live. Field BACnet/IP never reaches the core; the Supervisor only sees the DCM 9000 through a TLS-encrypted Fox session.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Cổng Niagara:</strong> tắt Fox 1911 và HTTP 80, chỉ giữ Foxs 4911, HTTPS 443 và platform TLS 5011. Thay chứng chỉ tự ký mặc định bằng chứng chỉ do CA của chủ đầu tư cấp, theo Niagara 4 Hardening Guide.</li><li><strong>Firewall giữa VLAN:</strong> mặc định chặn hết. VLAN 40 tới VLAN 10: TCP 443. VLAN 10 tới VLAN 20: TCP 4911, 5011. VLAN 20 tới VLAN 30: UDP 47808 và TCP 502 theo từng địa chỉ IP thiết bị, không mở cả dải.</li><li><strong>BACnet/IP qua nhiều subnet:</strong> broadcast Who-Is không qua router. Nếu chiller ở VLAN 30 và DCM 9000 ở VLAN 20, đăng ký foreign device hoặc đặt BBMD, ghi rõ trong thuyết minh.</li><li><strong>Device instance và IP:</strong> đánh số theo quy tắc chung, ví dụ DCM 9000 thứ 11 có IP .11 và mạng hiện trường 172.16.11.0/24. Một dải /24 cho 254 địa chỉ, đủ cho mạng hiện trường của một controller.</li><li><strong>Tài khoản:</strong> mỗi người một user, phân quyền theo vai trò, tắt tài khoản admin mặc định sau nghiệm thu. DCM 9000 có secure boot, nên chỉ nạp firmware từ nguồn hãng.</li></ul>",
+   "en": "<ul><li><strong>Niagara ports:</strong> disable Fox 1911 and HTTP 80, keep only Foxs 4911, HTTPS 443 and platform TLS 5011. Replace the default self-signed certificate with one issued by the owner's CA, as the Niagara 4 Hardening Guide recommends.</li><li><strong>Inter-VLAN firewall:</strong> deny by default. VLAN 40 to VLAN 10: TCP 443. VLAN 10 to VLAN 20: TCP 4911, 5011. VLAN 20 to VLAN 30: UDP 47808 and TCP 502 per device IP, never the whole range.</li><li><strong>BACnet/IP across subnets:</strong> Who-Is broadcasts do not cross a router. If the chiller sits in VLAN 30 and the DCM 9000 in VLAN 20, use foreign device registration or a BBMD, and say so in the specification.</li><li><strong>Device instance and IP:</strong> one numbering rule, for example the 11th DCM 9000 gets .11 and field network 172.16.11.0/24. A /24 gives 254 addresses, enough for one controller's field network.</li><li><strong>Accounts:</strong> one user per person, role-based rights, default admin disabled after acceptance. The DCM 9000 has secure boot, so load firmware only from the vendor source.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p><strong>Tòa văn phòng, khách sạn mới:</strong> đưa bảng VLAN và ma trận cổng dưới đây vào hồ sơ thiết kế, để gói mạng IT và gói BMS cùng một bản. <strong>Bệnh viện, nhà máy:</strong> bộ phận IT thường yêu cầu tách OT khỏi IT; mạng hiện trường không gateway sau DCM 9000 đáp ứng yêu cầu này mà không thêm thiết bị. <strong>Cải tạo BMS cũ:</strong> giữ DDC cũ trên mạng hiện trường riêng, chỉ đưa DCM 9000 lên VLAN 20, rồi siết cổng từng bước.</p>",
+   "en": "<p><strong>New offices and hotels:</strong> put the VLAN table and port matrix below into the design documents so the IT network package and the BMS package work from one sheet. <strong>Hospitals and factories:</strong> IT usually demands OT separation; a gateway-less field network behind each DCM 9000 meets it without extra hardware. <strong>BMS retrofits:</strong> keep the old DDCs on their own field network, bring only the DCM 9000 onto VLAN 20, then tighten ports step by step.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "IP plan và cổng cho phép (ví dụ thiết kế)",
+  "caption_en": "IP plan and allowed ports (design example)",
+  "head": [
+   "VLAN",
+   "Dải IP / Subnet",
+   "Thiết bị / Devices",
+   "Cổng vào cho phép / Allowed inbound"
+  ],
+  "rows": [
+   [
+    "10 Supervisor",
+    "10.20.10.0/24",
+    "Niagara 4 Supervisor",
+    "TCP 443 từ VLAN 40 / from VLAN 40"
+   ],
+   [
+    "20 Controller",
+    "10.20.20.0/24",
+    "DCM 9000 ETH1",
+    "TCP 4911, 5011 từ VLAN 10 / from VLAN 10"
+   ],
+   [
+    "30 Tích hợp / Integration",
+    "10.20.30.0/24",
+    "Chiller, thang máy, GRMS / Chiller, lift, GRMS",
+    "UDP 47808, TCP 502 từ IP DCM 9000 / from DCM 9000 IPs"
+   ],
+   [
+    "40 Vận hành / Operators",
+    "10.20.40.0/24",
+    "Máy trạm / Workstations",
+    "Không / None"
+   ],
+   [
+    "Hiện trường / Field",
+    "172.16.x.0/24, không gateway / no gateway",
+    "DCM-8044-D, GW-112, đồng hồ / meters",
+    "Chỉ từ DCM 9000 ETH2 / DCM 9000 ETH2 only"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000 2 × 10/100/1000 Ethernet, secure boot; DCM-8044-D; GW-112)"
+  },
+  {
+   "title": "Tridium, Niagara 4 Hardening Guide",
+   "url": "https://www.tridium.com/content/dam/tridium/en/documents/document-lists/Niagara4-Hardening-Guide-2023.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  }
+ ],
+ "x_post": "One flat 192.168.1.0/24 for controllers, CCTV and Wi-Fi is the most common BMS network finding at acceptance.\n\nFix:\n• 4 VLANs, deny-all between them\n• Foxs 4911 only, Fox 1911 off\n• DCM 9000 ETH2 = field LAN, no gateway\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "BMS mà controller, đồng hồ điện, camera và Wi-Fi chung một dải 192.168.1.0/24 là lỗi mạng gặp nhiều nhất khi nghiệm thu.\n\nCách chúng tôi thiết kế mạng BMS IP trên Niagara 4:\n1. 4 VLAN: Supervisor, Controller, Tích hợp (chiller, thang máy, GRMS), Vận hành. Giữa các VLAN chặn hết, chỉ mở cổng cần dùng.\n2. Tắt Fox 1911 và HTTP 80. Chỉ giữ Foxs 4911, HTTPS 443, platform TLS 5011, chứng chỉ do chủ đầu tư cấp.\n3. DCM 9000 có 2 cổng Ethernet gigabit: ETH1 lên VLAN Controller, ETH2 xuống switch hiện trường không gateway. BACnet/IP của DDC và Modbus TCP của đồng hồ không bao giờ ra mạng lõi.\n4. BACnet/IP qua nhiều subnet thì phải có BBMD hoặc foreign device, ghi rõ trong thuyết minh.\n\nBài viết có SĐNL, bảng IP plan và ma trận cổng để đưa thẳng vào hồ sơ thiết kế:\nhttps://elvconsultant.com/blog/bms/2026-12-05-mang-bms-ip-vlan-ip-plan-niagara-fox-tls.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #MitsubishiElectric #VLAN #AnNinhMang",
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1680992046626-418f7e910589?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Tủ rack thiết bị mạng trong phòng tối",
+  "credit": "Tyler",
+  "credit_url": "https://unsplash.com/photos/a-rack-of-electronic-equipment-in-a-dark-room-OnI_TNcIv9U"
+ }
+}
