@@ -253,7 +253,8 @@
    "pillar": "Hỏi đáp & tổng hợp",
    "pillar_en": "Q&A and recap",
    "topic": "Tổng hợp: chọn controller theo quy mô dự án",
-   "status": "planned"
+   "status": "published",
+   "slug": "chon-controller-diamond-controls-theo-quy-mo"
   },
   {
    "date": "2026-12-07",

@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-06",
+  "slug": "chon-controller-diamond-controls-theo-quy-mo",
+  "title_vi": "Chọn controller theo quy mô dự án",
+  "title_en": "Sizing the controller to the project",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-06-chon-controller-diamond-controls-theo-quy-mo.html",
+  "x_post": "250, 1,250 or 10,000 points: count first, then pick the controller.\n\nMitsubishi Diamond Controls by size:\n• Small: DCM-9005 + RS-485 DDCs\n• Mid: DCM-9025 + one DCM-8044-D per AHU\n• Large: Niagara 4 Supervisor over DCM-9100/9200\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "250 điểm, 1.250 điểm hay 10.000 điểm: đếm điểm trước, chọn controller sau.\n\nNhiều hồ sơ BMS chọn model trước rồi mới lập point schedule, đến lúc tích hợp đồng hồ điện và VRF thì license hết số thiết bị.\n\nBa cấu hình Mitsubishi Electric Diamond Controls theo quy mô:\n1. Nhỏ: DCM-9005 (5 thiết bị, 250 điểm) + 1 đến 4 DDC DCM-8446 qua RS-485\n2. Vừa: DCM-9025 (25 thiết bị, 1.250 điểm) + mỗi AHU một DCM-8044-D trên BACnet/IP\n3. Lớn: Niagara 4 Supervisor + ICONICS GENESIS, mỗi tòa một DCM-9100 hoặc DCM-9200\n\nGiới hạn cần ghi vào thiết kế: Modbus master tối đa 4 slave, GW-112 router tối đa 32 thiết bị, DCM 9000 tối đa 16 IO-R-16.\n\nSơ đồ nguyên lý và bảng vai trò từng controller:\nhttps://elvconsultant.com/blog/bms/2026-12-06-chon-controller-diamond-controls-theo-quy-mo.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DiamondControls #SmartBuilding"
+ },
+ {
   "date": "2026-12-05",
   "slug": "mang-bms-ip-vlan-ip-plan-niagara-fox-tls",
   "title_vi": "Mạng BMS IP: VLAN và Fox TLS",
