@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-07",
+  "slug": "bms-resort-villa-dcm-8044-d-theo-cum",
+  "title_vi": "BMS resort villa: DDC theo cụm",
+  "title_en": "Resort villa BMS: one DDC per cluster",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-07-bms-resort-villa-dcm-8044-d-theo-cum.html",
+  "x_post": "48 villas, 6 cluster panels, 1 fibre ring.\n\nResort BMS on Mitsubishi Diamond Controls:\n• One DCM-8044-D per 8 villas\n• 4 × IO-0800-485 = 32 DI per cluster\n• RS-485 stays inside the cluster\n• Local logic runs if the fibre is cut\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Resort 48 villa, 6 tủ cụm, 1 vòng cáp quang: đó là cách chia BMS khi villa nằm rải rác vài trăm mét.\n\nHồ sơ resort hay kéo một tuyến RS-485 dài qua tất cả villa. Tuyến này dính nhiễu đất, sét lan truyền, và đứt một chỗ là mất cả khu.\n\nCấu hình Mitsubishi Electric Diamond Controls theo cụm:\n1. Mỗi cụm 8 villa một DCM-8044-D, BACnet IP, có LCD tại tủ\n2. 8044 làm Modbus master đọc 4 module IO-0800-485, tổng 32 DI: bơm hồ bơi, bơm nhiệt, hố nước thải\n3. RS-485 chỉ nằm trong cụm, giữa các cụm dùng cáp quang và VLAN BMS\n4. Lịch đèn cảnh quan và lịch tưới chạy tại cụm, đứt quang vẫn hoạt động\n5. 6 DDC cộng 48 đồng hồ Modbus TCP vượt 25 thiết bị, nên chọn DCM-9100 (100 thiết bị, 5.000 điểm)\n\nSơ đồ nguyên lý và bảng phân bổ điểm cho một cụm:\nhttps://elvconsultant.com/blog/bms/2026-12-07-bms-resort-villa-dcm-8044-d-theo-cum.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DiamondControls #Resort"
+ },
+ {
   "date": "2026-12-06",
   "slug": "chon-controller-diamond-controls-theo-quy-mo",
   "title_vi": "Chọn controller theo quy mô dự án",

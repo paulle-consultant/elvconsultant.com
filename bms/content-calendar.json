@@ -261,7 +261,8 @@
    "pillar": "Giải pháp theo phân khúc",
    "pillar_en": "Solutions by segment",
    "topic": "BMS resort nhiều villa: DCM-8044-D theo cụm, mạng IP phân tán",
-   "status": "planned"
+   "status": "published",
+   "slug": "bms-resort-villa-dcm-8044-d-theo-cum"
   },
   {
    "date": "2026-12-08",

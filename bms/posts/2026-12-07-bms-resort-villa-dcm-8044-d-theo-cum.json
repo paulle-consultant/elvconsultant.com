@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-07",
+ "slug": "bms-resort-villa-dcm-8044-d-theo-cum",
+ "pillar_vi": "Giải pháp theo phân khúc",
+ "pillar_en": "Solutions by segment",
+ "title_vi": "BMS resort villa: DDC theo cụm",
+ "title_en": "Resort villa BMS: one DDC per cluster",
+ "lead_vi": "Resort 48 villa trải trên vài trăm mét đồi và bờ biển không đi được một đường RS-485 về phòng máy. Bài này chia khu villa thành cụm, mỗi cụm một DCM-8044-D trên vòng cáp quang, và đếm lại license Niagara 4 cho đúng.",
+ "lead_en": "A 48-villa resort spread over hillside and beach cannot run one RS-485 bus back to the plant room. This post splits the villas into clusters, one DCM-8044-D per cluster on a fibre ring, and recounts the Niagara 4 licence.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "DCM-8044-D",
+  "IO-0800-485",
+  "Resort",
+  "BACnet/IP",
+  "Modbus"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1773937225460-b06d9c0202d2?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Lối đi chiếu sáng dẫn tới các bungalow resort về đêm",
+  "credit": "R.W",
+  "credit_url": "https://unsplash.com/photos/illuminated-walkway-leading-to-bungalows-at-night-under-stars-Pohep1Bce-g"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 640\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SĐNL BMS resort nhiều villa: DCM-8044-D theo cụm trên vòng cáp quang về Niagara 4\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M150 122V232M150 172H810M480 172V232M810 172V232M320 82H640M150 334V432\"/>\n<path class=\"fw\" d=\"M250 334V378H810V432M260 482H350\"/>\n<rect class=\"b\" x=\"20\" y=\"42\" width=\"300\" height=\"80\"/><text class=\"t\" x=\"36\" y=\"68\">Niagara 4 · DCM-9100</text><text class=\"s\" x=\"36\" y=\"90\">Plant room, 100 devices / 5,000 points</text><text class=\"s\" x=\"36\" y=\"108\">Schedules, alarms, trends, meters</text>\n<rect class=\"b2\" x=\"640\" y=\"42\" width=\"300\" height=\"80\"/><text class=\"t\" x=\"656\" y=\"68\">Workstation · ICONICS GENESIS</text><text class=\"s\" x=\"656\" y=\"90\">Energy per villa and per cluster</text><text class=\"s\" x=\"656\" y=\"108\">Alarm routing to night shift</text>\n<rect class=\"b\" x=\"20\" y=\"232\" width=\"260\" height=\"102\"/><text class=\"t\" x=\"36\" y=\"258\">Cluster A · DCM-8044-D</text><text class=\"s\" x=\"36\" y=\"280\">8 villas, 1 BACnet/IP device</text><text class=\"s\" x=\"36\" y=\"298\">Local APM logic, RTC with battery</text><text class=\"s\" x=\"36\" y=\"316\">Keeps running if the fibre is cut</text>\n<rect class=\"b\" x=\"350\" y=\"232\" width=\"260\" height=\"102\"/><text class=\"t\" x=\"366\" y=\"258\">Cluster B · DCM-8044-D</text><text class=\"s\" x=\"366\" y=\"280\">Same panel, same program</text><text class=\"s\" x=\"366\" y=\"298\">Change IP and device ID only</text><text class=\"s\" x=\"366\" y=\"316\">Switch: 8 villa meters</text>\n<rect class=\"b2\" x=\"680\" y=\"232\" width=\"260\" height=\"102\"/><text class=\"t\" x=\"696\" y=\"258\">Clusters C to F</text><text class=\"s\" x=\"696\" y=\"280\">6 clusters × 8 villas = 48</text><text class=\"s\" x=\"696\" y=\"298\">One more cluster = 1 more DDC</text><text class=\"s\" x=\"696\" y=\"316\">plus 8 meter devices</text>\n<rect class=\"b\" x=\"20\" y=\"432\" width=\"240\" height=\"100\"/><text class=\"t\" x=\"36\" y=\"458\">IO-0800-485 × 4</text><text class=\"s\" x=\"36\" y=\"480\">32 DI, isolated 3.7 kV</text><text class=\"s\" x=\"36\" y=\"498\">DIP address 1 to 4</text><text class=\"s\" x=\"36\" y=\"516\">2 villas per module</text>\n<rect class=\"b2\" x=\"350\" y=\"432\" width=\"260\" height=\"100\"/><text class=\"t\" x=\"366\" y=\"458\">Villa plant box (× 8)</text><text class=\"s\" x=\"366\" y=\"480\">Pool pump run, pool pump trip</text><text class=\"s\" x=\"366\" y=\"498\">Heat pump trip</text><text class=\"s\" x=\"366\" y=\"516\">Sewage pit high level</text>\n<rect class=\"b2\" x=\"680\" y=\"432\" width=\"260\" height=\"100\"/><text class=\"t\" x=\"696\" y=\"458\">Cluster field devices</text><text class=\"s\" x=\"696\" y=\"480\">Tank level, pressure 4–20 mA</text><text class=\"s\" x=\"696\" y=\"498\">Landscape lighting contactors</text><text class=\"s\" x=\"696\" y=\"516\">Irrigation valves</text>\n<rect x=\"182\" y=\"162\" width=\"266\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"186\" y=\"176\">Fibre SM ring · BACnet/IP · Modbus TCP</text>\n<rect x=\"404\" y=\"72\" width=\"152\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"408\" y=\"86\">BMS VLAN · Fox TLS</text>\n<text class=\"p\" x=\"160\" y=\"404\">Modbus RTU · RS-485</text>\n<text class=\"p\" x=\"500\" y=\"368\">hard-wired 4–20 mA · relay DO</text>\n<text class=\"p\" x=\"266\" y=\"470\">dry contact</text>\n<text class=\"k\" x=\"20\" y=\"30\">RESORT CORE · PLANT ROOM</text>\n<text class=\"k\" x=\"164\" y=\"218\">CLUSTER PANELS · 1 PER 8 VILLAS</text>\n<text class=\"s\" x=\"20\" y=\"572\">RS-485 stays inside one cluster. Between clusters only fibre and IP.</text>\n<text class=\"s\" x=\"20\" y=\"594\">Licence count: 6 DDCs + 48 Modbus TCP meters + plant devices, past the 25 of DCM-9025, so DCM-9100.</text>\n<text class=\"s\" x=\"20\" y=\"616\">Villa room HVAC and lighting stay with the GRMS; the BMS reads them at server level.</text>\n</svg>",
+  "caption_vi": "SĐNL BMS resort 48 villa: 6 tủ cụm, mỗi tủ một DCM-8044-D đọc 4 module IO-0800-485 qua Modbus RTU và nối vòng cáp quang về DCM-9100 trong phòng máy. Đồng hồ điện villa Modbus TCP đi chung switch cụm. Thông số controller theo catalog Mitsubishi Electric Asia.",
+  "caption_en": "48-villa resort BMS: 6 cluster panels, each with a DCM-8044-D reading four IO-0800-485 modules over Modbus RTU and linked by a fibre ring to a DCM-9100 in the plant room. Modbus TCP villa meters share the cluster switch. Controller ratings per Mitsubishi Electric Asia catalogue."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Ở tòa nhà cao tầng, DDC nằm trong phòng kỹ thuật tầng, cáp RS-485 đi theo trục đứng vài chục mét. Ở resort villa, điểm cần giám sát nằm rải rác: bơm hồ bơi, bơm nhiệt nước nóng, hố bơm nước thải của từng villa, bể nước, đèn cảnh quan, van tưới. Khoảng cách từ villa xa nhất về phòng máy thường vài trăm mét, có đoạn đi ngầm qua bãi cát hoặc sườn đồi.</p><p>Hồ sơ hay gặp hai cách làm sai. Cách thứ nhất kéo một tuyến RS-485 dài nối tất cả villa: chạm giới hạn khoảng 1.200 m của chuẩn TIA-485 ở tốc độ thấp, chênh lệch điện thế đất giữa các khu, sét đánh lan theo cáp, và một điểm đứt làm mất cả tuyến. Cách thứ hai đặt mỗi villa một DDC: số thiết bị trên Niagara tăng theo số villa và tủ điện nhỏ ở villa khó bảo trì.</p>",
+   "en": "<p>In a tower, the DDC sits in the floor riser room and RS-485 runs a few dozen metres up the shaft. In a villa resort the points are scattered: each villa's pool pump, hot water heat pump and sewage pit, plus water tanks, landscape lighting and irrigation valves. The furthest villa is often several hundred metres from the plant room, part of it buried under sand or along a slope.</p><p>Two wrong answers show up in tender documents. The first runs one long RS-485 bus past every villa: it hits the roughly 1,200 m TIA-485 limit at low baud rates, picks up ground potential differences between areas, carries lightning surges along the cable, and one break takes the whole bus down. The second puts a DDC in every villa: the Niagara device count grows with the villa count and small villa panels are hard to maintain.</p>"
+  },
+  {
+   "h_vi": "Giải pháp: DDC IP theo cụm villa",
+   "h_en": "Solution: one IP DDC per villa cluster",
+   "vi": "<ul><li><strong>Chia khu villa thành cụm 8 villa.</strong> Mỗi cụm có một tủ BMS đặt cạnh trạm bơm hoặc tủ điện cảnh quan, trong đó là một DCM-8044-D (8 UI, 4 DO, 4 AO, BACnet IP, có LCD).</li><li><strong>RS-485 chỉ nằm trong cụm.</strong> Cổng RS-485 của 8044 chạy chế độ Modbus master, đọc 4 module IO-0800-485 (8 DI cách ly 3,7 kV mỗi module), tổng 32 DI. Mỗi villa dùng 4 DI.</li><li><strong>Giữa các cụm chỉ dùng cáp quang và IP.</strong> Switch quản lý ở mỗi tủ cụm, đấu vòng cáp quang singlemode về phòng máy, chạy trên VLAN BMS (xem bài 5/12).</li><li><strong>Đồng hồ điện villa loại Modbus TCP</strong> cắm vào switch cụm, DCM 9000 đọc trực tiếp bằng driver Modbus TCP có sẵn trong license.</li><li><strong>Logic chạy tại cụm.</strong> 8044 lập trình APM cơ bản, có RTC pin: lịch đèn cảnh quan, lịch tưới và báo động mực nước vẫn chạy khi đứt quang về phòng máy.</li></ul>",
+   "en": "<ul><li><strong>Group the villas into clusters of 8.</strong> Each cluster gets a BMS panel next to the pump station or landscape distribution board, holding one DCM-8044-D (8 UI, 4 DO, 4 AO, BACnet IP, LCD).</li><li><strong>RS-485 stays inside the cluster.</strong> The 8044 RS-485 port runs as Modbus master and reads four IO-0800-485 modules (8 DI isolated 3.7 kV each), 32 DI in total. Each villa uses 4 DI.</li><li><strong>Between clusters, only fibre and IP.</strong> A managed switch in every cluster panel, a singlemode fibre ring back to the plant room, all on the BMS VLAN (see the 5 Dec post).</li><li><strong>Modbus TCP villa meters</strong> plug into the cluster switch; the DCM 9000 polls them directly with the Modbus TCP driver included in the licence.</li><li><strong>Logic runs at the cluster.</strong> The 8044 has basic APM programming and a battery RTC: landscape lighting schedules, irrigation schedules and tank level alarms keep running if the fibre to the plant room is cut.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Đúng giới hạn master:</strong> DCM-8044 làm Modbus master tối đa 4 thiết bị thuộc dòng DCM-8446 và IO-0008/0800/6020-485. Cấu hình 8044 + 4 × IO-0800 cho 8 UI, 32 DI, 4 AO, 4 DO. Cụm cần nhiều relay hơn thì thay một IO-0800 bằng IO-0008-485 (8 DO relay) và giảm số villa trong cụm.</li><li><strong>Đếm license:</strong> 6 cụm là 6 thiết bị BACnet. 48 đồng hồ Modbus TCP là 48 thiết bị nữa. Cộng chiller, bơm và AHU khu trung tâm thì vượt 25 thiết bị của DCM-9025, nên chọn DCM-9100 (100 thiết bị, 5.000 điểm). Số điểm khoảng 6 × 48 điểm IO cụm cộng điểm đồng hồ vẫn còn xa giới hạn 5.000.</li><li><strong>Cùng một chương trình:</strong> 6 tủ cụm dùng chung bản vẽ tủ và file APM, chỉ đổi địa chỉ IP và BACnet device ID. Địa chỉ IO-0800 đặt bằng DIP 1 đến 4 giống nhau ở mọi cụm, kỹ thuật viên thay module không cần laptop.</li><li><strong>Bảo vệ đường dây:</strong> cáp RS-485 xoắn đôi có chống nhiễu từ villa về tủ cụm, nối đất một đầu, chống sét lan truyền ở hai đầu với tuyến chôn ngầm. Nguồn 24 VAC, mỗi DDC và module dưới 10 W.</li><li><strong>LCD trên 8044-D:</strong> nhân viên kỹ thuật resort đọc giá trị ngay tại tủ cụm khi đi tuần, không phải gọi về phòng điều khiển.</li></ul>",
+   "en": "<ul><li><strong>Respect the master limit:</strong> the DCM-8044 as Modbus master reads at most 4 devices from the DCM-8446 and IO-0008/0800/6020-485 range. 8044 + 4 × IO-0800 gives 8 UI, 32 DI, 4 AO, 4 DO. If a cluster needs more relays, swap one IO-0800 for an IO-0008-485 (8 relay DO) and put fewer villas in that cluster.</li><li><strong>Count the licence:</strong> 6 clusters are 6 BACnet devices. 48 Modbus TCP meters are 48 more. Add the central chillers, pumps and AHUs and you are past the 25 devices of a DCM-9025, so specify DCM-9100 (100 devices, 5,000 points). Roughly 6 × 48 cluster IO points plus meter points stays well under 5,000.</li><li><strong>One program, six panels:</strong> all cluster panels share the panel drawing and the APM file; only the IP address and BACnet device ID change. IO-0800 DIP addresses 1 to 4 are the same in every cluster, so a technician can swap a module without a laptop.</li><li><strong>Protect the lines:</strong> shielded twisted pair RS-485 from villa to cluster panel, shield grounded at one end, surge protection at both ends on buried runs. 24 VAC supply, each DDC and module under 10 W.</li><li><strong>LCD on the 8044-D:</strong> the resort technician reads values at the cluster panel on the round, without calling the control room.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Cách chia cụm này hợp với resort villa ven biển và trên đồi, khu biệt thự nghỉ dưỡng có quản lý vận hành chung, sân golf có nhiều trạm bơm tưới, và khu nghỉ dưỡng làm theo giai đoạn: giai đoạn sau chỉ thêm tủ cụm và đoạn cáp quang, không sửa phần đã bàn giao.</p><p>Phần điều hòa và chiếu sáng trong phòng villa vẫn thuộc GRMS. BMS chỉ đọc trạng thái ở tầng server, theo nguyên tắc một hệ ghi, hệ kia đọc (xem bài 4/12). Với khối trung tâm như nhà hàng, spa, sảnh, dùng DCM-8044-D cho từng AHU như tòa nhà thông thường.</p>",
+   "en": "<p>This cluster layout fits beach and hillside villa resorts, managed villa estates, golf courses with several irrigation pump stations, and resorts built in phases: a later phase adds cluster panels and a fibre segment without touching what was handed over.</p><p>Villa room HVAC and lighting still belong to the GRMS. The BMS reads their status at server level, one writer and one reader (see the 4 Dec post). For the central buildings, restaurant, spa and lobby, use a DCM-8044-D per AHU as in any ordinary building.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Phân bổ điểm cho một cụm 8 villa",
+  "caption_en": "Point allocation for one 8-villa cluster",
+  "head": [
+   "Điểm / Point",
+   "Thiết bị / Device",
+   "Số lượng / Qty",
+   "Giao tiếp / Interface"
+  ],
+  "rows": [
+   [
+    "Bơm hồ bơi chạy, lỗi / Pool pump run, trip",
+    "IO-0800-485",
+    "16 DI",
+    "Modbus RTU, 8044 master"
+   ],
+   [
+    "Bơm nhiệt lỗi / Heat pump trip",
+    "IO-0800-485",
+    "8 DI",
+    "Modbus RTU, 8044 master"
+   ],
+   [
+    "Hố bơm nước thải mực cao / Sewage pit high level",
+    "IO-0800-485",
+    "8 DI",
+    "Modbus RTU, 8044 master"
+   ],
+   [
+    "Mực nước bể, áp lực / Tank level, pressure",
+    "DCM-8044-D UI",
+    "2 UI (dự phòng 6 / 6 spare)",
+    "4–20 mA"
+   ],
+   [
+    "Đèn cảnh quan, van tưới / Landscape lighting, irrigation",
+    "DCM-8044-D DO",
+    "4 DO",
+    "Relay 24 VAC/DC 1 A"
+   ],
+   [
+    "Đồng hồ điện villa / Villa energy meter",
+    "Đồng hồ Modbus TCP / Modbus TCP meter",
+    "8 thiết bị / 8 devices",
+    "Modbus TCP, DCM 9000 đọc trực tiếp / polled directly"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000, IO modules) và DCM-8044/DCM-8044-D with IO Modules (2024)"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "elvconsultant.com, Mạng BMS IP: VLAN, IP plan, Niagara Fox TLS",
+   "url": "https://elvconsultant.com/blog/bms/2026-12-05-mang-bms-ip-vlan-ip-plan-niagara-fox-tls.html"
+  },
+  {
+   "title": "elvconsultant.com, GRMS hay BMS điều khiển FCU phòng",
+   "url": "https://elvconsultant.com/blog/bms/2026-12-04-bms-grms-khach-san-ai-dieu-khien-fcu.html"
+  }
+ ],
+ "x_post": "48 villas, 6 cluster panels, 1 fibre ring.\n\nResort BMS on Mitsubishi Diamond Controls:\n• One DCM-8044-D per 8 villas\n• 4 × IO-0800-485 = 32 DI per cluster\n• RS-485 stays inside the cluster\n• Local logic runs if the fibre is cut\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "Resort 48 villa, 6 tủ cụm, 1 vòng cáp quang: đó là cách chia BMS khi villa nằm rải rác vài trăm mét.\n\nHồ sơ resort hay kéo một tuyến RS-485 dài qua tất cả villa. Tuyến này dính nhiễu đất, sét lan truyền, và đứt một chỗ là mất cả khu.\n\nCấu hình Mitsubishi Electric Diamond Controls theo cụm:\n1. Mỗi cụm 8 villa một DCM-8044-D, BACnet IP, có LCD tại tủ\n2. 8044 làm Modbus master đọc 4 module IO-0800-485, tổng 32 DI: bơm hồ bơi, bơm nhiệt, hố nước thải\n3. RS-485 chỉ nằm trong cụm, giữa các cụm dùng cáp quang và VLAN BMS\n4. Lịch đèn cảnh quan và lịch tưới chạy tại cụm, đứt quang vẫn hoạt động\n5. 6 DDC cộng 48 đồng hồ Modbus TCP vượt 25 thiết bị, nên chọn DCM-9100 (100 thiết bị, 5.000 điểm)\n\nSơ đồ nguyên lý và bảng phân bổ điểm cho một cụm:\nhttps://elvconsultant.com/blog/bms/2026-12-07-bms-resort-villa-dcm-8044-d-theo-cum.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DiamondControls #Resort"
+}
