@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-08",
+  "slug": "remote-io-0800-6020-0008-485-hay-ddc",
+  "title_vi": "Remote IO hay DDC: chọn thế nào",
+  "title_en": "Remote IO or DDC: when to choose",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-08-remote-io-0800-6020-0008-485-hay-ddc.html",
+  "x_post": "Remote IO or DDC? One question: if the RS-485 cable is cut at 2 a.m., must the equipment keep running?\n\nYes: DDC (DCM-8044, DCM-8446)\nNo: remote IO (IO-0800/6020/0008-485)\n\n6 sump pits = 18 DI = 3 × IO-0800.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "6 hố bơm tầng hầm, 18 DI, 3 module IO-0800-485: không cần thêm DDC nào.\n\nTrong BoM BMS hay gặp hai lỗi ngược nhau. Đặt DDC 22 điểm chỉ để đọc 4 tiếp điểm lỗi. Hoặc dùng remote IO cho AHU rồi chạy PID trên server, đứt bus là van đứng yên.\n\nQuy tắc chọn với Mitsubishi Electric Diamond Controls:\n1. Vòng điều khiển phải tự chạy khi mất mạng: dùng DDC (DCM-8044, DCM-8446)\n2. Thiếu vài điểm cạnh DDC: thêm remote IO sau DCM-8044, tối đa 4 module, Niagara vẫn chỉ tính 1 thiết bị\n3. AHU trên 22 điểm: combo DCM-8446 + IO-6020 = 30 điểm\n4. Điểm chỉ giám sát, xa DDC: IO-0800-485 nối thẳng RS-485 của DCM 9000, nhớ đếm mỗi module là 1 thiết bị trong license\n\nCâu hỏi để chốt: nếu cáp RS-485 đứt lúc 2 giờ sáng, thiết bị có cần tự chạy tiếp không?\n\nSơ đồ nguyên lý ba cách đấu và bảng chọn:\nhttps://elvconsultant.com/blog/bms/2026-12-08-remote-io-0800-6020-0008-485-hay-ddc.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DiamondControls #RemoteIO"
+ },
+ {
   "date": "2026-12-07",
   "slug": "bms-resort-villa-dcm-8044-d-theo-cum",
   "title_vi": "BMS resort villa: DDC theo cụm",

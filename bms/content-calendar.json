@@ -269,7 +269,8 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "Remote IO-0800/6020/0008-485: khi nào dùng thay DDC",
-   "status": "planned"
+   "status": "published",
+   "slug": "remote-io-0800-6020-0008-485-hay-ddc"
   },
   {
    "date": "2026-12-09",
