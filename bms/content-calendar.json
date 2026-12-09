@@ -277,7 +277,8 @@
    "pillar": "So sánh kỹ thuật & giải pháp",
    "pillar_en": "Technical comparison",
    "topic": "Bóc tách BoM BMS: controller, DDC, IO, cảm biến, phần mềm",
-   "status": "planned"
+   "status": "published",
+   "slug": "boc-tach-bom-bms-5-lop"
   },
   {
    "date": "2026-12-10",

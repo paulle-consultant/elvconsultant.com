@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-09",
+ "slug": "boc-tach-bom-bms-5-lop",
+ "pillar_vi": "So sánh kỹ thuật & giải pháp",
+ "pillar_en": "Technical comparison",
+ "title_vi": "Bóc tách BoM BMS theo 5 lớp",
+ "title_en": "Breaking down a BMS BoM in 5 layers",
+ "lead_vi": "BoM BMS hay thiếu dòng vì người lập đếm theo controller thay vì theo point list. Bài này tách BoM Diamond Controls thành 5 lớp, đếm thử cho một tòa văn phòng giả định 4 AHU, 8 PAU, 1 chiller plant, rồi chọn license Niagara 4 từ con số đó.",
+ "lead_en": "BMS BoMs miss lines because people count controllers instead of the point list. This post splits a Diamond Controls BoM into 5 layers, counts a hypothetical office building with 4 AHU, 8 PAU and 1 chiller plant, then picks the Niagara 4 licence from that count.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "BoM BMS",
+  "DCM 9000",
+  "DCM-8446",
+  "DCM-8044",
+  "Point list"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1650077259482-f78e7ef546aa?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Dây điều khiển đấu trong tủ điện",
+  "credit": "Alexey Demidov",
+  "credit_url": "https://unsplash.com/photos/a-close-up-of-a-bunch-of-wires-in-a-box-2V--Mzo0eXs"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 700\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SĐNL bóc tách BoM BMS Diamond Controls theo 5 lớp: phần mềm, controller, DDC, IO và đồng hồ, thiết bị hiện trường\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M240 130V165H400V200M720 130V165H560V200M400 290V335H160V380M480 290V380M560 290V335H800V380\"/>\n<path class=\"fw\" d=\"M160 480V560M480 480V560M800 480V560\"/>\n<text class=\"k\" x=\"20\" y=\"30\">SOFTWARE · OPERATOR</text>\n<rect class=\"b\" x=\"20\" y=\"50\" width=\"440\" height=\"80\"/><text class=\"t\" x=\"36\" y=\"76\">Niagara 4 licence · DCM-9025</text><text class=\"s\" x=\"36\" y=\"98\">25 devices / 1,250 points, all Tridium drivers</text><text class=\"s\" x=\"36\" y=\"116\">This example: 22 devices used, 3 spare</text>\n<rect class=\"b2\" x=\"500\" y=\"50\" width=\"440\" height=\"80\"/><text class=\"t\" x=\"516\" y=\"76\">Operator workstation</text><text class=\"s\" x=\"516\" y=\"98\">Web UI and Workbench on the station</text><text class=\"s\" x=\"516\" y=\"116\">ICONICS GENESIS only if EMS is in scope</text>\n<rect class=\"b\" x=\"330\" y=\"200\" width=\"300\" height=\"90\"/><text class=\"t\" x=\"346\" y=\"226\">DCM 9000 supervisor</text><text class=\"s\" x=\"346\" y=\"248\">2 × RS-485 isolated, 2 × GbE</text><text class=\"s\" x=\"346\" y=\"268\">WPM-8000 PSU, DIN rail panel</text>\n<rect class=\"b\" x=\"20\" y=\"380\" width=\"280\" height=\"100\"/><text class=\"t\" x=\"36\" y=\"406\">12 × DCM-8446</text><text class=\"s\" x=\"36\" y=\"428\">4 AHU + 8 PAU</text><text class=\"s\" x=\"36\" y=\"446\">Up to 22 points each</text><text class=\"s\" x=\"36\" y=\"464\">12 devices on Niagara</text>\n<rect class=\"b\" x=\"340\" y=\"380\" width=\"280\" height=\"100\"/><text class=\"t\" x=\"356\" y=\"406\">DCM-8044 + IO-V6002</text><text class=\"s\" x=\"356\" y=\"428\">Chiller plant logic in APM</text><text class=\"s\" x=\"356\" y=\"446\">14 UI, 6 DO, 4 AO</text><text class=\"s\" x=\"356\" y=\"464\">1 device on Niagara</text>\n<rect class=\"b2\" x=\"660\" y=\"380\" width=\"280\" height=\"100\"/><text class=\"t\" x=\"676\" y=\"406\">3 × IO-0800-485 + 6 meters</text><text class=\"s\" x=\"676\" y=\"428\">24 DI for sump pit alarms</text><text class=\"s\" x=\"676\" y=\"446\">kWh meters per main board</text><text class=\"s\" x=\"676\" y=\"464\">9 devices on Niagara</text>\n<rect class=\"b2\" x=\"20\" y=\"560\" width=\"920\" height=\"76\"/><text class=\"t\" x=\"36\" y=\"584\">Field devices, counted from the point list, not from the controllers</text><text class=\"s\" x=\"36\" y=\"606\">Temperature, CO2, ΔP and level sensors · valve and damper actuators · VFD run, fault, speed</text><text class=\"s\" x=\"36\" y=\"624\">Each line in the point list becomes one device or one terminal in this layer</text>\n<rect x=\"196\" y=\"325\" width=\"176\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"200\" y=\"339\">BACnet MS/TP · RS-485 #1</text>\n<rect x=\"596\" y=\"325\" width=\"166\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"600\" y=\"339\">Modbus RTU · RS-485 #2</text>\n<text class=\"p\" x=\"490\" y=\"362\">BACnet/IP · Ethernet</text>\n<rect x=\"246\" y=\"155\" width=\"132\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"250\" y=\"169\">licence on station</text>\n<rect x=\"586\" y=\"155\" width=\"120\" height=\"20\" fill=\"#0C0B09\"/><text class=\"p\" x=\"590\" y=\"169\">HTTPS · Ethernet</text>\n<text class=\"p\" x=\"170\" y=\"525\">0–10 V · 4–20 mA · NTC · relay</text>\n<text class=\"p\" x=\"490\" y=\"525\">hard-wired</text>\n<text class=\"p\" x=\"810\" y=\"525\">dry contact</text>\n<text class=\"s\" x=\"20\" y=\"668\">Count devices per layer, add spare, then pick the licence. Line items that are not hardware: cable, panels,</text>\n<text class=\"s\" x=\"20\" y=\"688\">graphics and programming, testing and commissioning, training, as-built files. Example only, not a real project.</text>\n</svg>",
+  "caption_vi": "SĐNL bóc tách BoM BMS theo 5 lớp cho tòa văn phòng giả định: license Niagara 4 và máy trạm, DCM 9000, lớp DDC (12 × DCM-8446, DCM-8044 + IO-V6002), lớp IO và đồng hồ trên Modbus RTU, thiết bị hiện trường đếm từ point list. Thông số theo catalog Mitsubishi Electric Asia.",
+  "caption_en": "BMS BoM in 5 layers for a hypothetical office building: Niagara 4 licence and workstation, DCM 9000, DDC layer (12 × DCM-8446, DCM-8044 + IO-V6002), IO and meters on Modbus RTU, field devices counted from the point list. Ratings per Mitsubishi Electric Asia catalogue."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Phần lớn BoM BMS mà chúng tôi rà lại có cùng một kiểu lỗi: bảng liệt kê đủ controller nhưng thiếu cảm biến, thiếu bộ nguồn, thiếu license cho thiết bị Modbus, hoặc không có dòng nào cho lập trình, đồ họa và chạy thử. Nguyên nhân là người lập đếm từ trên xuống, chọn DCM 9000 trước rồi mới nghĩ tới hiện trường.</p><p>Cách đếm đúng đi ngược lại: từ point list lên. Mỗi điểm trong point list sinh ra một thiết bị hiện trường, một đầu vào trên DDC, và một phần trong license Niagara. Bỏ sót ở dưới thì lớp trên sai theo.</p>",
+   "en": "<p>Most BMS BoMs we review share one mistake: they list every controller but miss sensors, power supplies, licence capacity for Modbus devices, or have no line at all for programming, graphics and commissioning. The cause is counting top down: pick the DCM 9000 first, think about the field later.</p><p>The correct count runs the other way, from the point list up. Every point creates one field device, one input on a DDC and a share of the Niagara licence. Miss something at the bottom and every layer above is wrong.</p>"
+  },
+  {
+   "h_vi": "Giải pháp: 5 lớp của BoM",
+   "h_en": "Solution: the 5 layers of the BoM",
+   "vi": "<ul><li><strong>Thiết bị hiện trường:</strong> cảm biến nhiệt độ, CO2, chênh áp, mực nước, bộ chấp hành van và van gió, tiếp điểm chạy, lỗi, tốc độ từ biến tần. Số lượng lấy thẳng từ point list.</li><li><strong>IO và đồng hồ:</strong> remote IO-0800/6020/0008-485 cho điểm chỉ giám sát, đồng hồ điện Modbus RTU. Mỗi module, mỗi đồng hồ nối thẳng lên DCM 9000 là một thiết bị trong license.</li><li><strong>DDC:</strong> DCM-8446 (22 điểm) cho AHU, PAU; DCM-8044 (16 điểm, mở rộng bằng IO-V6002 hoặc IO-V0800) cho cụm có logic riêng. Chọn theo số điểm thật cộng dự phòng.</li><li><strong>Controller giám sát:</strong> DCM 9000, bộ nguồn WPM-8000, module mở rộng NPB-8000 nếu cần thêm cổng RS-485 hoặc LON.</li><li><strong>Phần mềm và dịch vụ:</strong> license Niagara 4 (DCM-9005 đến DCM-9200), máy trạm vận hành, ICONICS GENESIS khi có phạm vi quản lý năng lượng. Thêm các dòng không phải phần cứng: cáp, tủ, đồ họa, lập trình, chạy thử, đào tạo, hồ sơ hoàn công.</li></ul>",
+   "en": "<ul><li><strong>Field devices:</strong> temperature, CO2, differential pressure and level sensors, valve and damper actuators, run, fault and speed contacts from VFDs. Quantities come straight from the point list.</li><li><strong>IO and meters:</strong> IO-0800/6020/0008-485 remote IO for monitoring-only points, Modbus RTU energy meters. Every module and meter wired straight to the DCM 9000 is one licence device.</li><li><strong>DDC:</strong> DCM-8446 (22 points) for AHUs and PAUs; DCM-8044 (16 points, expandable with IO-V6002 or IO-V0800) for a cluster with its own logic. Size on real points plus spare.</li><li><strong>Supervisory controller:</strong> DCM 9000, WPM-8000 power supply, NPB-8000 expansion modules if more RS-485 or LON ports are needed.</li><li><strong>Software and services:</strong> Niagara 4 licence (DCM-9005 to DCM-9200), operator workstation, ICONICS GENESIS when energy management is in scope. Then the non-hardware lines: cable, panels, graphics, programming, commissioning, training, as-built files.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật: đếm thử",
+   "h_en": "Engineering notes: a worked count",
+   "vi": "<p>Ví dụ giả định, không phải dự án thật: tòa văn phòng có 4 AHU, 8 PAU, 1 chiller plant, 6 hố bơm tầng hầm và 6 tủ điện chính cần đo đếm.</p><ul><li><strong>AHU, PAU:</strong> 12 × DCM-8446 trên RS-485 #1, BACnet MS/TP. Tối đa 22 × 12 = 264 điểm cứng, 12 thiết bị.</li><li><strong>Chiller plant:</strong> DCM-8044 + IO-V6002 cho 14 UI, 6 DO, 4 AO. Logic trình tự chạy trong APM của 8044, nối BACnet/IP. 1 thiết bị.</li><li><strong>Hố bơm:</strong> 6 hố × 3 DI = 18 DI, dùng 3 × IO-0800-485 (24 DI, dư 6). 3 thiết bị.</li><li><strong>Đồng hồ:</strong> 6 đồng hồ Modbus RTU trên RS-485 #2, tách khỏi bus DDC. 6 thiết bị.</li><li><strong>License:</strong> 12 + 1 + 3 + 6 = 22 thiết bị, khoảng 312 điểm cứng cộng thanh ghi đồng hồ. DCM-9025 (25 thiết bị / 1,250 điểm) đủ, còn 3 thiết bị dự phòng. Thêm hạng mục sau này thì nâng cấp bằng DEVICE-10, không phải đổi controller.</li></ul><p>Điểm Niagara tính theo điểm đưa lên station, không chỉ điểm cứng. Khi point list có nhiều điểm mềm (setpoint, lịch, cảnh báo), đếm lại trước khi chốt license.</p>",
+   "en": "<p>Hypothetical example, not a real project: an office building with 4 AHU, 8 PAU, 1 chiller plant, 6 basement sump pits and 6 main boards to meter.</p><ul><li><strong>AHU, PAU:</strong> 12 × DCM-8446 on RS-485 #1, BACnet MS/TP. Up to 22 × 12 = 264 hardware points, 12 devices.</li><li><strong>Chiller plant:</strong> DCM-8044 + IO-V6002 for 14 UI, 6 DO, 4 AO. Sequencing runs in the 8044's APM program, on BACnet/IP. 1 device.</li><li><strong>Sump pits:</strong> 6 pits × 3 DI = 18 DI, served by 3 × IO-0800-485 (24 DI, 6 spare). 3 devices.</li><li><strong>Meters:</strong> 6 Modbus RTU meters on RS-485 #2, kept off the DDC bus. 6 devices.</li><li><strong>Licence:</strong> 12 + 1 + 3 + 6 = 22 devices, about 312 hardware points plus meter registers. A DCM-9025 (25 devices / 1,250 points) fits with 3 devices spare. Later additions go in with a DEVICE-10 upgrade, no controller swap.</li></ul><p>Niagara counts the points brought into the station, not just hardware points. When the point list carries many soft points (setpoints, schedules, alarms), recount before fixing the licence.</p>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Cách bóc tách này dùng cho hồ sơ mời thầu, thẩm tra BoM của nhà thầu, hoặc khi chủ đầu tư cần so hai phương án kỹ thuật trên cùng một khung. Hai BoM xếp theo 5 lớp thì đọc ngang được: phương án nào thiếu cảm biến, phương án nào để remote IO làm việc của DDC, phương án nào chưa tính license cho đồng hồ.</p><p>Thứ tự làm việc nên giữ: point list, rồi lớp hiện trường, rồi DDC và IO, rồi đếm thiết bị chọn license, cuối cùng là các dòng dịch vụ. Ghi rõ số dự phòng ở từng lớp trong thuyết minh để bên thi công không tự cắt.</p>",
+   "en": "<p>This breakdown works for tender documents, for checking a contractor's BoM, or when an owner needs to compare two technical options on the same frame. Two BoMs laid out in 5 layers read side by side: which one misses sensors, which one lets remote IO do a DDC's job, which one forgot licence capacity for meters.</p><p>Keep the order: point list, then field layer, then DDC and IO, then count devices and pick the licence, then the service lines. Write the spare at each layer into the specification so the installer does not trim it.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "BoM BMS 5 lớp: tòa văn phòng giả định",
+  "caption_en": "5-layer BMS BoM: hypothetical office building",
+  "head": [
+   "Lớp / Layer",
+   "Hạng mục / Item",
+   "Số lượng / Qty",
+   "Thiết bị Niagara / Niagara devices"
+  ],
+  "rows": [
+   [
+    "Phần mềm / Software",
+    "Niagara 4 DCM-9025, máy trạm / workstation",
+    "1",
+    "25 cho phép / allowed"
+   ],
+   [
+    "Controller / Supervisor",
+    "DCM 9000 + WPM-8000",
+    "1",
+    "Station"
+   ],
+   [
+    "DDC",
+    "DCM-8446 (AHU, PAU)",
+    "12",
+    "12"
+   ],
+   [
+    "DDC",
+    "DCM-8044 + IO-V6002 (chiller plant)",
+    "1",
+    "1"
+   ],
+   [
+    "IO và đồng hồ / IO and meters",
+    "IO-0800-485 + đồng hồ Modbus RTU / meters",
+    "3 + 6",
+    "9"
+   ],
+   [
+    "Hiện trường / Field",
+    "Cảm biến, bộ chấp hành, tiếp điểm / sensors, actuators, contacts",
+    "Theo point list / per point list",
+    "0"
+   ],
+   [
+    "Dịch vụ / Services",
+    "Cáp, tủ, đồ họa, lập trình, chạy thử, đào tạo / cable, panels, graphics, programming, commissioning, training",
+    "Trọn gói / lot",
+    "0"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000, DCM-8446, remote IO) và DCM-8044/DCM-8044-D with IO Modules (2024)"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "elvconsultant.com, Chọn license DCM 9000: 9005, 9025, 9200",
+   "url": "https://elvconsultant.com/blog/bms/2026-11-24-chon-license-dcm-9000-9005-9200.html"
+  },
+  {
+   "title": "elvconsultant.com, Remote IO hay DDC: chọn thế nào",
+   "url": "https://elvconsultant.com/blog/bms/2026-12-08-remote-io-0800-6020-0008-485-hay-ddc.html"
+  }
+ ],
+ "x_post": "22 devices, 312 hardware points, one DCM-9025 with 3 spare.\n\nCount a BMS BoM from the point list up, in 5 layers:\nfield devices > IO and meters > DDC > DCM 9000 > Niagara 4 licence and services.\n\nTop down, sensors go missing.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "22 thiết bị, khoảng 312 điểm cứng, một license DCM-9025 còn dư 3 thiết bị. Đó là kết quả khi đếm BoM BMS từ point list đi lên.\n\nBoM BMS hay thiếu cảm biến, thiếu license cho đồng hồ Modbus, hoặc không có dòng cho lập trình và chạy thử. Lý do: đếm từ trên xuống, chọn controller trước rồi mới nghĩ tới hiện trường.\n\nCách tách BoM Mitsubishi Electric Diamond Controls thành 5 lớp:\n1. Thiết bị hiện trường: lấy thẳng từ point list\n2. IO và đồng hồ: IO-0800-485, đồng hồ Modbus RTU, mỗi cái là 1 thiết bị trong license\n3. DDC: DCM-8446 22 điểm cho AHU, PAU; DCM-8044 + IO-V6002 cho chiller plant\n4. Controller giám sát: DCM 9000, 2 cổng RS-485 cách ly\n5. Phần mềm và dịch vụ: license Niagara 4, đồ họa, lập trình, chạy thử, đào tạo\n\nSơ đồ nguyên lý 5 lớp và bảng BoM mẫu:\nhttps://elvconsultant.com/blog/bms/2026-12-09-boc-tach-bom-bms-5-lop.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DiamondControls #BoM"
+}
