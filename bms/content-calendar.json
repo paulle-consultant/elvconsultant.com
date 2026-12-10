@@ -269,14 +269,16 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "Remote IO-0800/6020/0008-485: khi nào dùng thay DDC",
-   "status": "planned"
+   "status": "published",
+   "slug": "remote-io-0800-6020-0008-485-hay-ddc"
   },
   {
    "date": "2026-12-09",
    "pillar": "So sánh kỹ thuật & giải pháp",
    "pillar_en": "Technical comparison",
    "topic": "Bóc tách BoM BMS: controller, DDC, IO, cảm biến, phần mềm",
-   "status": "planned"
+   "status": "published",
+   "slug": "boc-tach-bom-bms-5-lop"
   },
   {
    "date": "2026-12-10",
