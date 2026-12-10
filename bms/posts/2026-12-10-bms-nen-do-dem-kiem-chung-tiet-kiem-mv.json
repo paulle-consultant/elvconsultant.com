@@ -1,0 +1,134 @@
+{
+ "date": "2026-12-10",
+ "slug": "bms-nen-do-dem-kiem-chung-tiet-kiem-mv",
+ "pillar_vi": "Năng lượng & pháp lý",
+ "pillar_en": "Energy & compliance",
+ "title_vi": "BMS làm nền đo đếm M&V",
+ "title_en": "The BMS as M&V foundation",
+ "lead_vi": "Tiết kiệm năng lượng chỉ có giá trị khi đo được và kiểm chứng được. Bài này dựng chuỗi dữ liệu M&V theo IPMVP trên BMS Diamond Controls: đồng hồ nào, trend bao lâu, biến hiệu chỉnh nào và license Niagara 4 bao nhiêu.",
+ "lead_en": "Energy savings only count when they are measured and verified. This post builds an IPMVP data chain on a Diamond Controls BMS: which meters, how long to trend, which adjustment variables and how big a Niagara 4 licence.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "M&V",
+  "IPMVP",
+  "Đồng hồ năng lượng",
+  "Luật 77/2025",
+  "ESCO"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1517026575980-3e1e2dedeab4?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Đồng hồ đo analog trong bóng tối",
+  "credit": "Chris Liverani",
+  "credit_url": "https://unsplash.com/photos/white-and-blue-analog-tachometer-gauge-HUJDz6CJEaM"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 620\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"SĐNL chuỗi dữ liệu M&amp;V trên BMS Diamond Controls: đồng hồ điện và BTU, DCM-8044, DCM-8446, DCM 9000, Niagara 4 supervisor và báo cáo M&amp;V\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}.bg{fill:#0C0B09}</style>\n<path class=\"ln\" d=\"M440 85H540M480 220V170H250V130M400 310V355H170V400M480 310V400M560 310V355H790V400\"/>\n<path class=\"fw\" d=\"M170 490V530M480 490V530M790 490V530\"/>\n<text class=\"k\" x=\"40\" y=\"30\">ANALYSIS · REPORTING</text>\n<rect class=\"b\" x=\"40\" y=\"45\" width=\"400\" height=\"85\"/><text class=\"t\" x=\"56\" y=\"72\">Niagara 4 supervisor / ICONICS GENESIS</text><text class=\"s\" x=\"56\" y=\"94\">Trend archive, energy dashboards</text><text class=\"s\" x=\"56\" y=\"114\">Baseline vs reporting period</text>\n<rect class=\"b2\" x=\"540\" y=\"45\" width=\"380\" height=\"85\"/><text class=\"t\" x=\"556\" y=\"72\">M&amp;V report (IPMVP)</text><text class=\"s\" x=\"556\" y=\"94\">Savings = adjusted baseline</text><text class=\"s\" x=\"556\" y=\"114\">minus reporting-period energy</text>\n<rect class=\"bg\" x=\"458\" y=\"62\" width=\"64\" height=\"16\"/><text class=\"p\" x=\"490\" y=\"74\" text-anchor=\"middle\">CSV / API</text>\n<text class=\"k\" x=\"40\" y=\"205\">SUPERVISORY CONTROLLER</text>\n<rect class=\"b\" x=\"330\" y=\"220\" width=\"300\" height=\"90\"/><text class=\"t\" x=\"346\" y=\"246\">DCM 9000, Niagara 4</text><text class=\"s\" x=\"346\" y=\"268\">History 15 min: 35,040 samples/yr</text><text class=\"s\" x=\"346\" y=\"288\">2 isolated RS-485, 2 GbE</text>\n<rect class=\"bg\" x=\"300\" y=\"162\" width=\"136\" height=\"16\"/><text class=\"p\" x=\"368\" y=\"174\" text-anchor=\"middle\">BACnet/IP, Fox TLS</text>\n<rect class=\"bg\" x=\"234\" y=\"347\" width=\"88\" height=\"16\"/><text class=\"p\" x=\"278\" y=\"359\" text-anchor=\"middle\">Modbus RTU</text>\n<rect class=\"bg\" x=\"446\" y=\"347\" width=\"68\" height=\"16\"/><text class=\"p\" x=\"480\" y=\"359\" text-anchor=\"middle\">BACnet/IP</text>\n<rect class=\"bg\" x=\"630\" y=\"347\" width=\"98\" height=\"16\"/><text class=\"p\" x=\"679\" y=\"359\" text-anchor=\"middle\">BACnet MS/TP</text>\n<text class=\"k\" x=\"40\" y=\"390\">METERS · DDC</text>\n<rect class=\"b\" x=\"40\" y=\"400\" width=\"260\" height=\"90\"/><text class=\"t\" x=\"56\" y=\"426\">Energy + BTU meters</text><text class=\"s\" x=\"56\" y=\"448\">COM1, kWh, kW, cooling kWh</text><text class=\"s\" x=\"56\" y=\"468\">9.6–115.2 kbps per bus</text>\n<rect class=\"b\" x=\"350\" y=\"400\" width=\"260\" height=\"90\"/><text class=\"t\" x=\"366\" y=\"426\">DCM-8044</text><text class=\"s\" x=\"366\" y=\"448\">Chiller plant DDC, 16 points</text><text class=\"s\" x=\"366\" y=\"468\">Run hours, status, setpoints</text>\n<rect class=\"b\" x=\"660\" y=\"400\" width=\"260\" height=\"90\"/><text class=\"t\" x=\"676\" y=\"426\">DCM-8446</text><text class=\"s\" x=\"676\" y=\"448\">COM2, 22 points</text><text class=\"s\" x=\"676\" y=\"468\">Outdoor air temp and RH</text>\n<rect class=\"bg\" x=\"90\" y=\"502\" width=\"160\" height=\"16\"/><text class=\"p\" x=\"170\" y=\"514\" text-anchor=\"middle\">Modbus RTU daisy chain</text>\n<rect class=\"bg\" x=\"420\" y=\"502\" width=\"120\" height=\"16\"/><text class=\"p\" x=\"480\" y=\"514\" text-anchor=\"middle\">Hard-wired DI/AO</text>\n<rect class=\"bg\" x=\"740\" y=\"502\" width=\"100\" height=\"16\"/><text class=\"p\" x=\"790\" y=\"514\" text-anchor=\"middle\">4–20 mA, NTC</text>\n<rect class=\"b2\" x=\"40\" y=\"530\" width=\"260\" height=\"62\"/><text class=\"s\" x=\"56\" y=\"556\">MSB, chiller, AHU, lighting</text><text class=\"s\" x=\"56\" y=\"576\">CHW supply/return BTU</text>\n<rect class=\"b2\" x=\"350\" y=\"530\" width=\"260\" height=\"62\"/><text class=\"s\" x=\"366\" y=\"556\">Chillers, CHW and CW pumps</text><text class=\"s\" x=\"366\" y=\"576\">Cooling towers</text>\n<rect class=\"b2\" x=\"660\" y=\"530\" width=\"260\" height=\"62\"/><text class=\"s\" x=\"676\" y=\"556\">OAT, RH sensors</text><text class=\"s\" x=\"676\" y=\"576\">Shaded, north facade</text>\n</svg>",
+  "caption_vi": "SĐNL chuỗi dữ liệu M&V: đồng hồ điện và BTU trên COM1 Modbus RTU, DDC trên COM2 BACnet MS/TP và BACnet/IP, history 15 phút trên DCM 9000, phân tích baseline ở supervisor.",
+  "caption_en": "M&V data chain schematic: power and BTU meters on COM1 Modbus RTU, DDCs on COM2 BACnet MS/TP and BACnet/IP, 15-minute histories on DCM 9000, baseline analysis at the supervisor."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Chủ đầu tư nâng cấp chiller plant hoặc ký hợp đồng ESCO thì câu hỏi đầu tiên luôn là: tiết kiệm thật được bao nhiêu kWh. So hóa đơn tháng này với cùng kỳ năm trước không trả lời được, vì thời tiết, giờ vận hành và tỷ lệ lấp đầy đã khác.</p><p>Luật 77/2025/QH15 sửa đổi Luật sử dụng năng lượng tiết kiệm và hiệu quả, hiệu lực từ 1/1/2026, yêu cầu cơ sở sử dụng năng lượng trọng điểm có đo đếm phù hợp, cân bằng năng lượng, kế hoạch năm và 5 năm, và định nghĩa rõ ESCO. Nghĩa là số tiết kiệm phải đo được và kiểm chứng được, không chỉ ước tính.</p><p>Nhiều BMS đã có đồng hồ điện nhưng không lưu trend đủ dài, không có nhiệt độ ngoài trời, không gắn lịch vận hành. Khi cần làm M&amp;V thì thiếu đúng dữ liệu nền.</p>",
+   "en": "<p>When an owner upgrades a chiller plant or signs an ESCO contract, the first question is how many kWh were really saved. Comparing this month's bill with the same month last year does not answer it: weather, operating hours and occupancy have changed.</p><p>Law 77/2025/QH15, amending Vietnam's energy efficiency law and in force since 1 January 2026, requires designated energy users to keep compliant metering, an energy balance and annual and 5-year plans, and defines ESCOs. Savings have to be measured and verified, not estimated.</p><p>Many BMS already have power meters but do not keep long enough trends, have no outdoor temperature point and no link to the operating schedule. When M&amp;V is needed, the baseline data is missing.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Thiết kế BMS Diamond Controls từ đầu như một hệ đo đếm theo IPMVP, giao thức M&amp;V của EVO. Công thức gốc: tiết kiệm = năng lượng kỳ cơ sở đã hiệu chỉnh về điều kiện kỳ báo cáo, trừ năng lượng kỳ báo cáo. BMS lo phần dữ liệu cho cả hai vế.</p><ul><li><strong>Đo năng lượng:</strong> đồng hồ điện Modbus RTU cho tủ tổng MSB và từng hệ lớn (chiller, AHU, chiếu sáng), đồng hồ BTU cho nước lạnh, đọc trực tiếp từ cổng RS-485 của DCM 9000.</li><li><strong>Biến hiệu chỉnh:</strong> nhiệt độ và độ ẩm ngoài trời qua đầu vào UI của DCM-8446, giờ chạy thiết bị từ DCM-8044, lịch vận hành và ngày lễ từ schedule Niagara.</li><li><strong>Lưu trữ:</strong> history Niagara 4 chu kỳ 15 phút, đẩy lên supervisor hoặc ICONICS GENESIS để lưu dài hạn và lập mô hình baseline.</li></ul><p>Bốn option của IPMVP chọn theo phạm vi biện pháp: Option A đo tham số chính, Option B đo toàn bộ tham số của hệ được cải tạo, Option C đo cả tòa nhà qua đồng hồ tổng, Option D dùng mô phỏng đã hiệu chỉnh. BMS phục vụ tốt nhất cho B và C.</p>",
+   "en": "<p>Design the Diamond Controls BMS from day one as an IPMVP metering system, EVO's M&amp;V protocol. The core equation: savings = baseline energy adjusted to reporting-period conditions, minus reporting-period energy. The BMS supplies the data for both sides.</p><ul><li><strong>Energy:</strong> Modbus RTU power meters on the main switchboard and each large system (chillers, AHUs, lighting), BTU meters on chilled water, read directly on the DCM 9000 RS-485 ports.</li><li><strong>Adjustment variables:</strong> outdoor temperature and humidity on DCM-8446 universal inputs, equipment run hours from DCM-8044, operating schedule and holidays from Niagara schedules.</li><li><strong>Storage:</strong> Niagara 4 histories at 15-minute intervals, pushed to a supervisor or ICONICS GENESIS for long-term storage and baseline modelling.</li></ul><p>The four IPMVP options follow the scope of the measure: Option A measures key parameters, Option B measures all parameters of the retrofitted system, Option C uses the whole-facility meter, Option D uses calibrated simulation. A BMS serves B and C best.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Chu kỳ trend:</strong> 15 phút cho kWh và nhiệt độ ngoài trời, tức 96 mẫu mỗi ngày, 35.040 mẫu mỗi năm cho một điểm. Dữ liệu giờ hoặc ngày dựng lại từ đây được, ngược lại thì không.</li><li><strong>Kỳ cơ sở:</strong> thường lấy 12 tháng liên tục để phủ đủ mùa nóng, mùa mưa và các kỳ nghỉ. Vì vậy đồng hồ và trend phải chạy trước khi thi công biện pháp tiết kiệm, không phải sau.</li><li><strong>Đếm license:</strong> mỗi đồng hồ Modbus là một thiết bị trong license Niagara. Tòa có 12 đồng hồ, 1 DCM-8044 và 6 DCM-8446 là 19 thiết bị, vừa DCM-9025 (25 thiết bị, 1.250 điểm), còn dư 6 cho mở rộng.</li><li><strong>Bus RS-485:</strong> DCM 9000 có 2 cổng RS-485 cách ly. Tách đồng hồ ra COM1 Modbus RTU, DDC ra COM2 BACnet MS/TP, đặt cùng baud rate trong bus (9,6 đến 115,2 kbps), địa chỉ không trùng.</li><li><strong>Đồng hồ:</strong> chọn đồng hồ có thanh ghi kWh tích lũy, không chỉ kW tức thời. Mất kết nối vài giờ thì kWh tích lũy vẫn khớp, kW tức thời thì mất luôn đoạn đó.</li><li><strong>Hiệu chỉnh không thường xuyên:</strong> thêm tầng thuê, đổi giờ làm việc, thêm thiết bị lớn phải ghi lại ngày và lý do trong BMS để điều chỉnh baseline, nếu không số tiết kiệm sẽ bị tranh cãi.</li></ol>",
+   "en": "<ol><li><strong>Trend interval:</strong> 15 minutes for kWh and outdoor temperature, so 96 samples a day and 35,040 a year per point. Hourly or daily data can be rebuilt from this, not the other way round.</li><li><strong>Baseline period:</strong> usually 12 continuous months to cover the hot season, rainy season and holidays. Meters and trends must run before the energy measure is installed, not after.</li><li><strong>Licence count:</strong> every Modbus meter is one device in the Niagara licence. A building with 12 meters, 1 DCM-8044 and 6 DCM-8446 is 19 devices, which fits DCM-9025 (25 devices, 1,250 points) with 6 spare.</li><li><strong>RS-485 buses:</strong> DCM 9000 has 2 isolated RS-485 ports. Put meters on COM1 Modbus RTU and DDCs on COM2 BACnet MS/TP, one baud rate per bus (9.6 to 115.2 kbps), unique addresses.</li><li><strong>Meters:</strong> pick meters with an accumulated kWh register, not just instantaneous kW. If the link drops for a few hours, accumulated kWh still reconciles; instantaneous kW loses that window.</li><li><strong>Non-routine adjustments:</strong> a new tenant floor, changed working hours or a large new load must be logged in the BMS with date and reason so the baseline can be adjusted. Otherwise the savings figure will be disputed.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<ul><li><strong>Dự án ESCO:</strong> hợp đồng chia sẻ tiết kiệm cần số đo mà cả hai bên chấp nhận. Option B trên chiller plant với đồng hồ điện và BTU là cách làm gọn nhất.</li><li><strong>Cơ sở sử dụng năng lượng trọng điểm:</strong> dữ liệu 15 phút từ BMS phục vụ báo cáo cân bằng năng lượng và kế hoạch năm, 5 năm theo Luật 77/2025/QH15.</li><li><strong>Chứng nhận công trình xanh:</strong> LEED, EDGE, LOTUS đều có hạng mục đo đếm sau vận hành; BMS đã có sẵn đồng hồ và trend thì hồ sơ nhẹ hơn nhiều.</li><li><strong>Cải tạo tòa nhà cũ:</strong> lắp đồng hồ và DCM 9000 trước, chạy 12 tháng lấy baseline, sau đó mới thay chiller hoặc thêm VSD.</li></ul><p>Mitsubishi Electric nêu quản lý tập trung có thể giảm tới 30% năng lượng; con số của từng công trình chỉ có sau khi M&amp;V xong.</p>",
+   "en": "<ul><li><strong>ESCO projects:</strong> shared-savings contracts need numbers both sides accept. Option B on the chiller plant with power and BTU meters is the cleanest route.</li><li><strong>Designated energy users:</strong> 15-minute BMS data feeds the energy balance and the annual and 5-year plans under Law 77/2025/QH15.</li><li><strong>Green certification:</strong> LEED, EDGE and LOTUS all have post-occupancy metering credits; a BMS with meters and trends already in place makes the submission much lighter.</li><li><strong>Existing building retrofits:</strong> install meters and the DCM 9000 first, run 12 months for the baseline, then replace chillers or add VSDs.</li></ul><p>Mitsubishi Electric states centralised management can cut energy use by up to 30%; the figure for a given building only exists once M&amp;V is done.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Point schedule M&V mẫu",
+  "caption_en": "Sample M&V point schedule",
+  "head": [
+   "Điểm / Point",
+   "Nguồn / Source",
+   "Giao thức / Protocol",
+   "Trend",
+   "IPMVP"
+  ],
+  "rows": [
+   [
+    "kWh toàn tòa nhà / Whole building kWh",
+    "Đồng hồ MSB / MSB meter",
+    "Modbus RTU",
+    "15 phút / 15 min",
+    "C"
+   ],
+   [
+    "kWh chiller plant",
+    "Đồng hồ điện chiller / Chiller meter",
+    "Modbus RTU",
+    "15 phút / 15 min",
+    "B"
+   ],
+   [
+    "kWh lạnh / Cooling kWh",
+    "Đồng hồ BTU / BTU meter",
+    "Modbus RTU",
+    "15 phút / 15 min",
+    "B"
+   ],
+   [
+    "Nhiệt độ, độ ẩm ngoài trời / OAT, RH",
+    "DCM-8446 UI",
+    "BACnet MS/TP",
+    "15 phút / 15 min",
+    "B, C"
+   ],
+   [
+    "Giờ chạy chiller, bơm / Run hours",
+    "DCM-8044",
+    "BACnet/IP",
+    "COV",
+    "A, B"
+   ],
+   [
+    "Lịch vận hành, ngày lễ / Schedule, holidays",
+    "Niagara schedule",
+    "Nội bộ / Internal",
+    "Theo sự kiện / On change",
+    "C"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "EVO, International Performance Measurement and Verification Protocol (IPMVP)",
+   "url": "https://evo-world.org/products-services-mainmenu-en/protocols/ipmvp"
+  },
+  {
+   "title": "U.S. DOE FEMP, M&V Guidelines 5.0",
+   "url": "https://www.energy.gov/sites/default/files/2024-10/mv_guide_5_0.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000, DCM-8446) và DCM-8044/DCM-8044-D with IO Modules (2024)"
+  },
+  {
+   "title": "LuatVietnam, Luật 77/2025/QH15 sửa đổi Luật sử dụng năng lượng tiết kiệm và hiệu quả"
+  }
+ ],
+ "x_post": "35,040 samples a year per point. That is what a 15-minute trend gives you, and it is the base of any savings claim.\n\nIPMVP M&V on a Diamond Controls BMS: meters on Modbus RTU, OAT on DDC, 12-month baseline before the retrofit.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "35.040 mẫu mỗi năm cho một điểm đo, đó là dữ liệu trend 15 phút mà BMS cần có trước khi ai đó nói đã tiết kiệm được bao nhiêu.\n\nLuật 77/2025/QH15 có hiệu lực từ 1/1/2026 yêu cầu cơ sở sử dụng năng lượng trọng điểm đo đếm phù hợp và lập kế hoạch năm, 5 năm. Hợp đồng ESCO cũng cần con số mà cả hai bên chấp nhận. So hóa đơn năm trước với năm nay không đủ, vì thời tiết và giờ vận hành đã đổi.\n\nCách dựng nền M&V theo IPMVP trên BMS Mitsubishi Electric Diamond Controls:\n1. Đồng hồ điện và BTU Modbus RTU trên COM1 của DCM 9000, chọn loại có kWh tích lũy\n2. Nhiệt độ, độ ẩm ngoài trời qua DCM-8446 làm biến hiệu chỉnh\n3. Giờ chạy chiller, bơm từ DCM-8044\n4. History Niagara 4 chu kỳ 15 phút, chạy 12 tháng làm baseline trước khi cải tạo\n5. Ghi lại mọi thay đổi bất thường để hiệu chỉnh baseline\n\nSơ đồ nguyên lý và point schedule M&V mẫu:\nhttps://elvconsultant.com/blog/bms/2026-12-10-bms-nen-do-dem-kiem-chung-tiet-kiem-mv.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #IPMVP #TietKiemNangLuong"
+}

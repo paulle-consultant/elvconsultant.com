@@ -285,7 +285,8 @@
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "BMS làm nền đo đếm và kiểm chứng tiết kiệm năng lượng (M&V)",
-   "status": "planned"
+   "status": "published",
+   "slug": "bms-nen-do-dem-kiem-chung-tiet-kiem-mv"
   },
   {
    "date": "2026-12-11",

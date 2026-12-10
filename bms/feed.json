@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-10",
+  "slug": "bms-nen-do-dem-kiem-chung-tiet-kiem-mv",
+  "title_vi": "BMS làm nền đo đếm M&V",
+  "title_en": "The BMS as M&V foundation",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-10-bms-nen-do-dem-kiem-chung-tiet-kiem-mv.html",
+  "x_post": "35,040 samples a year per point. That is what a 15-minute trend gives you, and it is the base of any savings claim.\n\nIPMVP M&V on a Diamond Controls BMS: meters on Modbus RTU, OAT on DDC, 12-month baseline before the retrofit.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "35.040 mẫu mỗi năm cho một điểm đo, đó là dữ liệu trend 15 phút mà BMS cần có trước khi ai đó nói đã tiết kiệm được bao nhiêu.\n\nLuật 77/2025/QH15 có hiệu lực từ 1/1/2026 yêu cầu cơ sở sử dụng năng lượng trọng điểm đo đếm phù hợp và lập kế hoạch năm, 5 năm. Hợp đồng ESCO cũng cần con số mà cả hai bên chấp nhận. So hóa đơn năm trước với năm nay không đủ, vì thời tiết và giờ vận hành đã đổi.\n\nCách dựng nền M&V theo IPMVP trên BMS Mitsubishi Electric Diamond Controls:\n1. Đồng hồ điện và BTU Modbus RTU trên COM1 của DCM 9000, chọn loại có kWh tích lũy\n2. Nhiệt độ, độ ẩm ngoài trời qua DCM-8446 làm biến hiệu chỉnh\n3. Giờ chạy chiller, bơm từ DCM-8044\n4. History Niagara 4 chu kỳ 15 phút, chạy 12 tháng làm baseline trước khi cải tạo\n5. Ghi lại mọi thay đổi bất thường để hiệu chỉnh baseline\n\nSơ đồ nguyên lý và point schedule M&V mẫu:\nhttps://elvconsultant.com/blog/bms/2026-12-10-bms-nen-do-dem-kiem-chung-tiet-kiem-mv.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #IPMVP #TietKiemNangLuong"
+ },
+ {
   "date": "2026-12-09",
   "slug": "boc-tach-bom-bms-5-lop",
   "title_vi": "Bóc tách BoM BMS theo 5 lớp",
