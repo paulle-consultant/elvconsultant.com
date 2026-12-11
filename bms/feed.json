@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-11",
+  "slug": "tich-hop-may-phat-ats-vao-bms-modbus",
+  "title_vi": "Máy phát và ATS vào BMS",
+  "title_en": "Gensets and ATS on Modbus",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-11-tich-hop-may-phat-ats-vao-bms-modbus.html",
+  "x_post": "10 seconds. That is how long an NFPA 110 Type 10 genset has to restore power, and the BMS must log it.\n\n2 gensets + 2 ATS on Modbus RTU via a Diamond Controls DCM 9000, hard-wired backup on a DCM-8446, controller on UPS.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "2 tiếp điểm cho một máy phát là chưa đủ. Máy phát chỉ báo chạy và lỗi chung thì ắc quy yếu, bồn dầu ngày còn 20% chỉ lộ ra đúng lúc lưới mất điện.\n\nBộ điều khiển máy phát và ATS hầu hết đã có cổng Modbus với điện áp ắc quy, giờ chạy, kW, Hz, mã lỗi. Cách đưa lên BMS Mitsubishi Electric Diamond Controls:\n1. DCM 9000 làm Modbus RTU master trên COM1, đọc 2 máy phát và 2 ATS, bus riêng 9600 8N1\n2. DCM-8446 giữ 4 DI tín hiệu cứng qua relay trung gian và mức dầu 4–20 mA\n3. Niagara 4 gửi alarm SMS/email, lưu giờ chạy và lịch sử chạy thử\n4. DCM 9000 và switch BMS chạy UPS để ghi được 10 giây chuyển nguồn\n5. BMS chỉ giám sát, lệnh chuyển ATS vẫn do bộ điều khiển ATS quyết định\n\nSơ đồ nguyên lý và point schedule mẫu:\nhttps://elvconsultant.com/blog/bms/2026-12-11-tich-hop-may-phat-ats-vao-bms-modbus.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #Modbus #MayPhatDien"
+ },
+ {
   "date": "2026-12-10",
   "slug": "bms-nen-do-dem-kiem-chung-tiet-kiem-mv",
   "title_vi": "BMS làm nền đo đếm M&V",

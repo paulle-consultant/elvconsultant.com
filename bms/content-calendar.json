@@ -293,7 +293,8 @@
    "pillar": "Tích hợp hệ thống",
    "pillar_en": "System integration",
    "topic": "Tích hợp máy phát điện và ATS vào BMS qua Modbus",
-   "status": "planned"
+   "status": "published",
+   "slug": "tich-hop-may-phat-ats-vao-bms-modbus"
   },
   {
    "date": "2026-12-12",
