@@ -301,7 +301,8 @@
    "pillar": "Bài toán thực tế",
    "pillar_en": "Worked example",
    "topic": "Point schedule hệ bơm nước sinh hoạt và bể chứa tòa 25 tầng",
-   "status": "planned"
+   "status": "published",
+   "slug": "point-schedule-bom-nuoc-be-chua-toa-25-tang"
   },
   {
    "date": "2026-12-13",

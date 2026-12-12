@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-12",
+  "slug": "point-schedule-bom-nuoc-be-chua-toa-25-tang",
+  "title_vi": "Point schedule bơm nước tòa 25 tầng",
+  "title_en": "Water pump point schedule, 25 floors",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-12-point-schedule-bom-nuoc-be-chua-toa-25-tang.html",
+  "x_post": "82 m of static head in a 25-storey tower, against a 60 m limit at fixtures. The system is zoned, so the BMS must see each zone.\n\nPoint schedule: 4 UI, 10 DI, 2 DO on a DCM-8446 + IO-0800-485, booster and meter on Modbus.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "82 m cột nước tĩnh ở tòa 25 tầng, trong khi TCVN 4513:1988 chỉ cho 60 m ở thiết bị vệ sinh. Hệ cấp nước phải chia vùng, và BMS phải thấy từng vùng chứ không chỉ 4 điểm \"giám sát bơm\".\n\nPoint schedule mẫu trên BMS Mitsubishi Electric Diamond Controls:\n1. DCM-8446 nhận 2 mực nước bể và 2 áp lực 4–20 mA, còn 4 UI dự phòng\n2. IO-0800-485 thêm 8 DI cho phao bể và trạng thái chạy, trip, Auto của 2 bơm chuyển\n3. DCM 9000 đọc cụm bơm tăng áp và đồng hồ nước tổng qua Modbus RTU\n4. Alarm áp lực sau van giảm áp đặt dưới mức 5,9 bar, báo van hỏng trước khi bục ống\n5. Luân phiên bơm và bảo vệ chạy khô vẫn nằm trong tủ bơm, BMS chỉ giám sát và cho phép chạy\n\nSơ đồ nguyên lý và point schedule đầy đủ 12 dòng:\nhttps://elvconsultant.com/blog/bms/2026-12-12-point-schedule-bom-nuoc-be-chua-toa-25-tang.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #CapNuoc #PointSchedule"
+ },
+ {
   "date": "2026-12-11",
   "slug": "tich-hop-may-phat-ats-vao-bms-modbus",
   "title_vi": "Máy phát và ATS vào BMS",

@@ -1,0 +1,160 @@
+{
+ "date": "2026-12-12",
+ "slug": "point-schedule-bom-nuoc-be-chua-toa-25-tang",
+ "pillar_vi": "Bài toán thực tế",
+ "pillar_en": "Worked example",
+ "title_vi": "Point schedule bơm nước tòa 25 tầng",
+ "title_en": "Water pump point schedule, 25 floors",
+ "lead_vi": "Tòa 25 tầng có cột nước khoảng 82 m, vượt mức 60 m mà TCVN 4513:1988 cho phép ở thiết bị vệ sinh, nên hệ cấp nước phải chia vùng và BMS phải thấy từng vùng. Bài này lập point schedule cho bể ngầm, 2 bơm chuyển, két mái, trạm giảm áp và cụm bơm tăng áp trên DCM 9000 và DCM-8446.",
+ "lead_en": "A 25-storey tower has about 82 m of static head, above the 60 m that TCVN 4513:1988 allows at fixtures, so the water system is zoned and the BMS has to see each zone. This post builds the point schedule for the underground tank, 2 transfer pumps, roof tank, PRV station and booster set on a DCM 9000 and DCM-8446.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "DCM 9000",
+  "DCM-8446",
+  "Point schedule",
+  "Cấp nước sinh hoạt",
+  "Modbus RTU"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1773517458836-aeaeb22de617?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Đường ống và máy bơm trong phòng kỹ thuật tầng hầm",
+  "credit": "Dave Meckler",
+  "credit_url": "https://unsplash.com/photos/industrial-pipes-and-machinery-in-dimly-lit-basement-gJSzKV4zLGA"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 620\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý BMS giám sát hệ bơm nước sinh hoạt và bể chứa tòa 25 tầng, Diamond Controls\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.k{fill:#C9A96A;font-size:12px;letter-spacing:.14em}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M220 118V200M720 118V160H220\"/>\n<path class=\"ln\" d=\"M420 255H540\"/>\n<path class=\"ln\" d=\"M60 310V380H244M90 380V430M244 380V430\"/>\n<path class=\"ld\" d=\"M740 310V380M398 380H860M398 380V430M552 380V430M706 380V430M860 380V430\"/>\n<rect class=\"b\" x=\"20\" y=\"40\" width=\"440\" height=\"78\"/><text class=\"t\" x=\"34\" y=\"67\">Niagara 4 Supervisor</text><text class=\"s\" x=\"34\" y=\"89\">Graphics · alarm console · history 15 min</text><text class=\"s\" x=\"34\" y=\"106\">Tank levels, pump run hours, daily m³</text>\n<rect class=\"b2\" x=\"500\" y=\"40\" width=\"440\" height=\"78\"/><text class=\"t\" x=\"514\" y=\"67\">Alarm notification</text><text class=\"s\" x=\"514\" y=\"89\">SMS / email from Niagara 4</text><text class=\"s\" x=\"514\" y=\"106\">Low level · pump trip · zone over-pressure</text>\n<rect class=\"b\" x=\"20\" y=\"200\" width=\"400\" height=\"110\"/><text class=\"t\" x=\"34\" y=\"227\">DCM 9000 · Niagara 4.13+</text><text class=\"s\" x=\"34\" y=\"249\">COM1: Modbus RTU master, booster + meter</text><text class=\"s\" x=\"34\" y=\"266\">COM2: BACnet MS/TP to DCM-8446, IO-0800</text><text class=\"s\" x=\"34\" y=\"283\">Adds 4 devices to the building licence</text>\n<rect class=\"b\" x=\"540\" y=\"200\" width=\"400\" height=\"110\"/><text class=\"t\" x=\"554\" y=\"227\">DCM-8446 + IO-0800-485</text><text class=\"s\" x=\"554\" y=\"249\">UI: 2 tank levels, 2 pressures (4–20 mA)</text><text class=\"s\" x=\"554\" y=\"266\">DI: 4 floats, 6 pump status (12 DI total)</text><text class=\"s\" x=\"554\" y=\"283\">DO: 2 pump enable, interlocks stay local</text>\n<rect class=\"b\" x=\"20\" y=\"430\" width=\"140\" height=\"110\"/><text class=\"t\" x=\"34\" y=\"457\">Booster set Z3</text><text class=\"s\" x=\"34\" y=\"479\">Floors 22–25</text><text class=\"s\" x=\"34\" y=\"496\">VFD panel</text><text class=\"s\" x=\"34\" y=\"513\">Run, fault, Hz, bar</text><text class=\"s\" x=\"34\" y=\"530\">Modbus addr 1</text>\n<rect class=\"b\" x=\"174\" y=\"430\" width=\"140\" height=\"110\"/><text class=\"t\" x=\"188\" y=\"457\">Water meter</text><text class=\"s\" x=\"188\" y=\"479\">Main incomer</text><text class=\"s\" x=\"188\" y=\"496\">m³ total, m³/h</text><text class=\"s\" x=\"188\" y=\"513\">Modbus addr 2</text><text class=\"s\" x=\"188\" y=\"530\">Daily m³ trend</text>\n<rect class=\"b2\" x=\"328\" y=\"430\" width=\"140\" height=\"110\"/><text class=\"t\" x=\"342\" y=\"457\">Basement tank</text><text class=\"s\" x=\"342\" y=\"479\">Level 4–20 mA</text><text class=\"s\" x=\"342\" y=\"496\">Float high / low</text><text class=\"s\" x=\"342\" y=\"513\">Fire reserve line</text><text class=\"s\" x=\"342\" y=\"530\">Feeds P1 / P2</text>\n<rect class=\"b2\" x=\"482\" y=\"430\" width=\"140\" height=\"110\"/><text class=\"t\" x=\"496\" y=\"457\">Transfer P1 / P2</text><text class=\"s\" x=\"496\" y=\"479\">Run, trip, auto ×2</text><text class=\"s\" x=\"496\" y=\"496\">Enable DO ×2</text><text class=\"s\" x=\"496\" y=\"513\">Duty / standby</text><text class=\"s\" x=\"496\" y=\"530\">in pump panel</text>\n<rect class=\"b2\" x=\"636\" y=\"430\" width=\"140\" height=\"110\"/><text class=\"t\" x=\"650\" y=\"457\">Roof tank</text><text class=\"s\" x=\"650\" y=\"479\">Level 4–20 mA</text><text class=\"s\" x=\"650\" y=\"496\">Float high / low</text><text class=\"s\" x=\"650\" y=\"513\">High = overflow</text><text class=\"s\" x=\"650\" y=\"530\">Gravity Z1, Z2</text>\n<rect class=\"b2\" x=\"790\" y=\"430\" width=\"140\" height=\"110\"/><text class=\"t\" x=\"804\" y=\"457\">PRV station Z1</text><text class=\"s\" x=\"804\" y=\"479\">Outlet 4–20 mA</text><text class=\"s\" x=\"804\" y=\"496\">Header 4–20 mA</text><text class=\"s\" x=\"804\" y=\"513\">High alarm</text><text class=\"s\" x=\"804\" y=\"530\">below 60 m head</text>\n<text class=\"k\" x=\"20\" y=\"28\">MANAGEMENT LEVEL</text><text class=\"p\" x=\"244\" y=\"150\">BMS IP NETWORK · BACnet/IP · Niagara Fox (TLS)</text><text class=\"k\" x=\"20\" y=\"188\">AUTOMATION LEVEL</text><text class=\"p\" x=\"432\" y=\"245\">COM2 MS/TP</text><text class=\"p\" x=\"72\" y=\"370\">COM1 · Modbus RTU · 9600 8N1</text><text class=\"p\" x=\"420\" y=\"370\">Hard-wired · 4–20 mA · DI · DO</text><text class=\"k\" x=\"20\" y=\"418\">FIELD LEVEL</text><text class=\"s\" x=\"20\" y=\"580\">Dashed = hard-wired via terminals in the pump panel. Solid = data link. 120 Ω termination at both RS-485 bus ends.</text><text class=\"s\" x=\"20\" y=\"600\">Pump duty / standby, dry-run cut-out and level control run in the pump panel. The BMS monitors and enables.</text></svg>",
+  "caption_vi": "SĐNL giám sát cấp nước sinh hoạt tòa 25 tầng: DCM 9000 đọc cụm bơm tăng áp và đồng hồ nước qua Modbus RTU trên COM1, DCM-8446 và IO-0800-485 nhận tín hiệu cứng từ bể, bơm chuyển và trạm giảm áp qua BACnet MS/TP trên COM2. Thông số theo catalog Mitsubishi Electric Asia.",
+  "caption_en": "Domestic water monitoring for a 25-storey tower: DCM 9000 reads the booster set and water meter over Modbus RTU on COM1, DCM-8446 and IO-0800-485 take hard-wired points from tanks, transfer pumps and PRV station over BACnet MS/TP on COM2. Ratings per Mitsubishi Electric Asia catalogue."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Giả định tầng cao 3,3 m, tòa 25 tầng có cột nước từ két mái xuống tầng 1 khoảng 82 m. TCVN 4513:1988 điều 3.9 giới hạn áp lực làm việc ở thiết bị vệ sinh không quá 60 m và yêu cầu phân vùng khi áp lực ống quá lớn. Vì vậy hệ cấp nước thường có 3 phần: bơm chuyển từ bể ngầm lên két mái, cấp tự chảy có trạm giảm áp cho các tầng giữa và dưới, cụm bơm tăng áp cho vài tầng trên cùng không đủ cột áp.</p><p>Nhiều hồ sơ BMS chỉ ghi \"giám sát bơm nước\" với 4 đến 6 điểm. Thiếu mực nước liên tục của 2 bể và áp lực sau van giảm áp thì van giảm áp hỏng, áp lực vùng dưới vọt lên gần cột nước tĩnh, và người vận hành chỉ biết khi có vòi hoặc ống mềm bị bục.</p>",
+   "en": "<p>Assuming 3.3 m floor-to-floor, a 25-storey tower has about 82 m of static head from the roof tank to level 1. TCVN 4513:1988 clause 3.9 caps working pressure at fixtures at 60 m and requires zoning when pipe pressure is too high. So the system usually has three parts: transfer pumps from the underground tank to the roof tank, gravity supply with a PRV station for the middle and lower floors, and a booster set for the top floors that lack head.</p><p>Many BMS specs just say \"monitor water pumps\" with 4 to 6 points. Without continuous level in both tanks and pressure downstream of the PRV, a failed PRV pushes the lower zone towards full static head and operators find out when a tap or flexible hose bursts.</p>"
+  },
+  {
+   "h_vi": "Giải pháp: 2 controller, chia theo giao thức",
+   "h_en": "Solution: two controllers, split by protocol",
+   "vi": "<ul><li><strong>DCM 9000</strong> dùng COM1 làm Modbus RTU master, đọc tủ bơm tăng áp biến tần (chạy, lỗi, Hz, áp lực) và đồng hồ nước tổng (m³, m³/h). Driver Modbus của Tridium có sẵn trong license DCM-9005 đến DCM-9200.</li><li><strong>DCM-8446 + IO-0800-485</strong> trên COM2 BACnet MS/TP nhận tín hiệu cứng. DCM-8446 có 8 UI, đủ cho 2 cảm biến mực nước và 2 cảm biến áp lực 4–20 mA, còn 4 UI dự phòng. IO-0800-485 thêm 8 DI cách ly 3,7 kV; cộng 4 DI của DCM-8446 là 12 DI cho 4 phao và 6 trạng thái bơm.</li><li><strong>2 DO</strong> của DCM-8446 gửi lệnh cho phép chạy tới tủ bơm chuyển, chỉ có tác dụng khi tủ ở chế độ Auto.</li><li><strong>Niagara 4</strong> làm trang đồ họa bể và vùng áp, alarm SMS/email, trend mực nước 15 phút và m³ theo ngày.</li></ul><p>Nguyên tắc: luân phiên bơm, bảo vệ chạy khô và điều khiển theo mực nước nằm trong tủ bơm. BMS giám sát và cho phép chạy.</p>",
+   "en": "<ul><li><strong>DCM 9000</strong> uses COM1 as Modbus RTU master to read the VFD booster panel (run, fault, Hz, pressure) and the main water meter (m³, m³/h). The Tridium Modbus driver is included in licences DCM-9005 to DCM-9200.</li><li><strong>DCM-8446 + IO-0800-485</strong> on COM2 BACnet MS/TP take the hard-wired points. The DCM-8446 has 8 UI, enough for 2 level transmitters and 2 pressure transmitters at 4–20 mA, with 4 UI spare. The IO-0800-485 adds 8 DI isolated to 3.7 kV; with the 4 DI on the DCM-8446 that is 12 DI for 4 floats and 6 pump status points.</li><li><strong>2 DO</strong> on the DCM-8446 send an enable to the transfer pump panel, effective only when the panel is in Auto.</li><li><strong>Niagara 4</strong> provides tank and pressure-zone graphics, SMS/email alarms, 15-minute level trends and daily m³.</li></ul><p>Rule: duty/standby rotation, dry-run protection and level control live in the pump panel. The BMS monitors and enables.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Bơm dự phòng:</strong> TCVN 4513:1988 điều 7.12 yêu cầu tự động mở bơm dự phòng khi bơm làm việc không chạy được. Logic này đặt trong tủ bơm bằng relay hoặc PLC của tủ, không phụ thuộc vào BMS hay mạng MS/TP.</li><li><strong>Mực nước:</strong> dùng cả cảm biến 4–20 mA và phao. Cảm biến cho trend và cảnh báo sớm; phao cao, phao thấp là tín hiệu độc lập để alarm khi cảm biến trôi. Điều 8.7 của tiêu chuẩn cũng yêu cầu tín hiệu mực nước két nối về trạm bơm.</li><li><strong>Dự trữ chữa cháy:</strong> nếu bể ngầm chung với nước chữa cháy, đặt ngưỡng alarm mực thấp của BMS cao hơn mực dự trữ chữa cháy và ghi rõ hai mực này trên point schedule.</li><li><strong>Áp lực vùng:</strong> 60 m cột nước xấp xỉ 5,9 bar. Đặt alarm áp lực cao sau van giảm áp thấp hơn mức này một khoảng, ví dụ 5,5 bar, để báo van hỏng trước khi chạm giới hạn.</li><li><strong>Tín hiệu cứng:</strong> DI của DCM-8446 là tiếp điểm khô không cách ly; lấy trạng thái chạy, trip và Auto qua tiếp điểm phụ trong tủ bơm. DO relay của DCM-8446 chịu 30 VDC 1 A hoặc 125 VAC 0,5 A, nên đi qua relay trung gian trong tủ.</li><li><strong>Đếm license:</strong> cụm tăng áp, đồng hồ nước, DCM-8446, IO-0800-485 là 4 thiết bị trên DCM 9000, khoảng 30 điểm. Riêng phòng bơm vừa DCM-9005 (5 thiết bị, 250 điểm); trong cả tòa thì cộng 4 thiết bị này vào tổng.</li></ol>",
+   "en": "<ol><li><strong>Standby pump:</strong> TCVN 4513:1988 clause 7.12 requires the standby pump to start automatically if the duty pump fails to start. That logic lives in the pump panel relays or panel PLC, independent of the BMS and the MS/TP bus.</li><li><strong>Level:</strong> use both a 4–20 mA transmitter and floats. The transmitter gives trends and early warning; high and low floats are independent signals that still alarm if the transmitter drifts. Clause 8.7 also calls for a roof tank level signal back to the pump station.</li><li><strong>Fire reserve:</strong> if the underground tank also holds fire water, set the BMS low-level alarm above the fire reserve level and show both levels on the point schedule.</li><li><strong>Zone pressure:</strong> 60 m of head is about 5.9 bar. Set the high-pressure alarm downstream of the PRV a margin below that, for example 5.5 bar, so a failed PRV is flagged before the limit.</li><li><strong>Hard-wired points:</strong> DCM-8446 DI are non-isolated dry contacts; take run, trip and Auto from auxiliary contacts in the pump panel. DCM-8446 relay DO are rated 30 VDC 1 A or 125 VAC 0.5 A, so go through interposing relays in the panel.</li><li><strong>Licence count:</strong> booster set, water meter, DCM-8446 and IO-0800-485 are 4 devices on the DCM 9000, around 30 points. A pump-room-only controller fits DCM-9005 (5 devices, 250 points); in a whole building, add these 4 devices to the total.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<ul><li><strong>Chung cư và căn hộ dịch vụ cao tầng:</strong> m³ theo ngày từ đồng hồ tổng cho thấy rò rỉ ban đêm khi lưu lượng không về gần 0.</li><li><strong>Khách sạn:</strong> cụm tăng áp cho các tầng suite trên cùng; alarm lỗi biến tần gửi về đội kỹ thuật trực ca.</li><li><strong>Tòa văn phòng:</strong> lịch vận hành theo giờ làm việc, trend mực nước giúp kiểm tra dung tích két mái so với nhu cầu thực.</li><li><strong>Bệnh viện:</strong> mực nước bể và trạng thái bơm là điểm vận hành sống còn, nên lưu history dài hạn làm hồ sơ kiểm tra.</li></ul>",
+   "en": "<ul><li><strong>High-rise apartments and serviced apartments:</strong> daily m³ from the main meter reveals night-time leaks when flow does not drop near zero.</li><li><strong>Hotels:</strong> a booster set for the top suite floors; VFD fault alarms go to the duty engineer.</li><li><strong>Offices:</strong> schedules follow working hours, level trends check roof tank capacity against real demand.</li><li><strong>Hospitals:</strong> tank level and pump status are critical points, so keep long-term history as inspection records.</li></ul>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Point schedule hệ bơm nước sinh hoạt và bể chứa tòa 25 tầng",
+  "caption_en": "Point schedule, domestic water pumps and tanks, 25-storey tower",
+  "head": [
+   "Điểm / Point",
+   "Loại / Type",
+   "Controller",
+   "Alarm"
+  ],
+  "rows": [
+   [
+    "Mực nước bể ngầm / Underground tank level",
+    "UI 4–20 mA",
+    "DCM-8446",
+    "Thấp, trên mực PCCC / Low, above fire reserve"
+   ],
+   [
+    "Phao cao, thấp bể ngầm / Underground tank floats",
+    "DI ×2",
+    "IO-0800-485",
+    "Có / Yes"
+   ],
+   [
+    "Mực nước két mái / Roof tank level",
+    "UI 4–20 mA",
+    "DCM-8446",
+    "Thấp / Low"
+   ],
+   [
+    "Phao cao, thấp két mái / Roof tank floats",
+    "DI ×2",
+    "IO-0800-485",
+    "Tràn, cạn / Overflow, empty"
+   ],
+   [
+    "Áp lực ống đẩy bơm chuyển / Transfer header pressure",
+    "UI 4–20 mA",
+    "DCM-8446",
+    "Thấp khi chạy / Low while running"
+   ],
+   [
+    "Áp lực sau van giảm áp Z1 / PRV outlet pressure Z1",
+    "UI 4–20 mA",
+    "DCM-8446",
+    "Cao 5,5 bar / High 5.5 bar"
+   ],
+   [
+    "P1, P2 chạy / Run",
+    "DI ×2",
+    "DCM-8446",
+    "Không / No"
+   ],
+   [
+    "P1, P2 trip",
+    "DI ×2",
+    "DCM-8446",
+    "Có / Yes"
+   ],
+   [
+    "P1, P2 Auto",
+    "DI ×2",
+    "IO-0800-485",
+    "Không ở Auto / Not in Auto"
+   ],
+   [
+    "P1, P2 cho phép chạy / Enable",
+    "DO ×2",
+    "DCM-8446",
+    "Lệnh và trạng thái lệch / Command mismatch"
+   ],
+   [
+    "Cụm tăng áp: chạy, lỗi, Hz, bar / Booster run, fault, Hz, bar",
+    "Modbus RTU",
+    "DCM 9000 COM1",
+    "Lỗi, áp thấp / Fault, low pressure"
+   ],
+   [
+    "Đồng hồ nước: m³, m³/h / Water meter",
+    "Modbus RTU",
+    "DCM 9000 COM1",
+    "Lưu lượng đêm / Night flow"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "TCVN 4513:1988 Cấp nước bên trong, tiêu chuẩn thiết kế (điều 3.9, 7.12, 8.7)",
+   "url": "https://caselaw.vn/van-ban-phap-luat/259769-tieu-chuan-viet-nam-tcvn-4513-1988-ve-cap-nuoc-ben-trong-&ndash"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "elvconsultant.com, Remote IO 0800, 6020, 0008-485 hay DDC",
+   "url": "https://elvconsultant.com/blog/bms/2026-12-08-remote-io-0800-6020-0008-485-hay-ddc.html"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000, DCM-8446, remote IO) và DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "82 m of static head in a 25-storey tower, against a 60 m limit at fixtures. The system is zoned, so the BMS must see each zone.\n\nPoint schedule: 4 UI, 10 DI, 2 DO on a DCM-8446 + IO-0800-485, booster and meter on Modbus.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "82 m cột nước tĩnh ở tòa 25 tầng, trong khi TCVN 4513:1988 chỉ cho 60 m ở thiết bị vệ sinh. Hệ cấp nước phải chia vùng, và BMS phải thấy từng vùng chứ không chỉ 4 điểm \"giám sát bơm\".\n\nPoint schedule mẫu trên BMS Mitsubishi Electric Diamond Controls:\n1. DCM-8446 nhận 2 mực nước bể và 2 áp lực 4–20 mA, còn 4 UI dự phòng\n2. IO-0800-485 thêm 8 DI cho phao bể và trạng thái chạy, trip, Auto của 2 bơm chuyển\n3. DCM 9000 đọc cụm bơm tăng áp và đồng hồ nước tổng qua Modbus RTU\n4. Alarm áp lực sau van giảm áp đặt dưới mức 5,9 bar, báo van hỏng trước khi bục ống\n5. Luân phiên bơm và bảo vệ chạy khô vẫn nằm trong tủ bơm, BMS chỉ giám sát và cho phép chạy\n\nSơ đồ nguyên lý và point schedule đầy đủ 12 dòng:\nhttps://elvconsultant.com/blog/bms/2026-12-12-point-schedule-bom-nuoc-be-chua-toa-25-tang.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #CapNuoc #PointSchedule"
+}
