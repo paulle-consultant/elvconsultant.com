@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-13",
+  "slug": "doi-bms-cu-sang-niagara-giu-ddc-cu",
+  "title_vi": "Đổi BMS cũ sang Niagara, giữ DDC?",
+  "title_en": "Legacy BMS to Niagara: keep DDCs?",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-13-doi-bms-cu-sang-niagara-giu-ddc-cu.html",
+  "x_post": "20 legacy DDCs, 900 points. Most can stay when the BMS moves to Niagara 4.\n\nBACnet MS/TP on COM1, Modbus RTU on COM2, LonWorks via NPB-8000-LON, all on one Diamond Controls DCM 9000. Closed-bus DDCs: gateway or a DCM-8446.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "4 câu cần trả lời trước khi thay DDC cũ. Nâng cấp BMS 10 đến 15 năm tuổi lên Niagara 4 không bắt buộc thay hết DDC ngoài hiện trường.\n\nCách làm với BMS Mitsubishi Electric Diamond Controls:\n1. DCM 9000 thay đầu não cũ, COM1 đọc DDC BACnet MS/TP, COM2 đọc Modbus RTU\n2. Trục LonWorks cũ vào qua module NPB-8000-LON\n3. DDC bus độc quyền: gateway hãng cũ, hoặc thay DCM-8446 và giữ nguyên cảm biến, van, dây\n4. Chạy song song đầu não cũ và Niagara, đối chiếu từng điểm rồi mới chuyển quyền ghi\n\nKhảo sát mỗi DDC: giao thức thực tế trên bus, tài liệu điểm (object list, bảng thanh ghi, XIF), logic nằm ở đâu, và số thiết bị cho license. Ví dụ 20 DDC, 900 điểm vừa một DCM-9025.\n\nSơ đồ nguyên lý và ma trận giữ hay thay DDC:\nhttps://elvconsultant.com/blog/bms/2026-12-13-doi-bms-cu-sang-niagara-giu-ddc-cu.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #NangCapBMS #BACnet"
+ },
+ {
   "date": "2026-12-12",
   "slug": "point-schedule-bom-nuoc-be-chua-toa-25-tang",
   "title_vi": "Point schedule bơm nước tòa 25 tầng",
