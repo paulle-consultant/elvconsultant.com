@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-14",
+  "slug": "bms-trung-tam-thuong-mai-ahu-theo-khu-do-dem-khach-thue",
+  "title_vi": "BMS mall: AHU theo khu, đo đếm",
+  "title_en": "Mall BMS: zoned AHUs, tenant metering",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-14-bms-trung-tam-thuong-mai-ahu-theo-khu-do-dem-khach-thue.html",
+  "x_post": "40 tenants, 4 AHUs, 13 BTU meters per floor: 57 devices on one Diamond Controls DCM 9000.\n\nAHU DDCs on BACnet MS/TP, tenant meters on Modbus RTU in segments of max 32, zone schedules and 15-min kWh logs in Niagara 4.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "57 thiết bị mỗi tầng, một DCM 9000. Đó là phần BMS cho một tầng mall 40 khách thuê, 4 AHU khu chung, 13 đồng hồ BTU nước lạnh.\n\nCách làm với BMS Mitsubishi Electric Diamond Controls:\n1. DCM 9000 mỗi tầng, COM1 BACnet MS/TP xuống DDC AHU DCM-8446, COM2 Modbus RTU xuống đồng hồ điện khách thuê\n2. Module NPB-8000-2X-485 thêm 2 đoạn RS-485, mỗi đoạn tối đa 32 đồng hồ\n3. AHU anchor, rạp phim dùng DCM-8044 trên BACnet/IP, lịch chạy riêng\n4. Niagara 4 giữ lịch theo khu và lưu kWh 15 phút cho từng khách thuê\n\nLưu kWh dạng chỉ số cộng dồn để mất mạng vài giờ số liệu vẫn đúng. Báo cháy cắt AHU bằng tiếp điểm cứng, không qua mạng.\n\nSơ đồ nguyên lý và point schedule AHU 22 điểm:\nhttps://elvconsultant.com/blog/bms/2026-12-14-bms-trung-tam-thuong-mai-ahu-theo-khu-do-dem-khach-thue.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #TrungTamThuongMai #DoDemNangLuong"
+ },
+ {
   "date": "2026-12-13",
   "slug": "doi-bms-cu-sang-niagara-giu-ddc-cu",
   "title_vi": "Đổi BMS cũ sang Niagara, giữ DDC?",
