@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-15",
+  "slug": "dcm-9000-io-r-16-io-r-34-dieu-khien-cuc-bo",
+  "title_vi": "DCM 9000 và IO-R: không cần DDC",
+  "title_en": "DCM 9000 with IO-R: no DDC",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-15-dcm-9000-io-r-16-io-r-34-dieu-khien-cuc-bo.html",
+  "x_post": "66 IO points on one Diamond Controls DCM 9000, no DDC: one IO-R-34 plus two IO-R-16 run 3 CHW pumps and 2 AHUs from a single Niagara 4 station.\n\nSafeties stay hard-wired at the MCC. RS-485 ports stay free for VSDs and meters.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "66 điểm IO, một DCM 9000, không cần DDC. Đó là phần BMS cho một phòng máy 3 bơm nước lạnh và 2 AHU.\n\nCách làm với BMS Mitsubishi Electric Diamond Controls:\n1. IO-R-34 (16 UI, 10 DO, 8 AO) cho cụm 3 bơm có biến tần\n2. Hai IO-R-16 (8 UI, 4 DO, 4 AO) cho 2 AHU, IO-R-34 cấp nguồn luôn cho IO-R-16\n3. Toàn bộ PID, lead/lag bơm, lịch chạy AHU viết một lần trong station Niagara 4 của DCM 9000\n4. Hai cổng RS-485 còn trống để đọc biến tần và đồng hồ điện qua Modbus RTU\n\nDùng 50/66 điểm, dự phòng khoảng 24%. Logic tập trung một chỗ nên liên động an toàn phải đi dây cứng: báo cháy cắt AHU tại tủ MCC, công tắc Auto/Manual trên tủ bơm.\n\nThiết bị rải mỗi tầng một AHU thì quay lại DDC DCM-8446, DCM 9000 làm tầng tích hợp.\n\nSơ đồ nguyên lý và bảng phân bổ IO:\nhttps://elvconsultant.com/blog/bms/2026-12-15-dcm-9000-io-r-16-io-r-34-dieu-khien-cuc-bo.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DiamondControls #PhongMay"
+ },
+ {
   "date": "2026-12-14",
   "slug": "bms-trung-tam-thuong-mai-ahu-theo-khu-do-dem-khach-thue",
   "title_vi": "BMS mall: AHU theo khu, đo đếm",

@@ -325,7 +325,8 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "DCM 9000 với IO-R-16 và IO-R-34: điều khiển cục bộ không cần DDC",
-   "status": "planned"
+   "status": "published",
+   "slug": "dcm-9000-io-r-16-io-r-34-dieu-khien-cuc-bo"
   },
   {
    "date": "2026-12-16",

@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-15",
+ "slug": "dcm-9000-io-r-16-io-r-34-dieu-khien-cuc-bo",
+ "pillar_vi": "Kỹ thuật sản phẩm",
+ "pillar_en": "Product engineering",
+ "title_vi": "DCM 9000 và IO-R: không cần DDC",
+ "title_en": "DCM 9000 with IO-R: no DDC",
+ "lead_vi": "Khi thiết bị nằm gọn trong một phòng máy, DCM 9000 gắn thêm IO-R-16 và IO-R-34 có thể tự điều khiển mà không cần DDC riêng. Bài này chia 66 điểm IO cho 3 bơm nước lạnh và 2 AHU, và chỉ ra khi nào nên quay lại phương án DDC.",
+ "lead_en": "When the equipment sits in one plant room, a DCM 9000 with IO-R-16 and IO-R-34 modules can run the control itself, with no separate DDC. This post allocates 66 IO points to 3 chilled water pumps and 2 AHUs, and shows when to go back to DDCs.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "DCM 9000",
+  "IO-R-16",
+  "IO-R-34",
+  "Phòng máy",
+  "Point schedule"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1780034766312-73825064806c?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Tủ điều khiển công nghiệp mở với dây và module",
+  "credit": "Raymond Sime",
+  "credit_url": "https://unsplash.com/photos/open-industrial-electrical-control-panel-with-wires-and-modules-NAchd3UmxXo"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 650\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý DCM 9000 với IO-R-34 và IO-R-16 điều khiển cụm bơm nước lạnh và 2 AHU không cần DDC\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M240 108V190\"/>\n<path class=\"ln\" d=\"M170 300V380M445 300V380M665 300V380M865 300V380\"/>\n<path class=\"ld\" d=\"M170 490V560M445 490V560M665 490V560\"/>\n<rect class=\"b\" x=\"20\" y=\"30\" width=\"440\" height=\"78\"/><text class=\"t\" x=\"34\" y=\"57\">Niagara 4 Supervisor</text><text class=\"s\" x=\"34\" y=\"79\">Graphics · alarms · history · schedules</text><text class=\"s\" x=\"34\" y=\"96\">Optional on a single-plant site</text>\n<rect class=\"b2\" x=\"500\" y=\"30\" width=\"440\" height=\"78\"/><text class=\"t\" x=\"514\" y=\"57\">Operator access</text><text class=\"s\" x=\"514\" y=\"79\">HTTPS web UI served by the DCM 9000</text><text class=\"s\" x=\"514\" y=\"96\">Workbench for programming and backup</text>\n<rect class=\"b\" x=\"20\" y=\"190\" width=\"920\" height=\"110\"/><text class=\"t\" x=\"34\" y=\"217\">DCM 9000 · the Niagara 4 station runs all control logic</text><text class=\"s\" x=\"34\" y=\"239\">PID loops, pump lead/lag, AHU schedules, alarms: one program, no separate DDC to configure</text><text class=\"s\" x=\"34\" y=\"256\">2 isolated RS-485 stay free: COM1 Modbus RTU for VSDs, COM2 for kWh meters</text><text class=\"s\" x=\"34\" y=\"273\">Up to 16 IO-R-16 or 8 IO-R-34 · 24 VAC 24 VA min or 24 VDC 1 A · WPM-8000 power supply</text>\n<rect class=\"b\" x=\"20\" y=\"380\" width=\"300\" height=\"110\"/><text class=\"t\" x=\"34\" y=\"407\">IO-R-34 · 34 points</text><text class=\"s\" x=\"34\" y=\"429\">16 UI · 10 relay DO · 8 AO 0–10 V</text><text class=\"s\" x=\"34\" y=\"446\">CHW pump set: 3 VSD pumps</text><text class=\"s\" x=\"34\" y=\"463\">Powers up to 4 × IO-R-16</text>\n<rect class=\"b\" x=\"350\" y=\"380\" width=\"190\" height=\"110\"/><text class=\"t\" x=\"364\" y=\"407\">IO-R-16 · AHU-1</text><text class=\"s\" x=\"364\" y=\"429\">8 UI · 4 DO · 4 AO</text><text class=\"s\" x=\"364\" y=\"446\">SAT, RAT, CO2, ΔP</text><text class=\"s\" x=\"364\" y=\"463\">VSD, CHW valve, OA</text>\n<rect class=\"b\" x=\"570\" y=\"380\" width=\"190\" height=\"110\"/><text class=\"t\" x=\"584\" y=\"407\">IO-R-16 · AHU-2</text><text class=\"s\" x=\"584\" y=\"429\">8 UI · 4 DO · 4 AO</text><text class=\"s\" x=\"584\" y=\"446\">SAT, RAT, CO2, ΔP</text><text class=\"s\" x=\"584\" y=\"463\">VSD, CHW valve, OA</text>\n<rect class=\"b2\" x=\"790\" y=\"380\" width=\"150\" height=\"110\"/><text class=\"t\" x=\"804\" y=\"407\">Field bus</text><text class=\"s\" x=\"804\" y=\"429\">VSDs, kWh meters</text><text class=\"s\" x=\"804\" y=\"446\">Speed, kW, kWh</text><text class=\"s\" x=\"804\" y=\"463\">No extra IO</text>\n<rect class=\"b2\" x=\"20\" y=\"560\" width=\"300\" height=\"64\"/><text class=\"t\" x=\"34\" y=\"586\">CHW pumps P1–P3</text><text class=\"s\" x=\"34\" y=\"607\">CHWS/CHWR temp, header ΔP, flow</text>\n<rect class=\"b2\" x=\"350\" y=\"560\" width=\"410\" height=\"64\"/><text class=\"t\" x=\"364\" y=\"586\">AHU-1, AHU-2 field devices</text><text class=\"s\" x=\"364\" y=\"607\">NTC / 0–10 V sensors, 0–10 V actuators, starters</text>\n<rect class=\"b2\" x=\"790\" y=\"560\" width=\"150\" height=\"64\"/><text class=\"t\" x=\"804\" y=\"586\">Safeties</text><text class=\"s\" x=\"804\" y=\"607\">Fire trip at MCC</text>\n<rect fill=\"#0C0B09\" x=\"185\" y=\"140\" width=\"110\" height=\"18\"/><text class=\"p\" x=\"240\" y=\"153\" text-anchor=\"middle\">Fox TLS · ETH1</text>\n<rect fill=\"#0C0B09\" x=\"122\" y=\"331\" width=\"96\" height=\"18\"/><text class=\"p\" x=\"170\" y=\"344\" text-anchor=\"middle\">Local IO bus</text>\n<rect fill=\"#0C0B09\" x=\"397\" y=\"331\" width=\"96\" height=\"18\"/><text class=\"p\" x=\"445\" y=\"344\" text-anchor=\"middle\">Local IO bus</text>\n<rect fill=\"#0C0B09\" x=\"617\" y=\"331\" width=\"96\" height=\"18\"/><text class=\"p\" x=\"665\" y=\"344\" text-anchor=\"middle\">Local IO bus</text>\n<rect fill=\"#0C0B09\" x=\"803\" y=\"331\" width=\"124\" height=\"18\"/><text class=\"p\" x=\"865\" y=\"344\" text-anchor=\"middle\">Modbus RTU · COM1</text>\n<rect fill=\"#0C0B09\" x=\"50\" y=\"516\" width=\"240\" height=\"18\"/><text class=\"p\" x=\"170\" y=\"529\" text-anchor=\"middle\">Hard-wired 0–10 V · NTC · relay</text>\n<rect fill=\"#0C0B09\" x=\"400\" y=\"516\" width=\"90\" height=\"18\"/><text class=\"p\" x=\"445\" y=\"529\" text-anchor=\"middle\">Hard-wired</text>\n<rect fill=\"#0C0B09\" x=\"620\" y=\"516\" width=\"90\" height=\"18\"/><text class=\"p\" x=\"665\" y=\"529\" text-anchor=\"middle\">Hard-wired</text>\n</svg>",
+  "caption_vi": "SĐNL: DCM 9000 chạy toàn bộ logic, IO-R-34 cho cụm 3 bơm nước lạnh, 2 IO-R-16 cho 2 AHU, đi dây cứng ra thiết bị hiện trường; COM1 Modbus RTU đọc biến tần và đồng hồ điện.",
+  "caption_en": "Schematic: the DCM 9000 runs all logic, an IO-R-34 serves the 3-pump chilled water set, two IO-R-16 serve 2 AHUs over hard-wired field cabling; COM1 Modbus RTU reads VSDs and kWh meters."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Nhiều công trình nhỏ có cả phần HVAC cần điều khiển nằm trong một phòng máy: một cụm bơm nước lạnh, 1 đến 2 AHU, vài quạt thông gió. Thiết kế quen tay vẫn là một bộ điều khiển Niagara ở trên, bên dưới là 3 đến 4 DDC trên bus RS-485. Kết quả là hai tầng chương trình: logic nằm trong từng DDC, Niagara chỉ đọc lên và vẽ graphic.</p><p>Với quy mô này, mỗi DDC thêm một file chương trình cần bàn giao, một địa chỉ bus cần quản lý và một chỗ có thể lệch phiên bản khi sửa logic sau nghiệm thu.</p>",
+   "en": "<p>Many small buildings keep all the HVAC that needs control in one plant room: a chilled water pump set, 1 or 2 AHUs, a few ventilation fans. The habit is still a Niagara controller on top with 3 to 4 DDCs on an RS-485 bus below. That gives two layers of program: logic lives in each DDC, Niagara only reads it and draws graphics.</p><p>At this size every DDC adds one more program file to hand over, one more bus address to manage and one more place where logic can drift out of version after commissioning.</p>"
+  },
+  {
+   "h_vi": "Giải pháp: IO gắn thẳng vào DCM 9000",
+   "h_en": "Solution: IO attached straight to the DCM 9000",
+   "vi": "<p>DCM 9000 của BMS Mitsubishi Electric Diamond Controls nhận module IO cục bộ, nên station Niagara 4 trong DCM 9000 vừa là bộ điều khiển vừa là điểm tích hợp:</p><ul><li><strong>IO-R-16</strong>: 8 UI, 4 DO relay Form A, 4 AO 0–10 VDC. Hợp cho một AHU nhỏ hoặc một nhóm quạt.</li><li><strong>IO-R-34</strong>: 16 UI, 10 DO relay, 8 AO 0–10 VDC. Hợp cho cụm bơm hoặc AHU lớn. Một IO-R-34 cấp nguồn được cho 4 IO-R-16.</li><li><strong>Giới hạn</strong>: tối đa 16 IO-R-16 hoặc 8 IO-R-34 trên một DCM 9000.</li><li><strong>2 cổng RS-485 cách ly vẫn trống</strong>: COM1 đọc biến tần qua Modbus RTU, COM2 đọc đồng hồ điện. Cần thêm cổng thì gắn NPB-8000-2X-485.</li></ul><p>PID, lead/lag bơm, lịch chạy AHU và alarm viết một lần trong Niagara 4, cùng một file station, sao lưu bằng Workbench.</p>",
+   "en": "<p>The DCM 9000 in the Mitsubishi Electric Diamond Controls BMS accepts local IO modules, so the Niagara 4 station inside it is both the controller and the integration point:</p><ul><li><strong>IO-R-16</strong>: 8 UI, 4 Form A relay DO, 4 AO 0–10 VDC. Fits a small AHU or a group of fans.</li><li><strong>IO-R-34</strong>: 16 UI, 10 relay DO, 8 AO 0–10 VDC. Fits a pump set or a large AHU. One IO-R-34 powers four IO-R-16.</li><li><strong>Limit</strong>: up to 16 IO-R-16 or 8 IO-R-34 on one DCM 9000.</li><li><strong>Both isolated RS-485 ports stay free</strong>: COM1 reads VSDs over Modbus RTU, COM2 reads kWh meters. Need more, add an NPB-8000-2X-485.</li></ul><p>PID loops, pump lead/lag, AHU schedules and alarms are written once in Niagara 4, in one station file, backed up with Workbench.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật: chia IO và giới hạn",
+   "h_en": "Engineering notes: IO allocation and limits",
+   "vi": "<p>Ví dụ phòng máy 3 bơm nước lạnh có biến tần và 2 AHU, dùng 1 IO-R-34 và 2 IO-R-16:</p><ol><li><strong>Dung lượng</strong>: 34 + 2 × 16 = 66 điểm (32 UI, 18 DO, 16 AO). Dùng 50 điểm, dự phòng 16 điểm, khoảng 24%. Hồ sơ thiết kế nên giữ tối thiểu 15–20% dự phòng.</li><li><strong>Trần cấu hình</strong>: 16 IO-R-16 cho 128 UI, 64 DO, 64 AO (256 điểm); 8 IO-R-34 cho 128 UI, 80 DO, 64 AO (272 điểm). Quá mức này hoặc thiết bị nằm rải nhiều tầng thì quay lại DDC DCM-8446 trên RS-485.</li><li><strong>Một điểm hỏng chung</strong>: logic tập trung ở DCM 9000. Vì vậy liên động an toàn đi dây cứng: báo cháy cắt AHU tại tủ MCC, công tắc Auto/Manual trên tủ bơm, trạng thái DO relay khi mất nguồn phải là dừng an toàn.</li><li><strong>Nguồn</strong>: DCM 9000 cần 24 VAC 24 VA hoặc 24 VDC 1 A tối thiểu; tính thêm tải IO-R theo datasheet hãng khi chọn WPM-8000 hoặc biến áp tủ.</li><li><strong>Đi dây</strong>: IO nằm trong tủ cạnh DCM 9000, dây tín hiệu đi thẳng ra thiết bị. Cảm biến NTC và tín hiệu 0–10 V nên giữ trong phạm vi phòng máy, đi cáp có chống nhiễu, tách máng với cáp động lực.</li></ol><p>License chọn theo số thiết bị và điểm trên bus và mạng IP; cách đếm điểm IO cục bộ kiểm theo tài liệu license của hãng trước khi chốt DCM-9005 hay DCM-9010.</p>",
+   "en": "<p>Example: a plant room with 3 chilled water pumps on VSDs and 2 AHUs, using 1 IO-R-34 and 2 IO-R-16:</p><ol><li><strong>Capacity</strong>: 34 + 2 × 16 = 66 points (32 UI, 18 DO, 16 AO). 50 used, 16 spare, about 24%. Design documents should keep at least 15–20% spare.</li><li><strong>Ceiling</strong>: 16 IO-R-16 give 128 UI, 64 DO, 64 AO (256 points); 8 IO-R-34 give 128 UI, 80 DO, 64 AO (272 points). Beyond that, or when equipment is spread over several floors, go back to DCM-8446 DDCs on RS-485.</li><li><strong>Single point of failure</strong>: logic is concentrated in the DCM 9000. So safety interlocks stay hard-wired: fire alarm trips the AHU at the MCC, Auto/Manual switches on the pump panel, relay DO state on power loss must be a safe stop.</li><li><strong>Power</strong>: the DCM 9000 needs 24 VAC 24 VA or 24 VDC 1 A minimum; add the IO-R load per the vendor datasheet when sizing the WPM-8000 or the panel transformer.</li><li><strong>Wiring</strong>: the IO sits in the panel next to the DCM 9000 and signal cables run straight to the equipment. Keep NTC sensors and 0–10 V signals within the plant room, use screened cable, separate from power trays.</li></ol><p>Pick the licence from devices and points on the buses and IP network; check how local IO points are counted in the vendor licence documents before settling on DCM-9005 or DCM-9010.</p>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Phù hợp cho phòng máy chiller nhỏ, tòa văn phòng dưới 10.000 m² có thiết bị HVAC tập trung, nhà xưởng có cụm AHU sạch cạnh nhau, khối tiện ích của khách sạn hoặc bệnh viện. Không hợp khi thiết bị rải mỗi tầng một AHU, hoặc khi chủ đầu tư yêu cầu từng thiết bị chạy độc lập khi mất bộ điều khiển trung tâm: khi đó DDC tại chỗ vẫn là lựa chọn đúng, DCM 9000 làm tầng tích hợp.</p>",
+   "en": "<p>Fits small chiller plant rooms, offices under 10,000 m² with centralised HVAC equipment, factories with clean-room AHUs side by side, and the utility block of a hotel or hospital. It does not fit when there is one AHU on every floor, or when the owner requires each unit to keep running if the central controller is lost: then local DDCs remain the right call and the DCM 9000 becomes the integration layer.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Phân bổ IO: 1 IO-R-34 + 2 IO-R-16 (66 điểm)",
+  "caption_en": "IO allocation: 1 IO-R-34 + 2 IO-R-16 (66 points)",
+  "head": [
+   "Module",
+   "Thiết bị / Equipment",
+   "UI",
+   "DO",
+   "AO",
+   "Dự phòng / Spare"
+  ],
+  "rows": [
+   [
+    "IO-R-34",
+    "Cụm 3 bơm CHW: nhiệt độ cấp/hồi, ΔP header, lưu lượng, chạy/lỗi/Auto ×3, phản hồi van bypass / 3-pump CHW set: supply/return temp, header ΔP, flow, run/fault/auto ×3, bypass valve feedback",
+    "14",
+    "6",
+    "4",
+    "2 UI · 4 DO · 4 AO"
+   ],
+   [
+    "IO-R-16 #1",
+    "AHU-1: SAT, RAT, CO2, áp ống gió, ΔP lọc, chạy, lỗi VSD, báo cháy / SAT, RAT, CO2, duct static, filter ΔP, run, VSD fault, fire status",
+    "8",
+    "2",
+    "3",
+    "0 UI · 2 DO · 1 AO"
+   ],
+   [
+    "IO-R-16 #2",
+    "AHU-2: như AHU-1 / same as AHU-1",
+    "8",
+    "2",
+    "3",
+    "0 UI · 2 DO · 1 AO"
+   ],
+   [
+    "Tổng / Total",
+    "",
+    "30 / 32",
+    "10 / 18",
+    "10 / 16",
+    "16 điểm / points"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Tridium, JACE IO-R data sheet (2023-0026)",
+   "url": "https://www.tridium.com/content/dam/tridium/en/documents/document-lists/jace/2023-0026-JACE-IOR-DataSheet.pdf"
+  },
+  {
+   "title": "Tridium, JACE IO-R FAQs (2023-0024)",
+   "url": "https://www.tridium.com/content/dam/tridium/en/documents/document-lists/jace/2023-0024-JACE-IOR-FAQs.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000, IO-R-16, IO-R-34, DCM-8446)"
+  }
+ ],
+ "x_post": "66 IO points on one Diamond Controls DCM 9000, no DDC: one IO-R-34 plus two IO-R-16 run 3 CHW pumps and 2 AHUs from a single Niagara 4 station.\n\nSafeties stay hard-wired at the MCC. RS-485 ports stay free for VSDs and meters.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "66 điểm IO, một DCM 9000, không cần DDC. Đó là phần BMS cho một phòng máy 3 bơm nước lạnh và 2 AHU.\n\nCách làm với BMS Mitsubishi Electric Diamond Controls:\n1. IO-R-34 (16 UI, 10 DO, 8 AO) cho cụm 3 bơm có biến tần\n2. Hai IO-R-16 (8 UI, 4 DO, 4 AO) cho 2 AHU, IO-R-34 cấp nguồn luôn cho IO-R-16\n3. Toàn bộ PID, lead/lag bơm, lịch chạy AHU viết một lần trong station Niagara 4 của DCM 9000\n4. Hai cổng RS-485 còn trống để đọc biến tần và đồng hồ điện qua Modbus RTU\n\nDùng 50/66 điểm, dự phòng khoảng 24%. Logic tập trung một chỗ nên liên động an toàn phải đi dây cứng: báo cháy cắt AHU tại tủ MCC, công tắc Auto/Manual trên tủ bơm.\n\nThiết bị rải mỗi tầng một AHU thì quay lại DDC DCM-8446, DCM 9000 làm tầng tích hợp.\n\nSơ đồ nguyên lý và bảng phân bổ IO:\nhttps://elvconsultant.com/blog/bms/2026-12-15-dcm-9000-io-r-16-io-r-34-dieu-khien-cuc-bo.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DiamondControls #PhongMay"
+}
