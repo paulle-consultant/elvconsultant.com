@@ -333,7 +333,8 @@
    "pillar": "So sánh kỹ thuật & giải pháp",
    "pillar_en": "Technical comparison",
    "topic": "BACnet MS/TP và Modbus RTU: chọn bus RS-485 nào cho hiện trường",
-   "status": "planned"
+   "status": "published",
+   "slug": "bacnet-ms-tp-va-modbus-rtu-chon-bus-rs-485"
   },
   {
    "date": "2026-12-17",

@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-16",
+ "slug": "bacnet-ms-tp-va-modbus-rtu-chon-bus-rs-485",
+ "pillar_vi": "So sánh kỹ thuật & giải pháp",
+ "pillar_en": "Technical comparison",
+ "title_vi": "BACnet MS/TP hay Modbus RTU?",
+ "title_en": "BACnet MS/TP or Modbus RTU?",
+ "lead_vi": "Cùng chạy trên một đôi dây RS-485, nhưng BACnet MS/TP và Modbus RTU giải hai bài toán khác nhau. Bài này chỉ cách chia trục: MS/TP cho DDC Diamond Controls, Modbus RTU cho biến tần, đồng hồ điện và tủ máy phát, mỗi giao thức một cổng.",
+ "lead_en": "Both run on the same RS-485 pair, but BACnet MS/TP and Modbus RTU solve different problems. This post shows how to split the trunks: MS/TP for Diamond Controls DDCs, Modbus RTU for VSDs, kWh meters and genset panels, one protocol per port.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "BACnet MS/TP",
+  "Modbus RTU",
+  "RS-485",
+  "DCM-8446",
+  "DCM 9000"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1584809923235-fabdba83d1df?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Bó dây điều khiển nhiều màu trên nền tối",
+  "credit": "Nathaniel Sison",
+  "credit_url": "https://unsplash.com/photos/black-red-and-yellow-coated-wires-6ySmw7CwYDk"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 650\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý DCM 9000 với một trục BACnet MS/TP cho DDC và một trục Modbus RTU cho thiết bị bên thứ ba\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M480 100V170\"/>\n<path class=\"ln\" d=\"M240 270V390M720 270V390\"/>\n<path class=\"ln\" d=\"M40 390H460M500 390H920\"/>\n<path class=\"ln\" d=\"M105 390V420M245 390V420M385 390V420M565 390V420M705 390V420M845 390V420\"/>\n<path class=\"ld\" d=\"M245 510V550M705 510V550\"/>\n<rect class=\"b\" x=\"20\" y=\"30\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"34\" y=\"57\">Niagara 4 Supervisor</text><text class=\"s\" x=\"34\" y=\"79\">Graphics · alarms · history · one point database for both buses</text>\n<rect class=\"b\" x=\"20\" y=\"170\" width=\"920\" height=\"100\"/><text class=\"t\" x=\"34\" y=\"197\">DCM 9000 · Niagara 4 station</text><text class=\"s\" x=\"34\" y=\"219\">2 isolated RS-485 ports, bias and termination selectable per port</text><text class=\"s\" x=\"34\" y=\"236\">COM1 runs one BACnet MS/TP trunk, COM2 runs one Modbus RTU trunk: one protocol per port</text><text class=\"s\" x=\"34\" y=\"253\">Both normalised into Niagara points, histories and alarms</text>\n<rect class=\"b\" x=\"40\" y=\"420\" width=\"130\" height=\"90\"/><text class=\"t\" x=\"54\" y=\"447\">DCM-8446</text><text class=\"s\" x=\"54\" y=\"469\">MAC 1 · 22 points</text><text class=\"s\" x=\"54\" y=\"486\">AHU-1 logic</text>\n<rect class=\"b\" x=\"180\" y=\"420\" width=\"130\" height=\"90\"/><text class=\"t\" x=\"194\" y=\"447\">DCM-8446</text><text class=\"s\" x=\"194\" y=\"469\">MAC 2 · 22 points</text><text class=\"s\" x=\"194\" y=\"486\">AHU-2 logic</text>\n<rect class=\"b\" x=\"320\" y=\"420\" width=\"130\" height=\"90\"/><text class=\"t\" x=\"334\" y=\"447\">IO-6020-485</text><text class=\"s\" x=\"334\" y=\"469\">MAC 3 · 6 UI, 2 AO</text><text class=\"s\" x=\"334\" y=\"486\">CHW plant temps</text>\n<rect class=\"b2\" x=\"500\" y=\"420\" width=\"130\" height=\"90\"/><text class=\"t\" x=\"514\" y=\"447\">VSD</text><text class=\"s\" x=\"514\" y=\"469\">Addr 1 · speed, kW</text><text class=\"s\" x=\"514\" y=\"486\">AHU-1 fan</text>\n<rect class=\"b2\" x=\"640\" y=\"420\" width=\"130\" height=\"90\"/><text class=\"t\" x=\"654\" y=\"447\">kWh meter</text><text class=\"s\" x=\"654\" y=\"469\">Addr 2 · kWh, kW</text><text class=\"s\" x=\"654\" y=\"486\">Main LV board</text>\n<rect class=\"b2\" x=\"780\" y=\"420\" width=\"130\" height=\"90\"/><text class=\"t\" x=\"794\" y=\"447\">Genset panel</text><text class=\"s\" x=\"794\" y=\"469\">Addr 3 · status</text><text class=\"s\" x=\"794\" y=\"486\">Fuel, run hours</text>\n<rect class=\"b\" x=\"20\" y=\"550\" width=\"440\" height=\"82\"/><text class=\"t\" x=\"34\" y=\"577\">BACnet MS/TP: token passing</text><text class=\"s\" x=\"34\" y=\"599\">Masters MAC 0–127 · Who-Is discovery · objects</text><text class=\"s\" x=\"34\" y=\"616\">DCM-8446: 9.6–76.8 kbps</text>\n<rect class=\"b2\" x=\"500\" y=\"550\" width=\"440\" height=\"82\"/><text class=\"t\" x=\"514\" y=\"577\">Modbus RTU: master polls slaves</text><text class=\"s\" x=\"514\" y=\"599\">Addresses 1–247 · register map from each vendor</text><text class=\"s\" x=\"514\" y=\"616\">DCM-8446 and DCM-8044: 9.6–115.2 kbps</text>\n<rect fill=\"#0C0B09\" x=\"415.0\" y=\"127\" width=\"130\" height=\"18\"/><text class=\"p\" x=\"480\" y=\"140\" text-anchor=\"middle\">BACnet/IP · Fox TLS</text>\n<rect fill=\"#0C0B09\" x=\"145.0\" y=\"320\" width=\"190\" height=\"18\"/><text class=\"p\" x=\"240\" y=\"333\" text-anchor=\"middle\">BACnet MS/TP · COM1 · 38.4 kbps</text>\n<rect fill=\"#0C0B09\" x=\"630.0\" y=\"320\" width=\"180\" height=\"18\"/><text class=\"p\" x=\"720\" y=\"333\" text-anchor=\"middle\">Modbus RTU · COM2 · 19.2 kbps</text>\n<text class=\"p\" x=\"40\" y=\"380\">120 Ω</text><text class=\"p\" x=\"460\" y=\"380\" text-anchor=\"end\">120 Ω</text><text class=\"p\" x=\"500\" y=\"380\">120 Ω</text><text class=\"p\" x=\"920\" y=\"380\" text-anchor=\"end\">120 Ω</text>\n</svg>",
+  "caption_vi": "SĐNL: DCM 9000 dùng COM1 cho trục BACnet MS/TP (2 DCM-8446 và 1 IO-6020-485), COM2 cho trục Modbus RTU (biến tần, đồng hồ điện, tủ máy phát). Mỗi trục có điện trở đầu cuối 120 Ω ở hai đầu.",
+  "caption_en": "Schematic: the DCM 9000 uses COM1 for a BACnet MS/TP trunk (2 DCM-8446 and 1 IO-6020-485) and COM2 for a Modbus RTU trunk (VSD, kWh meter, genset panel). Each trunk has 120 Ω termination at both ends."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Trong hồ sơ thiết kế BMS, dòng \"bus RS-485\" thường chỉ ghi chung chung, không nói giao thức nào. Đến hiện trường, nhà thầu móc DDC, biến tần và đồng hồ điện chung một trục, rồi mới phát hiện DDC đang chạy BACnet MS/TP còn đồng hồ chỉ có Modbus RTU. Hai giao thức này không chung sống được trên cùng một đôi dây.</p><p>Hệ quả là phải kéo thêm cáp, thêm cổng hoặc thêm gateway sau khi đã đi dây xong, và lịch nghiệm thu bị lùi.</p>",
+   "en": "<p>In BMS design documents the line \"RS-485 bus\" often says nothing about the protocol. On site, the contractor daisy-chains DDCs, VSDs and kWh meters on one trunk, then finds the DDCs speak BACnet MS/TP while the meters only speak Modbus RTU. The two protocols cannot share one pair.</p><p>The result is extra cable, extra ports or a gateway added after wiring is done, and commissioning slips.</p>"
+  },
+  {
+   "h_vi": "Giải pháp: mỗi giao thức một trục",
+   "h_en": "Solution: one trunk per protocol",
+   "vi": "<p>Với BMS Mitsubishi Electric Diamond Controls, cách chia rõ nhất là theo loại thiết bị:</p><ul><li><strong>BACnet MS/TP cho DDC</strong>: DCM-8446 và remote IO IO-0800/6020/0008-485 chạy MS/TP 9.6–76.8 kbps. Niagara 4 tự tìm thiết bị bằng Who-Is, đọc đối tượng có sẵn tên, đơn vị và trạng thái, không cần bảng thanh ghi.</li><li><strong>Modbus RTU cho thiết bị bên thứ ba</strong>: biến tần, đồng hồ điện, tủ máy phát, bộ điều khiển chiller thường chỉ có Modbus. DCM-8446 và DCM-8044 hỗ trợ Modbus RTU 9.6–115.2 kbps; với Niagara thì làm master đọc theo register map của từng hãng.</li><li><strong>Một cổng, một giao thức</strong>: DCM 9000 có 2 cổng RS-485 cách ly, chọn bias và điện trở đầu cuối từng cổng. COM1 cho MS/TP, COM2 cho Modbus RTU. Cần thêm trục thì gắn NPB-8000-2X-485.</li></ul>",
+   "en": "<p>With the Mitsubishi Electric Diamond Controls BMS, the cleanest split is by device type:</p><ul><li><strong>BACnet MS/TP for DDCs</strong>: the DCM-8446 and IO-0800/6020/0008-485 remote IO run MS/TP at 9.6–76.8 kbps. Niagara 4 finds devices with Who-Is and reads objects that already carry names, units and status, with no register table.</li><li><strong>Modbus RTU for third-party equipment</strong>: VSDs, kWh meters, genset panels and chiller controllers often offer only Modbus. The DCM-8446 and DCM-8044 support Modbus RTU at 9.6–115.2 kbps; Niagara acts as master and reads each vendor's register map.</li><li><strong>One port, one protocol</strong>: the DCM 9000 has 2 isolated RS-485 ports with bias and termination selectable per port. COM1 for MS/TP, COM2 for Modbus RTU. Need another trunk, add an NPB-8000-2X-485.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Cơ chế truy cập</strong>: MS/TP chuyền token giữa các master (MAC 0–127), thiết bị nào giữ token mới được gửi, nên DDC có thể chủ động báo đổi giá trị. Modbus RTU là hỏi đáp: một master hỏi lần lượt từng slave (địa chỉ 1–247), slave không bao giờ tự gửi.</li><li><strong>Dữ liệu</strong>: MS/TP mang đối tượng chuẩn (Analog Input, Binary Output, Schedule...). Modbus chỉ có thanh ghi 16 bit; kiểu dữ liệu, hệ số nhân, thứ tự word lấy từ tài liệu hãng. Với đồng hồ điện, sai thứ tự word là lỗi hay gặp nhất khi nghiệm thu.</li><li><strong>Thời gian quét Modbus</strong>: đọc 20 thanh ghi là khoảng 53 byte hỏi và đáp, ở 19.2 kbps mất chừng 30 ms truyền, cộng thời gian xử lý của slave. Ước tính 10 đồng hồ quét một vòng dưới 1 giây, đủ cho giám sát năng lượng.</li><li><strong>Giới hạn trục</strong>: RS-485 chuẩn cho 32 unit load mỗi đoạn; GW-112 trên DCM-8446 cho COM2 làm BACnet router tối đa 32 thiết bị. Thiết kế nên để 20–25 thiết bị mỗi trục để còn dư.</li><li><strong>Đi dây</strong>: cáp xoắn đôi có chống nhiễu, đi dạng daisy chain, không rẽ nhánh hình sao. Điện trở 120 Ω chỉ đặt ở hai đầu trục. Mỗi trục ghi rõ giao thức, tốc độ baud, parity và bảng địa chỉ trong hồ sơ.</li></ol>",
+   "en": "<ol><li><strong>Media access</strong>: MS/TP passes a token between masters (MAC 0–127); only the token holder may send, so a DDC can push value changes. Modbus RTU is request and response: one master polls each slave in turn (addresses 1–247), slaves never speak first.</li><li><strong>Data</strong>: MS/TP carries standard objects (Analog Input, Binary Output, Schedule...). Modbus has only 16-bit registers; data type, scaling and word order come from vendor documents. On kWh meters, wrong word order is the most common commissioning fault.</li><li><strong>Modbus scan time</strong>: reading 20 registers is about 53 bytes of request and response, around 30 ms on the wire at 19.2 kbps, plus slave processing time. Estimate: 10 meters scanned in under 1 second per cycle, enough for energy monitoring.</li><li><strong>Trunk limits</strong>: standard RS-485 allows 32 unit loads per segment; the GW-112 on a DCM-8446 lets COM2 act as a BACnet router for up to 32 devices. Design for 20–25 devices per trunk to keep headroom.</li><li><strong>Wiring</strong>: screened twisted pair, daisy chain, no star branches. 120 Ω termination only at the two ends of the trunk. Each trunk gets its protocol, baud rate, parity and address table written in the design documents.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Văn phòng, khách sạn, bệnh viện có nhiều AHU và FCU điều khiển bằng DDC: trục MS/TP cho phần HVAC, trục Modbus RTU riêng cho tủ điện tổng, đồng hồ đo đếm khách thuê, máy phát và ATS. Nhà máy có nhiều thiết bị chỉ hỗ trợ Modbus thì ngược lại: Modbus là trục chính, MS/TP chỉ dùng cho cụm DDC HVAC. Khi thiết bị đã có cổng Ethernet, ưu tiên BACnet/IP hoặc Modbus TCP thay vì kéo thêm RS-485.</p>",
+   "en": "<p>Offices, hotels and hospitals with many DDC-controlled AHUs and FCUs: an MS/TP trunk for HVAC and a separate Modbus RTU trunk for main switchboards, tenant meters, gensets and ATS. Factories where most equipment speaks only Modbus flip it: Modbus is the main trunk and MS/TP serves only the HVAC DDC cluster. When equipment already has an Ethernet port, prefer BACnet/IP or Modbus TCP over another RS-485 run.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "So sánh BACnet MS/TP và Modbus RTU trên RS-485",
+  "caption_en": "BACnet MS/TP vs Modbus RTU on RS-485",
+  "head": [
+   "Tiêu chí / Criterion",
+   "BACnet MS/TP",
+   "Modbus RTU"
+  ],
+  "rows": [
+   [
+    "Truy cập bus / Bus access",
+    "Chuyền token giữa master / Token passing between masters",
+    "Master hỏi, slave đáp / Master polls, slave replies"
+   ],
+   [
+    "Địa chỉ / Addressing",
+    "MAC 0–127 master",
+    "1–247 slave"
+   ],
+   [
+    "Mô hình dữ liệu / Data model",
+    "Đối tượng chuẩn có tên, đơn vị / Standard named objects with units",
+    "Thanh ghi 16 bit, theo register map / 16-bit registers per register map"
+   ],
+   [
+    "Tìm thiết bị / Discovery",
+    "Who-Is / I-Am tự động / Automatic",
+    "Không, nhập tay / None, manual entry"
+   ],
+   [
+    "Tốc độ trên DCM-8446 / Baud on DCM-8446",
+    "9.6–76.8 kbps",
+    "9.6–115.2 kbps"
+   ],
+   [
+    "Thiết bị phù hợp / Best for",
+    "DDC DCM-8446, remote IO -485",
+    "Biến tần, đồng hồ điện, máy phát / VSDs, meters, gensets"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Modbus Organization, Modbus over Serial Line Specification V1.02",
+   "url": "https://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf"
+  },
+  {
+   "title": "ASHRAE Standard 135, BACnet, clause 9 (MS/TP data link)"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (DCM 9000, DCM-8446, GW-112, remote IO) and DCM-8044 with IO Modules"
+  }
+ ],
+ "x_post": "One RS-485 pair, one protocol. BACnet MS/TP (9.6–76.8 kbps) for Diamond Controls DDCs, Modbus RTU (up to 115.2 kbps) for VSDs, meters and gensets, each on its own DCM 9000 port.\n\nMixing them on one trunk costs a rewire.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "2 cổng RS-485 trên DCM 9000, 2 giao thức, không trộn chung. Đó là cách chia bus hiện trường cho BMS Mitsubishi Electric Diamond Controls.\n\nNhiều hồ sơ chỉ ghi \"bus RS-485\" mà không nói giao thức. Ra công trường, DDC chạy BACnet MS/TP, đồng hồ điện chỉ có Modbus RTU, móc chung một trục là phải kéo lại cáp.\n\nCách chia:\n1. COM1 chạy BACnet MS/TP cho DDC DCM-8446 và remote IO -485, tốc độ 9.6–76.8 kbps, Niagara 4 tự tìm thiết bị bằng Who-Is\n2. COM2 chạy Modbus RTU cho biến tần, đồng hồ điện, tủ máy phát, đọc theo register map của từng hãng\n3. Mỗi trục để 20–25 thiết bị, đi daisy chain, điện trở 120 Ω ở hai đầu\n4. Hồ sơ ghi rõ giao thức, baud, parity và bảng địa chỉ cho từng trục\n\nLỗi hay gặp nhất khi nghiệm thu đồng hồ điện Modbus là sai thứ tự word, kiểm ngay từ bước lập point list.\n\nSơ đồ nguyên lý và bảng so sánh:\nhttps://elvconsultant.com/blog/bms/2026-12-16-bacnet-ms-tp-va-modbus-rtu-chon-bus-rs-485.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #BACnet #Modbus"
+}

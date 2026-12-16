@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-16",
+  "slug": "bacnet-ms-tp-va-modbus-rtu-chon-bus-rs-485",
+  "title_vi": "BACnet MS/TP hay Modbus RTU?",
+  "title_en": "BACnet MS/TP or Modbus RTU?",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-16-bacnet-ms-tp-va-modbus-rtu-chon-bus-rs-485.html",
+  "x_post": "One RS-485 pair, one protocol. BACnet MS/TP (9.6–76.8 kbps) for Diamond Controls DDCs, Modbus RTU (up to 115.2 kbps) for VSDs, meters and gensets, each on its own DCM 9000 port.\n\nMixing them on one trunk costs a rewire.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "2 cổng RS-485 trên DCM 9000, 2 giao thức, không trộn chung. Đó là cách chia bus hiện trường cho BMS Mitsubishi Electric Diamond Controls.\n\nNhiều hồ sơ chỉ ghi \"bus RS-485\" mà không nói giao thức. Ra công trường, DDC chạy BACnet MS/TP, đồng hồ điện chỉ có Modbus RTU, móc chung một trục là phải kéo lại cáp.\n\nCách chia:\n1. COM1 chạy BACnet MS/TP cho DDC DCM-8446 và remote IO -485, tốc độ 9.6–76.8 kbps, Niagara 4 tự tìm thiết bị bằng Who-Is\n2. COM2 chạy Modbus RTU cho biến tần, đồng hồ điện, tủ máy phát, đọc theo register map của từng hãng\n3. Mỗi trục để 20–25 thiết bị, đi daisy chain, điện trở 120 Ω ở hai đầu\n4. Hồ sơ ghi rõ giao thức, baud, parity và bảng địa chỉ cho từng trục\n\nLỗi hay gặp nhất khi nghiệm thu đồng hồ điện Modbus là sai thứ tự word, kiểm ngay từ bước lập point list.\n\nSơ đồ nguyên lý và bảng so sánh:\nhttps://elvconsultant.com/blog/bms/2026-12-16-bacnet-ms-tp-va-modbus-rtu-chon-bus-rs-485.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #BACnet #Modbus"
+ },
+ {
   "date": "2026-12-15",
   "slug": "dcm-9000-io-r-16-io-r-34-dieu-khien-cuc-bo",
   "title_vi": "DCM 9000 và IO-R: không cần DDC",
