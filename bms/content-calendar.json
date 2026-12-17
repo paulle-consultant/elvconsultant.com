@@ -341,7 +341,8 @@
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "Điều khiển AHU theo CO2: thông gió theo nhu cầu",
-   "status": "planned"
+   "status": "published",
+   "slug": "dieu-khien-ahu-theo-co2-thong-gio-theo-nhu-cau"
   },
   {
    "date": "2026-12-18",
