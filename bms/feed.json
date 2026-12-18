@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-18",
+  "slug": "tich-hop-chieu-sang-dali-knx-vao-niagara-4",
+  "title_vi": "Chiếu sáng DALI, KNX vào Niagara 4",
+  "title_en": "DALI and KNX lighting in Niagara 4",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-18-tich-hop-chieu-sang-dali-knx-vao-niagara-4.html",
+  "x_post": "An office floor with 2 DALI lines has 128 LED drivers. Mapping each driver costs ~512 BMS points; mapping 16 groups per line plus a fault summary needs ~140.\n\nDALI-2 and KNX into Niagara 4 on a Diamond Controls DCM 9000.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Tầng văn phòng 2 line DALI có 128 driver LED. Kéo từng driver lên BMS tốn khoảng 512 điểm, map theo nhóm chỉ cần khoảng 140 điểm.\n\nCách đưa chiếu sáng DALI-2 và KNX vào Niagara 4 với BMS Mitsubishi Electric Diamond Controls:\n1. DCM 9000 đọc KNX qua KNX IP interface (KNXnet/IP tunneling), import thẳng file ETS, group address lên đúng tên\n2. DALI-2 đi qua gateway BACnet/IP, mỗi line tối đa 64 driver, 16 nhóm, 16 cảnh\n3. Chỉ map nhóm, cảnh và tổng lỗi driver kèm địa chỉ, không map từng đèn\n4. Báo cháy và đèn mặt dựng đi cứng vào IO-R-16, mất mạng vẫn đúng\n5. Một lịch có người cho cả điều hòa và chiếu sáng\n\nKhoảng 140 điểm cho một tầng, vừa license DCM-9025 (1,250 điểm) cùng phần HVAC.\n\nSơ đồ nguyên lý và point list:\nhttps://elvconsultant.com/blog/bms/2026-12-18-tich-hop-chieu-sang-dali-knx-vao-niagara-4.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DALI #KNX"
+ },
+ {
   "date": "2026-12-17",
   "slug": "dieu-khien-ahu-theo-co2-thong-gio-theo-nhu-cau",
   "title_vi": "Gió tươi AHU theo CO2",

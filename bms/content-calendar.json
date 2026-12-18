@@ -349,7 +349,8 @@
    "pillar": "Tích hợp hệ thống",
    "pillar_en": "System integration",
    "topic": "Tích hợp hệ chiếu sáng DALI/KNX vào Niagara 4",
-   "status": "planned"
+   "status": "published",
+   "slug": "tich-hop-chieu-sang-dali-knx-vao-niagara-4"
   },
   {
    "date": "2026-12-19",
