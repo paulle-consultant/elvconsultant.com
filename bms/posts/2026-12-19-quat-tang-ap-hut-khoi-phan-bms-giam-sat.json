@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-19",
+ "slug": "quat-tang-ap-hut-khoi-phan-bms-giam-sat",
+ "pillar_vi": "Bài toán thực tế",
+ "pillar_en": "Worked example",
+ "title_vi": "Quạt tăng áp, hút khói: BMS giám sát",
+ "title_en": "Smoke control fans: what BMS monitors",
+ "lead_vi": "Một tòa có 4 quạt PCCC (2 quạt tăng áp buồng thang, 1 quạt tăng áp sảnh thang máy chữa cháy, 1 quạt hút khói hành lang) cần 21 điểm để BMS theo dõi đủ, và 0 ngõ ra BMS trong mạch khởi động. Bài này chỉ cách bố trí bằng DCM-8044-D.",
+ "lead_en": "A building with 4 fire fans (2 stair pressurisation, 1 fire lift lobby pressurisation, 1 corridor smoke exhaust) needs 21 points for the BMS to watch them properly, and 0 BMS outputs in the start circuit. This post lays it out on a DCM-8044-D.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "DCM-8044",
+  "PCCC",
+  "Smoke control",
+  "QCVN 06:2022"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1666427619013-537d5b8bf5ae?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Nhà xưởng công nghiệp tối, có khói",
+  "credit": "Yusuf Onuk",
+  "credit_url": "https://unsplash.com/photos/a-large-factory-with-smoke-dmEzTG2ie24"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 660\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý BMS giám sát quạt tăng áp và hút khói với DCM-8044\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M210 100V160M140 240V300M400 200H560M810 240V300M200 420V445H445V420\"/>\n<path class=\"ln\" d=\"M810 420V470M127 470H833M127 470V500M362 470V500M597 470V500M833 470V500\"/>\n<path class=\"ld\" d=\"M560 360H680M90 420V500\"/>\n<rect class=\"b\" x=\"20\" y=\"30\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"34\" y=\"57\">Niagara 4 Supervisor</text><text class=\"s\" x=\"34\" y=\"79\">Fire mode graphic · event timeline · Life Safety alarm class · weekly fan test report</text>\n<rect class=\"b\" x=\"20\" y=\"160\" width=\"380\" height=\"80\"/><text class=\"t\" x=\"34\" y=\"187\">DCM 9000 · Niagara 4 station</text><text class=\"s\" x=\"34\" y=\"209\">BACnet/IP client + Modbus TCP client</text><text class=\"s\" x=\"34\" y=\"226\">Fire points read-only, no write links</text>\n<rect class=\"b2\" x=\"560\" y=\"160\" width=\"380\" height=\"80\"/><text class=\"t\" x=\"574\" y=\"187\">Fire alarm control panel (FACP)</text><text class=\"s\" x=\"574\" y=\"209\">Cause-and-effect matrix starts all fans</text><text class=\"s\" x=\"574\" y=\"226\">Gateway per FACP vendor datasheet</text>\n<rect class=\"b\" x=\"20\" y=\"300\" width=\"240\" height=\"120\"/><text class=\"t\" x=\"34\" y=\"327\">DCM-8044-D + IO-V0800</text><text class=\"s\" x=\"34\" y=\"349\">8 UI + 8 DI · BACnet/IP</text><text class=\"s\" x=\"34\" y=\"366\">UI: 3 × ΔP 4–20 mA</text><text class=\"s\" x=\"34\" y=\"383\">UI: 4 × airflow DP switch</text><text class=\"s\" x=\"34\" y=\"400\">4 DO left unwired</text>\n<rect class=\"b\" x=\"330\" y=\"300\" width=\"230\" height=\"120\"/><text class=\"t\" x=\"344\" y=\"327\">IO-0800-485</text><text class=\"s\" x=\"344\" y=\"349\">8 DI dry contact</text><text class=\"s\" x=\"344\" y=\"366\">Isolated 3.7 kV</text><text class=\"s\" x=\"344\" y=\"383\">DIP address</text><text class=\"s\" x=\"344\" y=\"400\">Modbus RTU slave</text>\n<rect class=\"b2\" x=\"680\" y=\"300\" width=\"260\" height=\"120\"/><text class=\"t\" x=\"694\" y=\"327\">Fire fan control panel</text><text class=\"s\" x=\"694\" y=\"349\">Run / trip / auto relays</text><text class=\"s\" x=\"694\" y=\"366\">Local-Auto selector</text><text class=\"s\" x=\"694\" y=\"383\">Fire contractor scope</text>\n<rect class=\"b2\" x=\"20\" y=\"500\" width=\"215\" height=\"100\"/><text class=\"t\" x=\"34\" y=\"527\">SPF-1 · Stair A</text><text class=\"s\" x=\"34\" y=\"549\">Pressurisation fan</text><text class=\"s\" x=\"34\" y=\"566\">ΔP transmitter</text><text class=\"s\" x=\"34\" y=\"583\">DP switch on fan</text>\n<rect class=\"b2\" x=\"255\" y=\"500\" width=\"215\" height=\"100\"/><text class=\"t\" x=\"269\" y=\"527\">SPF-2 · Stair B</text><text class=\"s\" x=\"269\" y=\"549\">Pressurisation fan</text><text class=\"s\" x=\"269\" y=\"566\">ΔP transmitter</text><text class=\"s\" x=\"269\" y=\"583\">DP switch on fan</text>\n<rect class=\"b2\" x=\"490\" y=\"500\" width=\"215\" height=\"100\"/><text class=\"t\" x=\"504\" y=\"527\">LPF-1 · Fire lift lobby</text><text class=\"s\" x=\"504\" y=\"549\">Pressurisation fan</text><text class=\"s\" x=\"504\" y=\"566\">ΔP transmitter</text><text class=\"s\" x=\"504\" y=\"583\">DP switch on fan</text>\n<rect class=\"b2\" x=\"725\" y=\"500\" width=\"215\" height=\"100\"/><text class=\"t\" x=\"739\" y=\"527\">SEF-1 · Corridor</text><text class=\"s\" x=\"739\" y=\"549\">Smoke exhaust fan, roof</text><text class=\"s\" x=\"739\" y=\"566\">Motorised dampers by FACP</text><text class=\"s\" x=\"739\" y=\"583\">DP switch on fan</text>\n<rect fill=\"#0C0B09\" x=\"145.0\" y=\"120\" width=\"130\" height=\"20\"/><text class=\"p\" x=\"210\" y=\"134\" text-anchor=\"middle\">BACnet/IP · Fox TLS</text>\n<rect fill=\"#0C0B09\" x=\"104.0\" y=\"260\" width=\"72\" height=\"20\"/><text class=\"p\" x=\"140\" y=\"274\" text-anchor=\"middle\">BACnet/IP</text>\n<rect fill=\"#0C0B09\" x=\"412.0\" y=\"190\" width=\"136\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"204\" text-anchor=\"middle\">Modbus TCP read-only</text>\n<rect fill=\"#0C0B09\" x=\"758.0\" y=\"260\" width=\"104\" height=\"20\"/><text class=\"p\" x=\"810\" y=\"274\" text-anchor=\"middle\">Hard-wired start</text>\n<rect fill=\"#0C0B09\" x=\"284.0\" y=\"435\" width=\"76\" height=\"20\"/><text class=\"p\" x=\"322\" y=\"449\" text-anchor=\"middle\">Modbus RTU</text>\n<rect fill=\"#0C0B09\" x=\"578.0\" y=\"350\" width=\"84\" height=\"20\"/><text class=\"p\" x=\"620\" y=\"364\" text-anchor=\"middle\">Dry contacts</text>\n<rect fill=\"#0C0B09\" x=\"382.0\" y=\"460\" width=\"196\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"474\" text-anchor=\"middle\">Power + start · fire contractor</text>\n<rect fill=\"#0C0B09\" x=\"61.0\" y=\"450\" width=\"58\" height=\"20\"/><text class=\"p\" x=\"90\" y=\"464\" text-anchor=\"middle\">4–20 mA</text>\n<text class=\"p\" x=\"20\" y=\"636\">BMS = monitor only. No BMS output sits in any fire fan start circuit.</text>\n</svg>",
+  "caption_vi": "SĐNL: FACP khởi động quạt bằng dây cứng; DCM-8044-D, IO-V0800 và IO-0800-485 chỉ đọc trạng thái, chênh áp và Fire mode rồi đưa lên Niagara 4.",
+  "caption_en": "Schematic: the FACP starts the fans by hard wiring; the DCM-8044-D, IO-V0800 and IO-0800-485 only read status, pressure and fire mode and pass them to Niagara 4."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Quạt tăng áp buồng thang, quạt tăng áp sảnh thang máy chữa cháy và quạt hút khói hành lang là hệ PCCC. Tủ báo cháy (FACP) khởi động chúng bằng dây cứng theo ma trận nhân quả. Vậy mà nhiều hồ sơ vẫn ghi \"BMS điều khiển quạt tăng áp\", và có công trình nối cả DO của DDC vào mạch khởi động. Khi thẩm duyệt PCCC, mạch này bị yêu cầu tháo.</p><p>Chiều ngược lại cũng sai: bỏ hẳn quạt PCCC khỏi BMS. Kết quả là quạt hỏng contactor, kẹt ở chế độ Local hoặc đứt dây đai mà không ai biết cho tới lần thử nghiệm định kỳ. Người vận hành cần thấy 4 quạt này trên cùng màn hình với điều hòa, nhưng chỉ để xem.</p>",
+   "en": "<p>Stair pressurisation fans, fire lift lobby pressurisation fans and corridor smoke exhaust fans are life safety plant. The fire alarm control panel (FACP) starts them by hard wiring from the cause-and-effect matrix. Many specifications still say \"BMS controls the pressurisation fans\", and some sites wire a DDC output into the start circuit. Fire authority review then asks for that circuit to be removed.</p><p>The opposite mistake is leaving fire fans out of the BMS. A failed contactor, a fan left in Local or a broken belt then goes unnoticed until the next periodic test. Operators need these 4 fans on the same screen as the HVAC plant, but only to watch them.</p>"
+  },
+  {
+   "h_vi": "Giải pháp: BMS chỉ giám sát",
+   "h_en": "Solution: monitor only",
+   "vi": "<p>Với BMS Mitsubishi Electric Diamond Controls, một bộ DCM-8044-D đặt cạnh tủ điều khiển quạt trên mái làm điểm thu tín hiệu:</p><ul><li><strong>DCM-8044-D</strong>: 8 UI nhận 3 cảm biến chênh áp 4–20 mA (buồng thang A, B, sảnh thang máy chữa cháy) và 4 công tắc chênh áp xác nhận có gió, dùng UI làm DI thật bằng jumper.</li><li><strong>IO-V0800</strong> gắn khe phải: thêm 8 DI.</li><li><strong>IO-0800-485</strong> qua Modbus RTU (DCM-8044 làm Modbus master): thêm 8 DI tiếp điểm khô, cách ly 3.7 kV.</li><li>DCM-8044 lên BACnet/IP về trạm Niagara 4 trên DCM 9000. Trạng thái zone báo cháy và van khói đọc từ gateway của FACP qua Modbus TCP hoặc BACnet/IP tùy hãng, chỉ đọc.</li></ul><p>4 DO của DCM-8044 để trống. Không có ngõ ra nào của BMS nằm trong mạch khởi động quạt PCCC.</p>",
+   "en": "<p>With Mitsubishi Electric Diamond Controls, one DCM-8044-D next to the roof fan control panel collects the signals:</p><ul><li><strong>DCM-8044-D</strong>: 8 UI take 3 differential pressure transmitters at 4–20 mA (stair A, stair B, fire lift lobby) and 4 airflow DP switches, the UI set as true DI by jumper.</li><li><strong>IO-V0800</strong> in the right slot: 8 more DI.</li><li><strong>IO-0800-485</strong> over Modbus RTU, with the DCM-8044 as Modbus master: 8 more dry contact DI, isolated at 3.7 kV.</li><li>The DCM-8044 talks BACnet/IP to the Niagara 4 station on a DCM 9000. Fire zone and smoke damper status come read-only from the FACP gateway over Modbus TCP or BACnet/IP, depending on the vendor.</li></ul><p>The 4 DO on the DCM-8044 stay unwired. No BMS output sits in any fire fan start circuit.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Tín hiệu lấy qua relay trung gian.</strong> Tủ quạt (phạm vi nhà thầu PCCC) cấp tiếp điểm khô riêng cho BMS: chạy, sự cố, Auto. BMS không dùng chung tiếp điểm với mạch báo về FACP.</li><li><strong>Chạy mà không có gió.</strong> Logic trong Niagara: có tín hiệu chạy nhưng công tắc chênh áp không đóng sau thời gian trễ đặt trước (ví dụ 30 s) thì báo alarm. Đây là lỗi dây đai, van gió đóng hoặc quạt quay ngược.</li><li><strong>Chênh áp buồng thang.</strong> 3 cảm biến 4–20 mA ghi trend liên tục. Ở chế độ cháy, BMS báo khi giá trị ra ngoài dải thiết kế, dải này lấy theo Phụ lục D của QCVN 06:2022/BXD và thuyết minh PCCC của dự án.</li><li><strong>Tín hiệu Fire mode.</strong> 1 DI từ relay của FACP. Khi lên, Niagara đổi sang trang đồ họa sự cố, chặn các alarm HVAC phụ (AHU đã bị FACP cắt) và ghi dòng thời gian sự kiện.</li><li><strong>Báo cáo thử nghiệm.</strong> Giờ chạy và kết quả lần thử quạt hằng tuần lưu thành báo cáo, giúp bảo trì có bằng chứng khi kiểm tra PCCC định kỳ.</li></ol>",
+   "en": "<ol><li><strong>Signals through interposing relays.</strong> The fan panel (fire contractor scope) gives the BMS its own dry contacts: run, trip, Auto. The BMS never shares a contact with the FACP monitoring circuit.</li><li><strong>Running with no air.</strong> Niagara logic: run status on but the DP switch still open after a set delay (for example 30 s) raises an alarm. That catches a broken belt, a closed damper or a fan running backwards.</li><li><strong>Stair pressure.</strong> The 3 transmitters at 4–20 mA trend all the time. In fire mode the BMS alarms when a value leaves the design band, taken from Annex D of QCVN 06:2022/BXD and the project fire strategy.</li><li><strong>Fire mode signal.</strong> 1 DI from an FACP relay. When it goes high, Niagara switches to the incident graphic, suppresses secondary HVAC alarms (the FACP has already tripped the AHUs) and logs an event timeline.</li><li><strong>Test report.</strong> Run hours and the result of each weekly fan test are stored as a report, so maintenance has evidence for periodic fire inspections.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Cách này hợp với tòa văn phòng, khách sạn, bệnh viện và chung cư cao tầng có buồng thang thoát nạn tăng áp, thang máy chữa cháy và hành lang hút khói. Với 4 quạt như ví dụ, một DCM-8044-D cùng 2 module DI dùng 21 trên 24 ngõ vào, còn 3 dự phòng. Tòa có thêm quạt hút khói tầng hầm thì thêm một IO-0800-485 nữa, DCM-8044 nhận tối đa 4 thiết bị Modbus.</p><p>Trong hồ sơ thầu, nên ghi rõ ranh giới: nhà thầu PCCC cấp relay và tiếp điểm khô tại tủ quạt, nhà thầu BMS đấu từ hàng kẹp đó trở đi. Buổi nghiệm thu tích hợp chạy chung với thử nghiệm ma trận nhân quả của PCCC.</p>",
+   "en": "<p>This suits offices, hotels, hospitals and high-rise residential towers with pressurised escape stairs, fire lifts and corridor smoke exhaust. With 4 fans as in the example, one DCM-8044-D plus 2 DI modules uses 21 of 24 inputs and keeps 3 spare. A building with basement smoke exhaust fans adds another IO-0800-485; the DCM-8044 takes up to 4 Modbus devices.</p><p>In the tender documents, state the boundary: the fire contractor provides relays and dry contacts at the fan panel terminals, the BMS contractor wires from those terminals onward. The integrated commissioning test runs together with the fire cause-and-effect test.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Phân bổ IO giám sát 4 quạt PCCC",
+  "caption_en": "IO allocation for monitoring 4 fire fans",
+  "head": [
+   "Ngõ vào / Input",
+   "Thiết bị / Device",
+   "Số điểm / Points",
+   "Chức năng / Function"
+  ],
+  "rows": [
+   [
+    "DI",
+    "IO-V0800 + IO-0800-485",
+    "4",
+    "Chạy / Run status × 4 fans"
+   ],
+   [
+    "DI",
+    "IO-V0800 + IO-0800-485",
+    "4",
+    "Sự cố / Trip × 4 fans"
+   ],
+   [
+    "DI",
+    "IO-V0800 + IO-0800-485",
+    "4",
+    "Auto (không Local) / Auto selected × 4"
+   ],
+   [
+    "DI",
+    "IO-0800-485",
+    "1",
+    "Fire mode từ FACP / Fire mode from FACP"
+   ],
+   [
+    "DI",
+    "IO-0800-485",
+    "1",
+    "Nguồn tủ quạt / Fan panel power healthy"
+   ],
+   [
+    "UI (DI by jumper)",
+    "DCM-8044-D",
+    "4",
+    "Xác nhận có gió / Airflow proving × 4"
+   ],
+   [
+    "UI 4–20 mA",
+    "DCM-8044-D",
+    "3",
+    "Chênh áp buồng thang A, B, sảnh / Stair A, B, lobby ΔP"
+   ],
+   [
+    "Dự phòng / Spare",
+    "2 DI + 1 UI",
+    "3",
+    "Mở rộng / Future"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "QCVN 06:2022/BXD, An toàn cháy cho nhà và công trình (Thông tư 06/2022/TT-BXD), mục 1.4.25, 1.4.26, 3.1.9 và Phụ lục D",
+   "url": "https://thuvienphapluat.vn/van-ban/xay-dung-do-thi/circular-06-2022-tt-bxd-the-qcvn-06-2022-bxd-on-fire-safety-of-buildings-and-constructions-552945.aspx"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "4 smoke control fans, 21 BMS points, 0 BMS outputs in the start circuit.\n\nThe FACP starts the fans. The BMS watches run, trip, Auto, airflow and stair pressure on a Diamond Controls DCM-8044-D.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "4 quạt PCCC, 21 điểm giám sát, 0 ngõ ra BMS trong mạch khởi động.\n\nQuạt tăng áp buồng thang, quạt tăng áp sảnh thang máy chữa cháy và quạt hút khói do tủ báo cháy khởi động bằng dây cứng. BMS không điều khiển, nhưng phải thấy được:\n1. Chạy, sự cố, Auto của từng quạt qua tiếp điểm khô riêng tại tủ quạt\n2. Công tắc chênh áp xác nhận có gió, báo ngay khi quạt chạy mà không có gió\n3. Chênh áp buồng thang 4–20 mA, ghi trend liên tục\n4. Tín hiệu Fire mode từ FACP để Niagara chuyển trang sự cố và ghi dòng thời gian\n\nVới BMS Mitsubishi Electric Diamond Controls, một DCM-8044-D cùng IO-V0800 và IO-0800-485 dùng 21 trên 24 ngõ vào, còn 3 dự phòng. 4 DO để trống.\n\nSơ đồ nguyên lý và bảng phân bổ IO:\nhttps://elvconsultant.com/blog/bms/2026-12-19-quat-tang-ap-hut-khoi-phan-bms-giam-sat.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #PCCC #SmokeControl"
+}

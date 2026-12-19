@@ -357,7 +357,8 @@
    "pillar": "Bài toán thực tế",
    "pillar_en": "Worked example",
    "topic": "Sơ đồ điều khiển quạt tăng áp, hút khói: phần BMS giám sát",
-   "status": "planned"
+   "status": "published",
+   "slug": "quat-tang-ap-hut-khoi-phan-bms-giam-sat"
   },
   {
    "date": "2026-12-20",
@@ -392,6 +393,104 @@
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "Lịch vận hành và tối ưu khởi động sớm (optimum start)",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-25",
+   "pillar": "Tích hợp hệ thống",
+   "pillar_en": "System integration",
+   "topic": "Tích hợp tủ MSB và máy cắt qua Modbus vào Niagara",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-26",
+   "pillar": "Bài toán thực tế",
+   "pillar_en": "Worked example",
+   "topic": "Point schedule thông gió tầng hầm theo cảm biến CO",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-27",
+   "pillar": "Hỏi đáp & tổng hợp",
+   "pillar_en": "Q&A and recap",
+   "topic": "Hỏi đáp: BMS mất mạng thì DDC chạy thế nào?",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-28",
+   "pillar": "Giải pháp theo phân khúc",
+   "pillar_en": "Solutions by segment",
+   "topic": "BMS nhà máy điện tử: phòng sạch và chênh áp",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-29",
+   "pillar": "Kỹ thuật sản phẩm",
+   "pillar_en": "Product engineering",
+   "topic": "DCM-8446 với IO-0008-485: 14 DO cho quạt thông gió",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-30",
+   "pillar": "So sánh kỹ thuật & giải pháp",
+   "pillar_en": "Technical comparison",
+   "topic": "Diamond Controls và Schneider EcoStruxure: giao thức và độ mở",
+   "status": "planned"
+  },
+  {
+   "date": "2026-12-31",
+   "pillar": "Năng lượng & pháp lý",
+   "pillar_en": "Energy & compliance",
+   "topic": "Báo cáo năng lượng hằng năm theo Luật 77/2025 từ dữ liệu BMS",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-01",
+   "pillar": "Tích hợp hệ thống",
+   "pillar_en": "System integration",
+   "topic": "Tích hợp CCTV và kiểm soát ra vào ở mức BMS",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-02",
+   "pillar": "Bài toán thực tế",
+   "pillar_en": "Worked example",
+   "topic": "Tủ DDC cho FCU sảnh: đấu dây và point list",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-03",
+   "pillar": "Hỏi đáp & tổng hợp",
+   "pillar_en": "Q&A and recap",
+   "topic": "Tổng hợp: alarm class và mức ưu tiên cảnh báo trong Niagara",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-04",
+   "pillar": "Giải pháp theo phân khúc",
+   "pillar_en": "Solutions by segment",
+   "topic": "BMS chung cư cao tầng: khu công cộng và trạm bơm",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-05",
+   "pillar": "Kỹ thuật sản phẩm",
+   "pillar_en": "Product engineering",
+   "topic": "Nguồn 24 V cho tủ DCM 9000: WPM-8000 và tính tải",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-06",
+   "pillar": "So sánh kỹ thuật & giải pháp",
+   "pillar_en": "Technical comparison",
+   "topic": "BACnet/IP và Modbus TCP: chọn giao thức cho DDC và đồng hồ",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-07",
+   "pillar": "Năng lượng & pháp lý",
+   "pillar_en": "Energy & compliance",
+   "topic": "Bơm nước lạnh biến tần điều khiển theo chênh áp",
    "status": "planned"
   }
  ]

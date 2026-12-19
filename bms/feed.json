@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-19",
+  "slug": "quat-tang-ap-hut-khoi-phan-bms-giam-sat",
+  "title_vi": "Quạt tăng áp, hút khói: BMS giám sát",
+  "title_en": "Smoke control fans: what BMS monitors",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-19-quat-tang-ap-hut-khoi-phan-bms-giam-sat.html",
+  "x_post": "4 smoke control fans, 21 BMS points, 0 BMS outputs in the start circuit.\n\nThe FACP starts the fans. The BMS watches run, trip, Auto, airflow and stair pressure on a Diamond Controls DCM-8044-D.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "4 quạt PCCC, 21 điểm giám sát, 0 ngõ ra BMS trong mạch khởi động.\n\nQuạt tăng áp buồng thang, quạt tăng áp sảnh thang máy chữa cháy và quạt hút khói do tủ báo cháy khởi động bằng dây cứng. BMS không điều khiển, nhưng phải thấy được:\n1. Chạy, sự cố, Auto của từng quạt qua tiếp điểm khô riêng tại tủ quạt\n2. Công tắc chênh áp xác nhận có gió, báo ngay khi quạt chạy mà không có gió\n3. Chênh áp buồng thang 4–20 mA, ghi trend liên tục\n4. Tín hiệu Fire mode từ FACP để Niagara chuyển trang sự cố và ghi dòng thời gian\n\nVới BMS Mitsubishi Electric Diamond Controls, một DCM-8044-D cùng IO-V0800 và IO-0800-485 dùng 21 trên 24 ngõ vào, còn 3 dự phòng. 4 DO để trống.\n\nSơ đồ nguyên lý và bảng phân bổ IO:\nhttps://elvconsultant.com/blog/bms/2026-12-19-quat-tang-ap-hut-khoi-phan-bms-giam-sat.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #PCCC #SmokeControl"
+ },
+ {
   "date": "2026-12-18",
   "slug": "tich-hop-chieu-sang-dali-knx-vao-niagara-4",
   "title_vi": "Chiếu sáng DALI, KNX vào Niagara 4",
