@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-20",
+ "slug": "10-diem-can-ghi-trong-thuyet-minh-bms",
+ "pillar_vi": "Hỏi đáp & tổng hợp",
+ "pillar_en": "Q&A and recap",
+ "title_vi": "Thuyết minh BMS: 10 điểm phải ghi",
+ "title_en": "BMS design narrative: 10 must-haves",
+ "lead_vi": "Một thuyết minh BMS đủ để chấm thầu và nghiệm thu cần 10 điểm, từ giao thức từng cấp tới biểu mẫu point-to-point. Bài này tổng hợp chúng trên một sơ đồ Diamond Controls 3 cấp.",
+ "lead_en": "A BMS narrative good enough to evaluate bids and commission against needs 10 items, from the protocol at each level to the point-to-point test form. This recap maps them onto a 3-level Diamond Controls schematic.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "Thuyết minh BMS",
+  "Specification",
+  "BACnet",
+  "Hồ sơ mời thầu"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1591474130524-fca509bf497d?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Kỹ sư dùng thước trên bản vẽ kiến trúc",
+  "credit": "Marlon Peres",
+  "credit_url": "https://unsplash.com/photos/man-in-black-long-sleeve-shirt-using-black-laptop-computer-yPM-6qkBORI"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 650\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý BMS Diamond Controls và vị trí 10 điểm thuyết minh\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M480 100V135M165 135H795M165 135V170M480 135V170M795 135V170\"/>\n<path class=\"ln\" d=\"M127 260V330M290 260V295H362V330M560 260V330M615 260V295H832V330\"/>\n<path class=\"ld\" d=\"M127 440V500M362 440V500M597 440V500M832 440V500\"/>\n<rect class=\"b\" x=\"20\" y=\"30\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"34\" y=\"57\">Niagara 4 Supervisor</text><text class=\"s\" x=\"34\" y=\"79\">Graphics · alarm classes · trends · schedules · user roles · energy reports</text><text class=\"p\" x=\"928\" y=\"57\" text-anchor=\"end\">items 2 · 8 · 9</text>\n<rect class=\"b\" x=\"20\" y=\"170\" width=\"290\" height=\"90\"/><text class=\"t\" x=\"34\" y=\"197\">DCM 9000 · plant room</text><text class=\"s\" x=\"34\" y=\"219\">Niagara 4.13+ station</text><text class=\"s\" x=\"34\" y=\"236\">DCM-9025: 25 devices / 1,250 points</text><text class=\"p\" x=\"298\" y=\"197\" text-anchor=\"end\">3 · 4</text>\n<rect class=\"b\" x=\"335\" y=\"170\" width=\"290\" height=\"90\"/><text class=\"t\" x=\"349\" y=\"197\">DCM 9000 · tower floors</text><text class=\"s\" x=\"349\" y=\"219\">2 isolated RS-485 · 2 × Gigabit Ethernet</text><text class=\"s\" x=\"349\" y=\"236\">UL 916 listed</text><text class=\"p\" x=\"613\" y=\"197\" text-anchor=\"end\">1 · 7</text>\n<rect class=\"b2\" x=\"650\" y=\"170\" width=\"290\" height=\"90\"/><text class=\"t\" x=\"664\" y=\"197\">Third-party systems</text><text class=\"s\" x=\"664\" y=\"219\">Chiller · VRF · lifts · FACP (read-only)</text><text class=\"s\" x=\"664\" y=\"236\">Gateway + register map by supplier</text><text class=\"p\" x=\"928\" y=\"197\" text-anchor=\"end\">5</text>\n<rect class=\"b\" x=\"20\" y=\"330\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"34\" y=\"357\">IO-R-34</text><text class=\"s\" x=\"34\" y=\"379\">16 UI · 10 DO · 8 AO</text><text class=\"s\" x=\"34\" y=\"396\">Local IO on DCM 9000</text><text class=\"s\" x=\"34\" y=\"413\">Chiller plant sequence</text><text class=\"p\" x=\"223\" y=\"357\" text-anchor=\"end\">6</text>\n<rect class=\"b\" x=\"255\" y=\"330\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"269\" y=\"357\">DCM-8446</text><text class=\"s\" x=\"269\" y=\"379\">8 UI · 4 DI · 4 AO · 6 DO</text><text class=\"s\" x=\"269\" y=\"396\">Programmable DDC</text><text class=\"s\" x=\"269\" y=\"413\">FCU, pump, fan logic</text><text class=\"p\" x=\"458\" y=\"357\" text-anchor=\"end\">6</text>\n<rect class=\"b\" x=\"490\" y=\"330\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"504\" y=\"357\">DCM-8044-D</text><text class=\"s\" x=\"504\" y=\"379\">8 UI · 4 DO · 4 AO</text><text class=\"s\" x=\"504\" y=\"396\">BTL · IP DDC with LCD</text><text class=\"s\" x=\"504\" y=\"413\">AHU sequence</text><text class=\"p\" x=\"693\" y=\"357\" text-anchor=\"end\">4 · 6</text>\n<rect class=\"b\" x=\"725\" y=\"330\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"739\" y=\"357\">Energy meters</text><text class=\"s\" x=\"739\" y=\"379\">kWh by floor and plant</text><text class=\"s\" x=\"739\" y=\"396\">Register map in spec</text><text class=\"s\" x=\"739\" y=\"413\">Law 77/2025 metering</text><text class=\"p\" x=\"928\" y=\"357\" text-anchor=\"end\">8</text>\n<rect class=\"b2\" x=\"20\" y=\"500\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"34\" y=\"527\">Field devices and DDC panels</text><text class=\"s\" x=\"34\" y=\"549\">Sensors · valves · VSD · DP switches · 24 VAC panels with interposing relays · point-to-point test sheets</text><text class=\"p\" x=\"928\" y=\"527\" text-anchor=\"end\">10</text>\n<rect fill=\"#0C0B09\" x=\"215.0\" y=\"125\" width=\"210\" height=\"20\"/><text class=\"p\" x=\"320\" y=\"139\" text-anchor=\"middle\">BACnet/IP · Fox TLS · BMS VLAN</text>\n<rect fill=\"#0C0B09\" x=\"560.0\" y=\"125\" width=\"160\" height=\"20\"/><text class=\"p\" x=\"640\" y=\"139\" text-anchor=\"middle\">BACnet/IP or Modbus TCP</text>\n<rect fill=\"#0C0B09\" x=\"82.0\" y=\"285\" width=\"90\" height=\"20\"/><text class=\"p\" x=\"127\" y=\"299\" text-anchor=\"middle\">Local IO bus</text>\n<rect fill=\"#0C0B09\" x=\"314.0\" y=\"302\" width=\"96\" height=\"20\"/><text class=\"p\" x=\"362\" y=\"316\" text-anchor=\"middle\">BACnet MS/TP</text>\n<rect fill=\"#0C0B09\" x=\"522.0\" y=\"285\" width=\"76\" height=\"20\"/><text class=\"p\" x=\"560\" y=\"299\" text-anchor=\"middle\">BACnet/IP</text>\n<rect fill=\"#0C0B09\" x=\"700.0\" y=\"285\" width=\"80\" height=\"20\"/><text class=\"p\" x=\"740\" y=\"299\" text-anchor=\"middle\">Modbus RTU</text>\n<rect fill=\"#0C0B09\" x=\"340.0\" y=\"460\" width=\"280\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"474\" text-anchor=\"middle\">Hard-wired 0–10 V · 4–20 mA · dry contact</text>\n<text class=\"p\" x=\"20\" y=\"604\">Spec items: 1 architecture and protocols · 2 open platform and handover · 3 point count and spare · 4 certifications · 5 interfaces</text>\n<text class=\"p\" x=\"20\" y=\"624\">6 sequences of operation · 7 network and cyber security · 8 metering and reports · 9 alarms, trends, schedules · 10 testing and handover</text>\n</svg>",
+  "caption_vi": "SĐNL: kiến trúc BMS Diamond Controls 3 cấp, số ở góc mỗi khối là điểm thuyết minh áp dụng cho cấp đó.",
+  "caption_en": "Schematic: 3-level Diamond Controls BMS; the number in each box corner is the narrative item that applies to that level."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Nhiều thuyết minh BMS chỉ có một đoạn: \"Hệ thống BMS giám sát và điều khiển các hệ cơ điện, giao thức mở BACnet\". Đoạn đó không đủ để nhà thầu báo khối lượng, cũng không đủ để tư vấn nghiệm thu. Kết quả quen thuộc: 3 nhà thầu báo 3 cấu hình khác nhau, số điểm lệch nhau cả trăm, và tới lúc bàn giao thì chủ đầu tư không có file chương trình.</p><p>Bài tổng hợp này gom lại 10 điểm mà thuyết minh BMS phải ghi rõ, rút từ các bài trong chuỗi BMS Mitsubishi Electric Diamond Controls. Mỗi điểm đều kiểm tra được khi chấm thầu và khi nghiệm thu.</p>",
+   "en": "<p>Many BMS design narratives stop at one line: \"The BMS monitors and controls the MEP systems over the open BACnet protocol.\" That line is not enough for a contractor to price quantities, nor for the consultant to commission against. The usual result: 3 bidders offer 3 different architectures, point counts differ by a hundred, and at handover the owner has no program files.</p><p>This recap collects 10 items a BMS narrative must state, drawn from the posts in the Mitsubishi Electric Diamond Controls BMS series. Each item can be checked at tender evaluation and at commissioning.</p>"
+  },
+  {
+   "h_vi": "Giải pháp: 10 điểm phải ghi",
+   "h_en": "Solution: the 10 items",
+   "vi": "<ol><li><strong>Kiến trúc và giao thức từng cấp.</strong> 3 cấp: Supervisor, controller IP, DDC trường. Ghi rõ BACnet/IP giữa các DCM 9000, BACnet MS/TP hoặc Modbus RTU trên RS-485, tốc độ baud và số thiết bị tối đa mỗi trunk.</li><li><strong>Nền tảng mở và quyền bàn giao.</strong> Niagara 4 (DCM 9000 chạy Niagara 4.13 trở lên). Chủ đầu tư nhận station, file chương trình DDC và mật khẩu admin.</li><li><strong>Point schedule và dự phòng.</strong> Bảng điểm theo từng thiết bị, kèm tỷ lệ dự phòng IO và license, ví dụ 20%. License chọn theo số thiết bị và số điểm, ví dụ DCM-9025 là 25 thiết bị, 1,250 điểm.</li><li><strong>Chứng chỉ.</strong> BTL cho DDC BACnet (DCM-8044 có BTL), UL 916 cho controller (DCM 9000).</li><li><strong>Ranh giới tích hợp.</strong> Mỗi hệ bên thứ ba (chiller, VRF, thang máy, đồng hồ điện, báo cháy) ghi rõ ai cấp gateway, ai cấp register map, giao thức gì, đọc hay ghi.</li><li><strong>Chuỗi điều khiển (sequence of operation).</strong> Viết cho từng loại thiết bị: AHU, FCU, chiller plant, bơm, quạt.</li><li><strong>Mạng và an ninh mạng.</strong> VLAN riêng cho BMS, IP plan, Fox TLS, tắt dịch vụ không dùng theo hướng dẫn hardening của Tridium.</li><li><strong>Đo đếm và báo cáo năng lượng.</strong> Vị trí đồng hồ, chu kỳ ghi, mẫu báo cáo phục vụ Luật 77/2025/QH15 và QCVN 09:2017/BXD.</li><li><strong>Alarm, trend, lịch, phân quyền.</strong> Alarm class theo mức ưu tiên, chu kỳ trend (ví dụ 15 phút cho năng lượng), lịch vận hành, vai trò người dùng.</li><li><strong>Nghiệm thu và bàn giao.</strong> Point-to-point, end-to-end, đào tạo, bản vẽ hoàn công, backup station.</li></ol>",
+   "en": "<ol><li><strong>Architecture and protocol per level.</strong> 3 levels: supervisor, IP controllers, field DDC. State BACnet/IP between DCM 9000 units, BACnet MS/TP or Modbus RTU on RS-485, the baud rate and the maximum devices per trunk.</li><li><strong>Open platform and handover rights.</strong> Niagara 4 (the DCM 9000 runs Niagara 4.13 or later). The owner receives the stations, the DDC program files and the admin passwords.</li><li><strong>Point schedule and spare.</strong> A point list per piece of plant, with spare IO and licence capacity, for example 20%. The licence is sized by devices and points, for example DCM-9025 covers 25 devices and 1,250 points.</li><li><strong>Certifications.</strong> BTL for BACnet DDC (the DCM-8044 is BTL listed), UL 916 for controllers (DCM 9000).</li><li><strong>Integration boundaries.</strong> For each third-party system (chiller, VRF, lifts, power meters, fire alarm) state who supplies the gateway, who supplies the register map, which protocol, read or write.</li><li><strong>Sequences of operation.</strong> One per plant type: AHU, FCU, chiller plant, pumps, fans.</li><li><strong>Network and cyber security.</strong> A dedicated BMS VLAN, an IP plan, Fox TLS, unused services disabled per the Tridium hardening guide.</li><li><strong>Metering and energy reports.</strong> Meter locations, logging interval and report templates for Law 77/2025/QH15 and QCVN 09:2017/BXD.</li><li><strong>Alarms, trends, schedules, user roles.</strong> Alarm classes by priority, trend intervals (for example 15 minutes for energy), operating schedules, user roles.</li><li><strong>Testing and handover.</strong> Point-to-point, end-to-end, training, as-built drawings, station backups.</li></ol>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Điểm 1 và 3 quyết định khối lượng.</strong> Thiếu baud rate và số thiết bị mỗi trunk thì không ai tính được số bus RS-485. DCM 9000 có 2 cổng RS-485 cách ly; cần thêm thì ghi rõ module NPB-8000-2X-485, tối đa 2 module.</li><li><strong>Điểm 2 phải viết thành nghĩa vụ.</strong> Câu \"giao thức mở\" không bảo vệ chủ đầu tư nếu file chương trình nằm ở máy nhà thầu. Ghi: bàn giao station Niagara, file chương trình DDC, danh sách license và tài khoản admin trước khi ký biên bản nghiệm thu.</li><li><strong>Điểm 4 kiểm được bằng tra cứu.</strong> Chứng chỉ BTL tra trên danh sách BTL của BACnet International theo model. Đây là cách chấm thầu khách quan, không phụ thuộc lời hãng.</li><li><strong>Điểm 5 hay bị bỏ sót nhất.</strong> Thiếu register map của chiller hoặc đồng hồ thì tích hợp kéo dài. Ghi rõ nhà cung cấp thiết bị phải nộp register map trước giai đoạn lập trình.</li><li><strong>Điểm 10 cần biểu mẫu.</strong> Đính kèm mẫu biên bản point-to-point có cột: tên điểm, địa chỉ, giá trị đo tại hiện trường, giá trị trên Niagara, người ký.</li></ul>",
+   "en": "<ul><li><strong>Items 1 and 3 drive the quantities.</strong> Without baud rate and devices per trunk, nobody can count RS-485 buses. The DCM 9000 has 2 isolated RS-485 ports; if more are needed, name the NPB-8000-2X-485 module, up to 2 modules.</li><li><strong>Item 2 must read as an obligation.</strong> \"Open protocol\" does not protect the owner if the program files stay on the contractor's laptop. Write: hand over the Niagara stations, DDC program files, licence list and admin accounts before the commissioning certificate is signed.</li><li><strong>Item 4 can be checked by lookup.</strong> BTL listings are searchable by model on the BACnet International BTL list. That gives an objective tender check that does not rely on vendor claims.</li><li><strong>Item 5 is the one most often missed.</strong> A missing chiller or meter register map drags integration out. State that equipment suppliers submit their register maps before programming starts.</li><li><strong>Item 10 needs a form.</strong> Attach a point-to-point test sheet with columns: point name, address, value measured on site, value on Niagara, signature.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Danh sách 10 điểm này dùng được cho thuyết minh thiết kế cơ sở, thiết kế kỹ thuật và hồ sơ mời thầu của văn phòng, khách sạn, bệnh viện, trung tâm thương mại và nhà máy. Tòa nhỏ dưới 10,000 m² vẫn cần đủ 10 điểm, chỉ ngắn hơn: point schedule vài trăm điểm, 1 DCM 9000, vài DCM-8044-D.</p><p>Với tòa thuộc diện cơ sở sử dụng năng lượng trọng điểm, điểm 8 nên viết kỹ nhất vì báo cáo năng lượng hằng năm lấy trực tiếp từ dữ liệu BMS. Các bài chi tiết cho từng điểm nằm trong chuỗi BMS trên elvconsultant.com.</p>",
+   "en": "<p>These 10 items work for basic design, detailed design and tender narratives for offices, hotels, hospitals, malls and factories. A small building under 10,000 m² still needs all 10, just shorter: a point schedule of a few hundred points, 1 DCM 9000, a few DCM-8044-D units.</p><p>For buildings designated as key energy users, item 8 deserves the most care, since the annual energy report comes straight from BMS data. Detailed posts for each item are in the BMS series on elvconsultant.com.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "10 điểm thuyết minh BMS và nội dung cần ghi",
+  "caption_en": "10 BMS narrative items and what to write",
+  "head": [
+   "Điểm / Item",
+   "Hạng mục / Topic",
+   "Ghi gì / What to state"
+  ],
+  "rows": [
+   [
+    "1",
+    "Kiến trúc, giao thức / Architecture, protocols",
+    "BACnet/IP · MS/TP · Modbus RTU, baud, thiết bị/trunk"
+   ],
+   [
+    "2",
+    "Nền tảng mở, bàn giao / Open platform, handover",
+    "Niagara 4.13+, station, file chương trình, admin"
+   ],
+   [
+    "3",
+    "Point schedule, dự phòng / Points, spare",
+    "Bảng điểm + 20% IO và license dự phòng"
+   ],
+   [
+    "4",
+    "Chứng chỉ / Certifications",
+    "BTL (DCM-8044), UL 916 (DCM 9000)"
+   ],
+   [
+    "5",
+    "Ranh giới tích hợp / Interfaces",
+    "Gateway, register map, đọc/ghi theo từng hệ"
+   ],
+   [
+    "6",
+    "Chuỗi điều khiển / Sequences",
+    "AHU, FCU, chiller plant, bơm, quạt"
+   ],
+   [
+    "7",
+    "Mạng, an ninh / Network, security",
+    "VLAN BMS, IP plan, Fox TLS, hardening"
+   ],
+   [
+    "8",
+    "Đo đếm, báo cáo / Metering, reports",
+    "Luật 77/2025, QCVN 09:2017/BXD"
+   ],
+   [
+    "9",
+    "Alarm, trend, lịch / Alarms, trends, schedules",
+    "Alarm class, trend 15 phút, vai trò người dùng"
+   ],
+   [
+    "10",
+    "Nghiệm thu, bàn giao / Testing, handover",
+    "Point-to-point, end-to-end, đào tạo, backup"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "ASHRAE Guideline 13, Specifying Building Automation Systems",
+   "url": "https://www.ashrae.org/technical-resources/bookstore/ashrae-guideline-13-specifying-building-automation-systems"
+  },
+  {
+   "title": "Tridium, Niagara 4 Hardening Guide (2023)",
+   "url": "https://www.tridium.com/content/dam/tridium/en/documents/document-lists/Niagara4-Hardening-Guide-2023.pdf"
+  },
+  {
+   "title": "Luật Sử dụng năng lượng tiết kiệm và hiệu quả sửa đổi 2025, số 77/2025/QH15",
+   "url": "https://luatvietnam.vn/cong-nghiep/luat-su-dung-nang-luong-tiet-kiem-va-hieu-qua-sua-doi-2025-so-77-2025-qh15-404895-d1.html"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Catalog Diamond Controls (2023) và DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "10 items a BMS design narrative must state, or bids cannot be compared.\n\nProtocol per level, Niagara 4 handover, point schedule with 20% spare, BTL and UL 916, interfaces, sequences, VLAN, metering, alarms, point-to-point tests.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "10 điểm thuyết minh BMS phải ghi, thiếu một điểm là 3 nhà thầu báo 3 cấu hình khác nhau.\n\n1. Kiến trúc 3 cấp và giao thức từng cấp: BACnet/IP, MS/TP, Modbus RTU, baud rate\n2. Nền tảng mở Niagara 4, bàn giao station, file chương trình, tài khoản admin\n3. Point schedule kèm dự phòng IO và license, ví dụ 20%\n4. Chứng chỉ BTL cho DDC, UL 916 cho controller\n5. Ranh giới tích hợp: ai cấp gateway, ai cấp register map\n6. Chuỗi điều khiển cho AHU, FCU, chiller plant, bơm, quạt\n7. VLAN riêng, IP plan, Fox TLS\n8. Đo đếm và báo cáo năng lượng theo Luật 77/2025\n9. Alarm class, trend, lịch, phân quyền\n10. Nghiệm thu point-to-point, end-to-end, đào tạo, backup\n\nBài có SĐNL BMS Mitsubishi Electric Diamond Controls 3 cấp, chỉ rõ mỗi điểm áp vào cấp nào:\nhttps://elvconsultant.com/blog/bms/2026-12-20-10-diem-can-ghi-trong-thuyet-minh-bms.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #ThuyetMinhBMS #BACnet"
+}

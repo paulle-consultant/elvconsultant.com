@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-20",
+  "slug": "10-diem-can-ghi-trong-thuyet-minh-bms",
+  "title_vi": "Thuyết minh BMS: 10 điểm phải ghi",
+  "title_en": "BMS design narrative: 10 must-haves",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-20-10-diem-can-ghi-trong-thuyet-minh-bms.html",
+  "x_post": "10 items a BMS design narrative must state, or bids cannot be compared.\n\nProtocol per level, Niagara 4 handover, point schedule with 20% spare, BTL and UL 916, interfaces, sequences, VLAN, metering, alarms, point-to-point tests.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "10 điểm thuyết minh BMS phải ghi, thiếu một điểm là 3 nhà thầu báo 3 cấu hình khác nhau.\n\n1. Kiến trúc 3 cấp và giao thức từng cấp: BACnet/IP, MS/TP, Modbus RTU, baud rate\n2. Nền tảng mở Niagara 4, bàn giao station, file chương trình, tài khoản admin\n3. Point schedule kèm dự phòng IO và license, ví dụ 20%\n4. Chứng chỉ BTL cho DDC, UL 916 cho controller\n5. Ranh giới tích hợp: ai cấp gateway, ai cấp register map\n6. Chuỗi điều khiển cho AHU, FCU, chiller plant, bơm, quạt\n7. VLAN riêng, IP plan, Fox TLS\n8. Đo đếm và báo cáo năng lượng theo Luật 77/2025\n9. Alarm class, trend, lịch, phân quyền\n10. Nghiệm thu point-to-point, end-to-end, đào tạo, backup\n\nBài có SĐNL BMS Mitsubishi Electric Diamond Controls 3 cấp, chỉ rõ mỗi điểm áp vào cấp nào:\nhttps://elvconsultant.com/blog/bms/2026-12-20-10-diem-can-ghi-trong-thuyet-minh-bms.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #ThuyetMinhBMS #BACnet"
+ },
+ {
   "date": "2026-12-19",
   "slug": "quat-tang-ap-hut-khoi-phan-bms-giam-sat",
   "title_vi": "Quạt tăng áp, hút khói: BMS giám sát",
