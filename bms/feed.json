@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-21",
+  "slug": "bms-truong-hoc-dai-hoc-nhieu-toa-nha",
+  "title_vi": "BMS trường đại học nhiều tòa nhà",
+  "title_en": "Multi-building campus BMS on Niagara 4",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-21-bms-truong-hoc-dai-hoc-nhieu-toa-nha.html",
+  "x_post": "ENERGY STAR puts school energy waste above 30%, mostly plant running in empty rooms.\n\nThe fix: one Niagara 4 Supervisor, one Diamond Controls station per building, schedules from the semester calendar, kWh meter per building.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Hơn 30% năng lượng ở trường học bị lãng phí theo ENERGY STAR, phần lớn do điều hòa, quạt chạy khi phòng trống.\n\nVới khuôn viên đại học nhiều tòa nhà, mình đề xuất kiến trúc BMS Mitsubishi Electric Diamond Controls như sau:\n\n1. Một Niagara 4 Supervisor tại phòng quản trị cơ sở vật chất\n2. Mỗi tòa một station: DCM 9000 cho chiller plant và giảng đường, DCM-8044-D hoặc DCM-8446 + GW-112 cho tòa nhỏ\n3. Trục cáp quang campus, VLAN BMS riêng, BACnet/IP và Fox TLS\n4. Lịch chạy lấy từ calendar học kỳ: ngày học, tuần thi, nghỉ hè, nghỉ Tết, sửa một chỗ cho cả trường\n5. Đồng hồ điện Modbus RTU từng tòa, trend 15 phút\n\nĐứt cáp quang thì station từng tòa vẫn tự chạy đúng lịch. Tòa xây sau chỉ cần thêm một station.\n\nBài có SĐNL khuôn viên 5 tòa nhà và bảng phân bổ controller:\nhttps://elvconsultant.com/blog/bms/2026-12-21-bms-truong-hoc-dai-hoc-nhieu-toa-nha.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #BMSTruongHoc #SmartCampus"
+ },
+ {
   "date": "2026-12-20",
   "slug": "10-diem-can-ghi-trong-thuyet-minh-bms",
   "title_vi": "Thuyết minh BMS: 10 điểm phải ghi",
