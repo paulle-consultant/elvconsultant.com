@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-22",
+ "slug": "dcm-8044-modbus-master-doc-4-thiet-bi",
+ "pillar_vi": "Kỹ thuật sản phẩm",
+ "pillar_en": "Product engineering",
+ "title_vi": "DCM-8044 làm Modbus master",
+ "title_en": "DCM-8044 as Modbus master",
+ "lead_vi": "DCM-8044 có sẵn vai trò Modbus master, đọc tối đa 4 thiết bị RS-485 rồi đưa toàn bộ điểm lên Niagara qua một địa chỉ IP. Bài này đi từng bước cấu hình cho một phòng máy 62 điểm.",
+ "lead_en": "DCM-8044 has a built-in Modbus master role: it polls up to 4 RS-485 devices and presents every point to Niagara through one IP address. This post walks through the setup, step by step, for a 62-point plant room.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "DCM-8044",
+  "Modbus RTU",
+  "RS-485",
+  "Remote IO",
+  "Niagara 4"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1720036237584-7fd0f37db499?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Cận cảnh bảng điều khiển công nghiệp với nút bấm trong phòng tối",
+  "credit": "Shavr IK",
+  "credit_url": "https://unsplash.com/photos/a-close-up-of-a-control-panel-with-buttons-r6fBLCriUgg"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 660\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý DCM-8044 làm Modbus master đọc 4 thiết bị RS-485\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style><path class=\"ln\" d=\"M480 100V170M480 290V340M127.5 340H832.5 M127.5 340V380 M362.5 340V380 M597.5 340V380 M832.5 340V380\"/><path class=\"ld\" d=\"M127.5 490V540 M362.5 490V540 M597.5 490V540 M832.5 490V540\"/><rect fill=\"#C9A96A\" x=\"123.5\" y=\"336\" width=\"8\" height=\"8\"/><rect fill=\"#C9A96A\" x=\"828.5\" y=\"336\" width=\"8\" height=\"8\"/><rect class=\"b\" x=\"20\" y=\"30\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"32\" y=\"56\">Niagara 4 station / Supervisor</text><text class=\"s\" x=\"32\" y=\"78\">Reads 62 points from one IP address · graphics · alarms · trends · schedules</text><text class=\"p\" x=\"930\" y=\"56\" text-anchor=\"end\">1 BACnet IP device</text><rect class=\"b\" x=\"300\" y=\"170\" width=\"360\" height=\"120\"/><text class=\"t\" x=\"312\" y=\"196\">DCM-8044 · Modbus master</text><text class=\"s\" x=\"312\" y=\"218\">Own IO: 8 UI · 4 DO · 4 AO (16 points)</text><text class=\"s\" x=\"312\" y=\"235\">RS-485 port set to Modbus RTU master</text><text class=\"s\" x=\"312\" y=\"252\">APM logic + comm-fail alarm per slave</text><text class=\"s\" x=\"312\" y=\"269\">Ethernet: BACnet IP · Modbus TCP · HTTP</text><rect class=\"b\" x=\"20\" y=\"380\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"32\" y=\"406\">Addr 1 · IO-0800-485</text><text class=\"s\" x=\"32\" y=\"428\">8 DI dry contact</text><text class=\"s\" x=\"32\" y=\"445\">Isolated 3.7 kV</text><text class=\"s\" x=\"32\" y=\"462\">Fan / pump status</text><rect class=\"b\" x=\"255\" y=\"380\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"267\" y=\"406\">Addr 2 · IO-0008-485</text><text class=\"s\" x=\"267\" y=\"428\">8 DO relay SPST NO</text><text class=\"s\" x=\"267\" y=\"445\">30 VDC 1 A / 125 VAC 0.5 A</text><text class=\"s\" x=\"267\" y=\"462\">Fan / pump start-stop</text><rect class=\"b\" x=\"490\" y=\"380\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"502\" y=\"406\">Addr 3 · IO-6020-485</text><text class=\"s\" x=\"502\" y=\"428\">6 UI (12-bit) + 2 AO</text><text class=\"s\" x=\"502\" y=\"445\">Level, pressure, temp</text><text class=\"s\" x=\"502\" y=\"462\">Valve / VSD speed</text><rect class=\"b\" x=\"725\" y=\"380\" width=\"215\" height=\"110\"/><text class=\"t\" x=\"737\" y=\"406\">Addr 4 · DCM-8446</text><text class=\"s\" x=\"737\" y=\"428\">22 pts: 8 UI · 4 DI · 4 AO · 6 DO</text><text class=\"s\" x=\"737\" y=\"445\">Own logic for AHU-2</text><text class=\"s\" x=\"737\" y=\"462\">Runs alone if bus drops</text><rect class=\"b2\" x=\"20\" y=\"540\" width=\"920\" height=\"50\"/><text class=\"t\" x=\"32\" y=\"566\">Field devices</text><text class=\"s\" x=\"140\" y=\"566\">Status contacts · contactors with interposing relays · level and pressure transmitters · NTC sensors · actuators</text><rect fill=\"#0C0B09\" x=\"405.0\" y=\"125\" width=\"150\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"139\" text-anchor=\"middle\">BACnet/IP · Ethernet</text><rect fill=\"#0C0B09\" x=\"161.0\" y=\"330\" width=\"168\" height=\"20\"/><text class=\"p\" x=\"245\" y=\"344\" text-anchor=\"middle\">Modbus RTU · 19,200 8E1</text><rect fill=\"#0C0B09\" x=\"637.0\" y=\"330\" width=\"156\" height=\"20\"/><text class=\"p\" x=\"715\" y=\"344\" text-anchor=\"middle\">RS-485 · STP daisy chain</text><rect fill=\"#0C0B09\" x=\"372.0\" y=\"505\" width=\"216\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"519\" text-anchor=\"middle\">Hard-wired DI · DO · 0–10 V · NTC</text><text class=\"p\" x=\"20\" y=\"326\">EOL termination</text><text class=\"p\" x=\"940\" y=\"326\" text-anchor=\"end\">EOL termination</text><text class=\"p\" x=\"20\" y=\"622\">Max 4 Modbus slaves per DCM-8044 (DCM-8446, IO-0800/0008/6020-485). Unique DIP address 1 to 4, same baud and parity on all.</text><text class=\"p\" x=\"20\" y=\"642\">Illustrative plant-room example: 16 + 8 + 8 + 8 + 22 = 62 points on one IP controller.</text></svg>",
+  "caption_vi": "SĐNL: DCM-8044 làm Modbus master trên một bus RS-485, đọc IO-0800-485, IO-0008-485, IO-6020-485 và DCM-8446, đưa 62 điểm lên Niagara 4 qua BACnet/IP.",
+  "caption_en": "Schematic: DCM-8044 as Modbus master on one RS-485 bus, polling IO-0800-485, IO-0008-485, IO-6020-485 and DCM-8446, presenting 62 points to Niagara 4 over BACnet/IP."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Một phòng máy nhỏ thường có 1 AHU, vài quạt hút, cụm bơm và bể nước. Tổng điểm vượt 16 điểm của một DCM-8044, nhưng chưa đủ lớn để đặt thêm một DDC IP thứ hai và kéo thêm cáp mạng, cổng switch, địa chỉ IP.</p><p>Cách hay gặp là cắm từng module IO lên trunk BACnet MS/TP chung rồi để Supervisor đọc từng thiết bị. Trunk dài thêm, mỗi module thêm một thiết bị trong license, và logic khóa liên động giữa các module phải đi vòng qua Supervisor. Mất mạng IP là mất luôn liên động.</p>",
+   "en": "<p>A small plant room usually has 1 AHU, a few exhaust fans, a pump set and water tanks. The point count goes past the 16 points of one DCM-8044, yet the room is too small to justify a second IP DDC with its own cable run, switch port and IP address.</p><p>The common fix is to hang each IO module on a shared BACnet MS/TP trunk and let the Supervisor poll every device. The trunk grows, each module takes a device slot in the licence, and interlocks between modules have to go through the Supervisor. Lose the IP network and the interlocks go with it.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Cho DCM-8044 làm Modbus master trên cổng RS-485 riêng của nó. Theo datasheet hãng, ở vai trò này DCM-8044 đọc tối đa 4 thiết bị thuộc dòng DCM-8446 và IO-0800/0008/6020-485.</p><ul><li><strong>Địa chỉ 1, IO-0800-485:</strong> 8 DI tiếp điểm khô, cách ly 3,7 kV, lấy trạng thái quạt và bơm.</li><li><strong>Địa chỉ 2, IO-0008-485:</strong> 8 DO relay SPST NO, lệnh chạy dừng qua relay trung gian.</li><li><strong>Địa chỉ 3, IO-6020-485:</strong> 6 UI 12-bit và 2 AO cho mức nước, áp suất, tốc độ biến tần.</li><li><strong>Địa chỉ 4, DCM-8446:</strong> 22 điểm, chạy logic riêng cho AHU thứ hai.</li></ul><p>Cộng 16 điểm trên DCM-8044 là 62 điểm, Niagara chỉ thấy một thiết bị BACnet IP.</p>",
+   "en": "<p>Let the DCM-8044 act as Modbus master on its own RS-485 port. Per the vendor datasheet, in this role it polls up to 4 devices from the DCM-8446 and IO-0800/0008/6020-485 range.</p><ul><li><strong>Address 1, IO-0800-485:</strong> 8 dry-contact DI, isolated 3.7 kV, for fan and pump status.</li><li><strong>Address 2, IO-0008-485:</strong> 8 relay DO SPST NO, start/stop through interposing relays.</li><li><strong>Address 3, IO-6020-485:</strong> 6 UI at 12-bit and 2 AO for tank level, pressure and VSD speed.</li><li><strong>Address 4, DCM-8446:</strong> 22 points, running its own logic for the second AHU.</li></ul><p>Add the 16 points on the DCM-8044 and you get 62 points, while Niagara sees one BACnet IP device.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Đặt địa chỉ bằng DIP.</strong> Mỗi slave một địa chỉ từ 1 đến 4, không trùng. Ghi địa chỉ lên nhãn module và vào bản vẽ tủ trước khi cấp nguồn.</li><li><strong>Thống nhất tốc độ và parity.</strong> DCM-8044 chạy Modbus RTU 9,6 đến 115,2 kbps. Nên chốt 19.200 bps, parity chẵn, là mặc định mà Modbus over Serial Line V1.02 yêu cầu, rồi đặt giống nhau cho cả 4 slave.</li><li><strong>Đi dây bus.</strong> Cáp xoắn đôi có chống nhiễu, đấu nối tiếp từ thiết bị này sang thiết bị kia, không rẽ nhánh hình sao. Điện trở đầu cuối đặt ở hai đầu bus theo datasheet, nối đất chống nhiễu một điểm.</li><li><strong>Khai báo master.</strong> Trong trang cấu hình web của DCM-8044, chọn cổng RS-485 ở chế độ Modbus master, khai báo 4 slave theo địa chỉ, rồi map thanh ghi của từng module vào điểm nội bộ theo register map của hãng.</li><li><strong>Viết logic trong APM.</strong> Liên động bơm, quạt chạy ngay trong DCM-8044, không qua Supervisor. Thêm cảnh báo mất liên lạc cho từng slave và trạng thái an toàn cho từng DO khi mất bus.</li><li><strong>Đưa lên Niagara.</strong> Các điểm đã map được xuất ra qua BACnet IP hoặc Modbus TCP. Kiểm tra bằng cách rút từng slave khỏi bus và xem cảnh báo lên đúng điểm.</li></ol>",
+   "en": "<ol><li><strong>Set addresses by DIP switch.</strong> One unique address from 1 to 4 per slave. Write it on the module label and on the panel drawing before power-up.</li><li><strong>Match baud rate and parity.</strong> DCM-8044 runs Modbus RTU at 9.6 to 115.2 kbps. Fix 19,200 bps with even parity, the default required by Modbus over Serial Line V1.02, and set all 4 slaves the same.</li><li><strong>Wire the bus.</strong> Shielded twisted pair, daisy-chained device to device, no star branches. Termination resistors at both bus ends per datasheet, shield grounded at one point.</li><li><strong>Configure the master.</strong> In the DCM-8044 web configuration, set the RS-485 port to Modbus master, declare the 4 slaves by address, then map each module's registers to internal points using the vendor register map.</li><li><strong>Write the logic in APM.</strong> Pump and fan interlocks run inside the DCM-8044, not through the Supervisor. Add a comm-fail alarm per slave and a safe state for every DO on bus loss.</li><li><strong>Publish to Niagara.</strong> Mapped points are exposed over BACnet IP or Modbus TCP. Test by pulling each slave off the bus and checking that the alarm lands on the right point.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Cách này hợp với phòng máy, trạm bơm, villa resort hoặc tòa nhà dưới vài nghìn mét vuông, nơi điểm nằm gọn trong một tủ hoặc vài tủ gần nhau. Một DDC IP gánh cả cụm, liên động chạy tại chỗ, mạng IP chỉ cần một cổng.</p><p>Cần nhiều DO hơn thì đổi cấu hình: DCM-8044 cộng 4 IO-0008-485 cho 36 DO. Cần nhiều DI thì cộng 4 IO-0800-485 cho 32 DI. Khi cụm vượt 4 slave hoặc cần đọc đồng hồ điện, biến tần hãng khác, chuyển sang DCM-8446 + GW-112 với COM2 làm Modbus bridge tới 32 thiết bị.</p>",
+   "en": "<p>This suits plant rooms, pump stations, resort villas and buildings up to a few thousand square metres, where the points sit in one panel or a few panels close together. One IP DDC carries the whole cluster, interlocks run locally, and the IP network needs one port.</p><p>Need more DO, change the mix: DCM-8044 plus 4 IO-0008-485 gives 36 DO. Need more DI, add 4 IO-0800-485 for 32 DI. When the cluster goes past 4 slaves or you need third-party meters and VSDs, move to DCM-8446 + GW-112 with COM2 as a Modbus bridge for up to 32 devices.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Phân bổ điểm: DCM-8044 và 4 slave Modbus",
+  "caption_en": "Point allocation: DCM-8044 and 4 Modbus slaves",
+  "head": [
+   "Thiết bị / Device",
+   "Địa chỉ / Address",
+   "UI",
+   "DI",
+   "AO",
+   "DO",
+   "Tổng / Total"
+  ],
+  "rows": [
+   [
+    "DCM-8044 (master)",
+    "IP",
+    "8",
+    "0",
+    "4",
+    "4",
+    "16"
+   ],
+   [
+    "IO-0800-485",
+    "1",
+    "0",
+    "8",
+    "0",
+    "0",
+    "8"
+   ],
+   [
+    "IO-0008-485",
+    "2",
+    "0",
+    "0",
+    "0",
+    "8",
+    "8"
+   ],
+   [
+    "IO-6020-485",
+    "3",
+    "6",
+    "0",
+    "2",
+    "0",
+    "8"
+   ],
+   [
+    "DCM-8446",
+    "4",
+    "8",
+    "4",
+    "4",
+    "6",
+    "22"
+   ],
+   [
+    "Tổng / Total",
+    "",
+    "22",
+    "12",
+    "10",
+    "18",
+    "62"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Modbus Organization, Modbus over Serial Line Specification and Implementation Guide V1.02",
+   "url": "https://www.modbus.org/docs/Modbus_over_serial_line_V1_02.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, DCM-8044/DCM-8044-D with IO Modules (2024) và Catalog Diamond Controls (2023)"
+  }
+ ],
+ "x_post": "One DCM-8044, 4 Modbus RTU slaves, 62 points, one IP address on Niagara 4.\n\nDIP address 1 to 4, 19,200 bps even parity on all, daisy-chained STP, interlocks in APM, comm-fail alarm per slave.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "62 điểm, 1 địa chỉ IP: DCM-8044 làm Modbus master đọc 4 thiết bị RS-485.\n\nPhòng máy nhỏ thường vượt 16 điểm của một DDC nhưng chưa đáng đặt thêm DDC IP thứ hai. Với Mitsubishi Electric Diamond Controls, mình cấu hình như sau:\n\n1. Đặt DIP địa chỉ 1 đến 4 cho IO-0800-485, IO-0008-485, IO-6020-485 và DCM-8446\n2. Chốt Modbus RTU 19.200 bps, parity chẵn, đặt giống nhau cho cả 4 slave\n3. Cáp xoắn đôi chống nhiễu, đấu nối tiếp, điện trở đầu cuối hai đầu bus\n4. Cổng RS-485 của DCM-8044 ở chế độ Modbus master, map thanh ghi từng module\n5. Liên động bơm, quạt viết trong APM, cảnh báo mất liên lạc từng slave\n6. Đưa toàn bộ điểm lên Niagara 4 qua BACnet IP\n\nLiên động chạy ngay trong DDC, mất mạng IP vẫn giữ. Cần nhiều DO hơn thì DCM-8044 cộng 4 IO-0008-485 cho 36 DO.\n\nBài có SĐNL và bảng phân bổ điểm:\nhttps://elvconsultant.com/blog/bms/2026-12-22-dcm-8044-modbus-master-doc-4-thiet-bi.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #ModbusRTU #Niagara4"
+}

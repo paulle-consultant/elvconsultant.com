@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-22",
+  "slug": "dcm-8044-modbus-master-doc-4-thiet-bi",
+  "title_vi": "DCM-8044 làm Modbus master",
+  "title_en": "DCM-8044 as Modbus master",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-22-dcm-8044-modbus-master-doc-4-thiet-bi.html",
+  "x_post": "One DCM-8044, 4 Modbus RTU slaves, 62 points, one IP address on Niagara 4.\n\nDIP address 1 to 4, 19,200 bps even parity on all, daisy-chained STP, interlocks in APM, comm-fail alarm per slave.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "62 điểm, 1 địa chỉ IP: DCM-8044 làm Modbus master đọc 4 thiết bị RS-485.\n\nPhòng máy nhỏ thường vượt 16 điểm của một DDC nhưng chưa đáng đặt thêm DDC IP thứ hai. Với Mitsubishi Electric Diamond Controls, mình cấu hình như sau:\n\n1. Đặt DIP địa chỉ 1 đến 4 cho IO-0800-485, IO-0008-485, IO-6020-485 và DCM-8446\n2. Chốt Modbus RTU 19.200 bps, parity chẵn, đặt giống nhau cho cả 4 slave\n3. Cáp xoắn đôi chống nhiễu, đấu nối tiếp, điện trở đầu cuối hai đầu bus\n4. Cổng RS-485 của DCM-8044 ở chế độ Modbus master, map thanh ghi từng module\n5. Liên động bơm, quạt viết trong APM, cảnh báo mất liên lạc từng slave\n6. Đưa toàn bộ điểm lên Niagara 4 qua BACnet IP\n\nLiên động chạy ngay trong DDC, mất mạng IP vẫn giữ. Cần nhiều DO hơn thì DCM-8044 cộng 4 IO-0008-485 cho 36 DO.\n\nBài có SĐNL và bảng phân bổ điểm:\nhttps://elvconsultant.com/blog/bms/2026-12-22-dcm-8044-modbus-master-doc-4-thiet-bi.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #ModbusRTU #Niagara4"
+ },
+ {
   "date": "2026-12-21",
   "slug": "bms-truong-hoc-dai-hoc-nhieu-toa-nha",
   "title_vi": "BMS trường đại học nhiều tòa nhà",

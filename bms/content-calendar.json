@@ -381,7 +381,8 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "DCM-8044 làm Modbus master đọc 4 thiết bị: cấu hình từng bước",
-   "status": "planned"
+   "status": "published",
+   "slug": "dcm-8044-modbus-master-doc-4-thiet-bi"
   },
   {
    "date": "2026-12-23",
