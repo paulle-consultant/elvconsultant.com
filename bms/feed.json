@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-23",
+  "slug": "niagara-4-ban-giao-file-chuong-trinh",
+  "title_vi": "Bàn giao file chương trình BMS",
+  "title_en": "Handing over BMS program files",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-23-niagara-4-ban-giao-file-chuong-trinh.html",
+  "x_post": "4 file groups to collect before signing off a Niagara 4 BMS: Supervisor .dist backup, station copy with bog passphrase and licence, APM file per DDC, as-built point list.\n\nFrom N4.15, no passphrase means no users.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "4 nhóm file phải nhận trước khi ký nghiệm thu BMS Niagara 4.\n\nNhiều công trình nhận BMS chỉ có máy tính chạy giao diện và mật khẩu operator. Sửa một lịch chạy cũng phải gọi lại nhà thầu cũ. Với Mitsubishi Electric Diamond Controls trên Niagara 4, mình yêu cầu bàn giao:\n\n1. Supervisor: platform backup .dist gồm đồ họa, history, alarm\n2. Station DCM 9000: station copy, passphrase file bog, file license, NRE ID, phiên bản Workbench\n3. DDC: file APM của từng DCM-8446 và DCM-8044, danh sách địa chỉ, register map\n4. Hoàn công: point schedule, SĐNL, IO list khớp với file thật\n\nTừ Niagara 4.15, mở station không có passphrase là mất toàn bộ user. Backup chỉ restore lên thiết bị cùng NRE ID. Nên thử restore ngay tại công trình rồi mới ký.\n\nBài có SĐNL và checklist so sánh với BMS độc quyền:\nhttps://elvconsultant.com/blog/bms/2026-12-23-niagara-4-ban-giao-file-chuong-trinh.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #Niagara4 #BanGiaoBMS"
+ },
+ {
   "date": "2026-12-22",
   "slug": "dcm-8044-modbus-master-doc-4-thiet-bi",
   "title_vi": "DCM-8044 làm Modbus master",

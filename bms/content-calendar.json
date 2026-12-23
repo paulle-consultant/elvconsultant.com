@@ -389,7 +389,8 @@
    "pillar": "So sánh kỹ thuật & giải pháp",
    "pillar_en": "Technical comparison",
    "topic": "Niagara 4 và BMS độc quyền: bàn giao file chương trình",
-   "status": "planned"
+   "status": "published",
+   "slug": "niagara-4-ban-giao-file-chuong-trinh"
   },
   {
    "date": "2026-12-24",

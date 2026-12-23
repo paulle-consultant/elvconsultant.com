@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-23",
+ "slug": "niagara-4-ban-giao-file-chuong-trinh",
+ "pillar_vi": "So sánh kỹ thuật & giải pháp",
+ "pillar_en": "Technical comparison",
+ "title_vi": "Bàn giao file chương trình BMS",
+ "title_en": "Handing over BMS program files",
+ "lead_vi": "Chủ đầu tư nhận BMS mà không nhận file chương trình thì mỗi lần sửa một lịch chạy đều phải gọi lại nhà thầu cũ. Bài này so sánh việc bàn giao trên Niagara 4 với BMS độc quyền, và liệt kê đủ 4 nhóm file cần nhận trước nghiệm thu.",
+ "lead_en": "An owner who takes over a BMS without its program files has to call the original contractor for every schedule change. This post compares handover on Niagara 4 with a proprietary BMS and lists the 4 file groups to collect before final acceptance.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "Bàn giao BMS",
+  "Workbench",
+  "DCM 9000",
+  "APM"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1783419752280-46a2073ef7dc?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Tủ điện điều khiển mở cửa, dây và aptomat xếp gọn",
+  "credit": "Aleksandr Lyaptsev",
+  "credit_url": "https://unsplash.com/photos/open-electrical-control-panel-with-wires-and-circuit-breakers-6mJzISk_Ib4"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 650\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý hồ sơ bàn giao file chương trình BMS Niagara 4\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style><text class=\"p\" x=\"20\" y=\"20\">ON SITE</text><text class=\"p\" x=\"560\" y=\"20\">HANDOVER PACKAGE</text><path class=\"ln\" d=\"M230 120V180M230 280V340M440 80H560M440 230H560M440 390H560\"/><path class=\"ld\" d=\"M230 440V490M440 515H560\"/><rect class=\"b\" x=\"20\" y=\"30\" width=\"420\" height=\"90\"/><text class=\"t\" x=\"32\" y=\"56\">Niagara 4 Supervisor</text><text class=\"s\" x=\"32\" y=\"78\">Graphics · alarms · histories · users</text><text class=\"s\" x=\"32\" y=\"95\">Workbench opens it, any certified SI</text><rect class=\"b\" x=\"20\" y=\"180\" width=\"420\" height=\"100\"/><text class=\"t\" x=\"32\" y=\"206\">DCM 9000 · Niagara 4.13+</text><text class=\"s\" x=\"32\" y=\"228\">Station config.bog · licence DCM-9025</text><text class=\"s\" x=\"32\" y=\"245\">Bog encrypted by system passphrase</text><text class=\"s\" x=\"32\" y=\"262\">User passwords covered from 4.15</text><rect class=\"b\" x=\"20\" y=\"340\" width=\"420\" height=\"100\"/><text class=\"t\" x=\"32\" y=\"366\">DCM-8446 / DCM-8044</text><text class=\"s\" x=\"32\" y=\"388\">APM program per controller</text><text class=\"s\" x=\"32\" y=\"405\">DIP address · baud · parity</text><text class=\"s\" x=\"32\" y=\"422\">Runs alone if the IP network drops</text><rect class=\"b2\" x=\"20\" y=\"490\" width=\"420\" height=\"50\"/><text class=\"t\" x=\"32\" y=\"516\">Field devices</text><text class=\"s\" x=\"150\" y=\"520\">Sensors · valves · VSD · contactors</text><rect class=\"b\" x=\"560\" y=\"30\" width=\"380\" height=\"90\"/><text class=\"t\" x=\"572\" y=\"56\">Supervisor backup</text><text class=\"s\" x=\"572\" y=\"78\">Platform backup .dist</text><text class=\"s\" x=\"572\" y=\"95\">Graphics, histories, alarm database</text><rect class=\"b\" x=\"560\" y=\"180\" width=\"380\" height=\"100\"/><text class=\"t\" x=\"572\" y=\"206\">Station package</text><text class=\"s\" x=\"572\" y=\"228\">Station copy + bog passphrase</text><text class=\"s\" x=\"572\" y=\"245\">Licence file · NRE / host ID</text><text class=\"s\" x=\"572\" y=\"262\">Niagara and Workbench version</text><rect class=\"b\" x=\"560\" y=\"340\" width=\"380\" height=\"100\"/><text class=\"t\" x=\"572\" y=\"366\">DDC package</text><text class=\"s\" x=\"572\" y=\"388\">APM source for every controller</text><text class=\"s\" x=\"572\" y=\"405\">Address list · Modbus register map</text><text class=\"s\" x=\"572\" y=\"422\">Firmware version per device</text><rect class=\"b2\" x=\"560\" y=\"490\" width=\"380\" height=\"50\"/><text class=\"t\" x=\"572\" y=\"516\">As-built</text><text class=\"s\" x=\"650\" y=\"520\">Point schedule · SĐNL · IO list</text><rect fill=\"#0C0B09\" x=\"162.0\" y=\"141\" width=\"136\" height=\"20\"/><text class=\"p\" x=\"230\" y=\"155\" text-anchor=\"middle\">Fox TLS · BACnet/IP</text><rect fill=\"#0C0B09\" x=\"142.0\" y=\"301\" width=\"176\" height=\"20\"/><text class=\"p\" x=\"230\" y=\"315\" text-anchor=\"middle\">BACnet MS/TP · Modbus RTU</text><rect fill=\"#0C0B09\" x=\"182.0\" y=\"456\" width=\"96\" height=\"20\"/><text class=\"p\" x=\"230\" y=\"470\" text-anchor=\"middle\">Hard-wired IO</text><rect fill=\"#0C0B09\" x=\"472.0\" y=\"70\" width=\"56\" height=\"20\"/><text class=\"p\" x=\"500\" y=\"84\" text-anchor=\"middle\">Backup</text><rect fill=\"#0C0B09\" x=\"455.0\" y=\"220\" width=\"90\" height=\"20\"/><text class=\"p\" x=\"500\" y=\"234\" text-anchor=\"middle\">Station copy</text><rect fill=\"#0C0B09\" x=\"460.0\" y=\"380\" width=\"80\" height=\"20\"/><text class=\"p\" x=\"500\" y=\"394\" text-anchor=\"middle\">APM export</text><rect fill=\"#0C0B09\" x=\"467.0\" y=\"505\" width=\"66\" height=\"20\"/><text class=\"p\" x=\"500\" y=\"519\" text-anchor=\"middle\">Drawings</text><rect class=\"b\" x=\"20\" y=\"565\" width=\"920\" height=\"40\"/><text class=\"t\" x=\"32\" y=\"590\">Owner archive</text><text class=\"s\" x=\"160\" y=\"590\">2 offline copies · restore test on site before final acceptance · admin accounts in owner name</text><text class=\"p\" x=\"20\" y=\"635\">Restore of a platform backup needs a host with the same NRE ID, or re-registration with the original subscription key.</text></svg>",
+  "caption_vi": "SĐNL: 3 tầng của BMS Niagara 4 trên site (Supervisor, DCM 9000, DDC DCM-8446/DCM-8044) và gói file bàn giao tương ứng với từng tầng, cộng bản lưu của chủ đầu tư.",
+  "caption_en": "Schematic: the 3 on-site layers of a Niagara 4 BMS (Supervisor, DCM 9000, DCM-8446/DCM-8044 DDC) and the handover file package for each layer, plus the owner archive."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Biên bản nghiệm thu BMS thường ghi \"đã bàn giao phần mềm\". Thực tế chủ đầu tư nhận một máy tính chạy giao diện, mật khẩu operator, và không có file nguồn của controller.</p><p>Với BMS độc quyền, công cụ lập trình và định dạng file thường chỉ nằm ở đại lý của hãng. Có file mà không có công cụ, hoặc có công cụ mà không có license kỹ sư, thì vẫn không sửa được. Sau 2 đến 3 năm, việc thêm một điểm, đổi setpoint mặc định hay thay một DDC hỏng đều quay về đúng một đơn vị.</p>",
+   "en": "<p>BMS acceptance records often say \"software handed over\". In practice the owner gets a PC running the graphics, an operator password, and no controller source files.</p><p>With a proprietary BMS, the engineering tool and the file format usually stay with the vendor's dealer. Files without the tool, or the tool without an engineering licence, still cannot be edited. Two or three years later, adding a point, changing a default setpoint or replacing a failed DDC all go back to one company.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Diamond Controls của Mitsubishi Electric chạy trên Tridium Niagara Framework. Station mở bằng Workbench, nhà tích hợp có chứng chỉ Niagara nào cũng đọc được. Điều kiện là bàn giao đủ 4 nhóm file, khớp với từng tầng của hệ thống:</p><ul><li><strong>Supervisor:</strong> platform backup dạng .dist, gồm đồ họa, history, cơ sở dữ liệu alarm.</li><li><strong>Station DCM 9000:</strong> station copy, passphrase của file bog, file license (ví dụ DCM-9025 cho 25 thiết bị, 1.250 điểm), phiên bản Niagara và Workbench.</li><li><strong>DDC:</strong> file APM của từng DCM-8446, DCM-8044, danh sách địa chỉ, register map, phiên bản firmware.</li><li><strong>Hồ sơ hoàn công:</strong> point schedule, SĐNL, IO list khớp với file thật.</li></ul>",
+   "en": "<p>Mitsubishi Electric Diamond Controls runs on the Tridium Niagara Framework. A station opens in Workbench, and any Niagara-certified integrator can read it. The condition is a complete handover in 4 file groups, one per system layer:</p><ul><li><strong>Supervisor:</strong> a platform backup (.dist) with graphics, histories and the alarm database.</li><li><strong>DCM 9000 station:</strong> station copy, the bog file passphrase, the licence file (for example DCM-9025 for 25 devices and 1,250 points), Niagara and Workbench versions.</li><li><strong>DDC:</strong> the APM file for every DCM-8446 and DCM-8044, the address list, register map and firmware versions.</li><li><strong>As-built:</strong> point schedule, schematic and IO list that match the real files.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Passphrase quan trọng ngang file.</strong> Từ Niagara 4.15, mật khẩu người dùng trong file bog cũng được mã hóa bằng system passphrase. Mở station không có passphrase thì Workbench xóa toàn bộ user và dữ liệu mã hóa, chỉ giữ lại một super user mới. Passphrase phải nằm trong biên bản bàn giao, niêm phong riêng.</li><li><strong>Backup gắn với phần cứng.</strong> Theo Tridium, platform backup chỉ restore được lên thiết bị có cùng NRE ID. Thay controller khác thì phải đăng ký lại subscription bằng subscription key gốc. Key này cũng phải có trong hồ sơ.</li><li><strong>Tài khoản đứng tên chủ đầu tư.</strong> Admin platform và admin station tạo theo tên đơn vị vận hành, nhà thầu dùng tài khoản riêng có thể khóa sau bảo hành.</li><li><strong>DDC chạy độc lập.</strong> Logic APM nằm trong DCM-8446 (22 điểm) và DCM-8044 (16 điểm). File APM thiếu thì thay một DDC hỏng là phải viết lại logic từ đầu.</li><li><strong>Thử restore trước nghiệm thu.</strong> Lấy bản backup vừa bàn giao, restore lên station thử hoặc Workbench offline, mở được đồ họa và point thì mới ký.</li></ol>",
+   "en": "<ol><li><strong>The passphrase matters as much as the file.</strong> From Niagara 4.15, user passwords in the bog file are also encrypted with the system passphrase. Opening a station without it makes Workbench remove all users and encrypted data, keeping only one new super user. Put the passphrase in the handover record, sealed separately.</li><li><strong>Backups are tied to hardware.</strong> Per Tridium, a platform backup restores only to a host with the same NRE ID. On a different controller the subscription must be re-registered with the original subscription key, so that key belongs in the package too.</li><li><strong>Accounts in the owner's name.</strong> Platform admin and station admin are created for the operator. The contractor uses its own account, which can be disabled after the warranty.</li><li><strong>DDC runs on its own.</strong> APM logic lives in the DCM-8446 (22 points) and DCM-8044 (16 points). Without the APM files, replacing a failed DDC means rewriting the logic from scratch.</li><li><strong>Test a restore before acceptance.</strong> Take the delivered backup, restore it to a test station or open it in offline Workbench. Sign only when graphics and points come up.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Nên đưa 4 nhóm file này vào tiêu chí kỹ thuật ngay từ hồ sơ mời thầu, không đợi đến lúc nghiệm thu. Áp dụng cho khách sạn, bệnh viện, văn phòng cho thuê, nơi đơn vị vận hành thay đổi trong vòng đời tòa nhà.</p><p>Với BMS độc quyền, vẫn có thể yêu cầu tương tự: file nguồn, công cụ lập trình kèm license kỹ sư, và tài liệu giao thức mở BACnet hoặc Modbus cho từng controller. Khác biệt nằm ở số đơn vị có thể đọc file đó sau khi nhận. Với Niagara 4, đó là mọi nhà tích hợp có chứng chỉ Niagara.</p>",
+   "en": "<p>Put these 4 file groups into the technical criteria at tender stage, not at acceptance. It applies to hotels, hospitals and leased offices, where the operator changes over the building's life.</p><p>For a proprietary BMS you can ask for the same: source files, the engineering tool with an engineer licence, and open BACnet or Modbus documentation for each controller. The difference is how many companies can read those files afterwards. With Niagara 4, that is any Niagara-certified integrator.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Checklist bàn giao: Niagara 4 (Diamond Controls) và BMS độc quyền",
+  "caption_en": "Handover checklist: Niagara 4 (Diamond Controls) and a proprietary BMS",
+  "head": [
+   "Hạng mục / Item",
+   "Niagara 4 · Diamond Controls",
+   "BMS độc quyền / Proprietary"
+  ],
+  "rows": [
+   [
+    "Công cụ / Engineering tool",
+    "Workbench, chuẩn chung / common tool",
+    "Công cụ riêng của hãng / vendor tool"
+   ],
+   [
+    "File station / Station file",
+    "config.bog + passphrase",
+    "Định dạng riêng / vendor format"
+   ],
+   [
+    "Backup Supervisor",
+    "Platform backup .dist",
+    "Theo hãng / per vendor"
+   ],
+   [
+    "Logic DDC / DDC logic",
+    "File APM từng controller / APM per controller",
+    "File nguồn riêng / vendor source"
+   ],
+   [
+    "Driver bên thứ ba / 3rd-party drivers",
+    "Có sẵn trong DCM-9005 đến DCM-9200",
+    "Thường cần gateway / often a gateway"
+   ],
+   [
+    "Ai mở được / Who can open it",
+    "Mọi SI có chứng chỉ Niagara",
+    "Đại lý hãng / vendor dealer"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Tridium, TridiumTalk: Backing up Niagara (platform backup, restore and NRE ID)",
+   "url": "https://www.tridium.com/content/dam/tridium/en/documents/events/tri-tridiumtalk-backing-up-niagara-container-en.pdf"
+  },
+  {
+   "title": "Schneider Electric Community, Niagara 4.15 station bog file encryption changes",
+   "url": "https://community.se.com/t5/Building-Automation-Knowledge/Niagara-4-15-Station-Bog-File-Encryption-Changes/ta-p/504977"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Catalog Diamond Controls (2023) và DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "4 file groups to collect before signing off a Niagara 4 BMS: Supervisor .dist backup, station copy with bog passphrase and licence, APM file per DDC, as-built point list.\n\nFrom N4.15, no passphrase means no users.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "4 nhóm file phải nhận trước khi ký nghiệm thu BMS Niagara 4.\n\nNhiều công trình nhận BMS chỉ có máy tính chạy giao diện và mật khẩu operator. Sửa một lịch chạy cũng phải gọi lại nhà thầu cũ. Với Mitsubishi Electric Diamond Controls trên Niagara 4, mình yêu cầu bàn giao:\n\n1. Supervisor: platform backup .dist gồm đồ họa, history, alarm\n2. Station DCM 9000: station copy, passphrase file bog, file license, NRE ID, phiên bản Workbench\n3. DDC: file APM của từng DCM-8446 và DCM-8044, danh sách địa chỉ, register map\n4. Hoàn công: point schedule, SĐNL, IO list khớp với file thật\n\nTừ Niagara 4.15, mở station không có passphrase là mất toàn bộ user. Backup chỉ restore lên thiết bị cùng NRE ID. Nên thử restore ngay tại công trình rồi mới ký.\n\nBài có SĐNL và checklist so sánh với BMS độc quyền:\nhttps://elvconsultant.com/blog/bms/2026-12-23-niagara-4-ban-giao-file-chuong-trinh.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #Niagara4 #BanGiaoBMS"
+}
