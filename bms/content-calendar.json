@@ -397,7 +397,8 @@
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "Lịch vận hành và tối ưu khởi động sớm (optimum start)",
-   "status": "planned"
+   "status": "published",
+   "slug": "lich-van-hanh-optimum-start-bms"
   },
   {
    "date": "2026-12-25",

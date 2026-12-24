@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-24",
+  "slug": "lich-van-hanh-optimum-start-bms",
+  "title_vi": "Lịch vận hành và optimum start",
+  "title_en": "Schedules and optimum start",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-24-lich-van-hanh-optimum-start-bms.html",
+  "x_post": "A fixed 06:00 AHU start for an 08:00 office runs 2 hours every day. Optimum start computes it daily from zone temp, setpoint and a learned rate, capped at 120 min.\n\nOn Diamond Controls it runs in the DCM 9000.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "AHU bật 06:00 cho văn phòng mở cửa 08:00 là chạy 2 tiếng mỗi sáng, kể cả những ngày chỉ cần 20 phút.\n\nOptimum start tách 2 việc: vận hành chỉ nhập giờ có người, BMS tự tính giờ bật máy mỗi ngày theo nhiệt độ phòng, setpoint và nhiệt độ ngoài trời. ASHRAE 90.1 mục 6.4.3.3.3 cũng yêu cầu chức năng này cho hệ có DDC.\n\nTrên Mitsubishi Electric Diamond Controls, mình bố trí:\n1. Lịch tuần và lịch lễ trên Niagara 4 Supervisor\n2. Logic optimum start chạy trong DCM 9000, học tốc độ hạ nhiệt từng zone, giới hạn 120 phút\n3. DCM-8044 cho AHU, DCM-8446 cho nhóm FCU, mỗi DDC giữ lịch dự phòng bằng RTC pin khi mất mạng\n\nVí dụ zone 29 °C, setpoint 24 °C, tốc độ 0,1 °C/phút: AHU bật 07:10 thay vì 06:00.\n\nBài có SĐNL và bảng so sánh lịch cố định với optimum start:\nhttps://elvconsultant.com/blog/bms/2026-12-24-lich-van-hanh-optimum-start-bms.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #Niagara4 #OptimumStart"
+ },
+ {
   "date": "2026-12-23",
   "slug": "niagara-4-ban-giao-file-chuong-trinh",
   "title_vi": "Bàn giao file chương trình BMS",
