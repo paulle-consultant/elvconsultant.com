@@ -405,7 +405,8 @@
    "pillar": "Tích hợp hệ thống",
    "pillar_en": "System integration",
    "topic": "Tích hợp tủ MSB và máy cắt qua Modbus vào Niagara",
-   "status": "planned"
+   "status": "published",
+   "slug": "tich-hop-tu-msb-may-cat-modbus-niagara"
   },
   {
    "date": "2026-12-26",

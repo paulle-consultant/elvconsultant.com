@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-25",
+  "slug": "tich-hop-tu-msb-may-cat-modbus-niagara",
+  "title_vi": "Tích hợp tủ MSB qua Modbus",
+  "title_en": "Bringing the MSB into Niagara",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-25-tich-hop-tu-msb-may-cat-modbus-niagara.html",
+  "x_post": "An MSB with 3 ACB trip units and 18 feeder meters is 21 Modbus devices. Fix addresses, baud and word order before the board ships, keep breaker points read-only.\n\nOn Diamond Controls the DCM 9000 reads it on 2 RS-485 trunks.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Tủ MSB có 3 trip unit ACB và 18 đồng hồ MCCB là 21 thiết bị Modbus, khoảng 630 điểm cần đưa lên BMS.\n\nLỗi hay gặp khi chạy thử: trùng địa chỉ làm treo cả trục RS-485, giá trị sai hệ số 10 vì lệch word order, và lệnh đóng cắt máy cắt đặt trên màn hình BMS không có khoá liên động.\n\nTrên Mitsubishi Electric Diamond Controls, mình bố trí:\n1. DCM 9000 làm Modbus master, RS-485 cổng 1 cho ACB, cổng 2 cho đồng hồ MCCB, 120 Ω ở 2 đầu trục\n2. Ethernet cổng 2 đọc gateway Modbus TCP của ATS và tụ bù, tách khỏi LAN văn phòng\n3. Trạng thái và trip đọc 5 s, kWh đọc 60 s, mọi điểm máy cắt để read-only\n\nBảng địa chỉ, baud và thanh ghi phải chốt trong hồ sơ thầu trước khi tủ rời xưởng.\n\nBài có SĐNL và point list mẫu cho ACB và lộ MCCB:\nhttps://elvconsultant.com/blog/bms/2026-12-25-tich-hop-tu-msb-may-cat-modbus-niagara.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #Niagara4 #Modbus"
+ },
+ {
   "date": "2026-12-24",
   "slug": "lich-van-hanh-optimum-start-bms",
   "title_vi": "Lịch vận hành và optimum start",
