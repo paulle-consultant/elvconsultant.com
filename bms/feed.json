@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-26",
+  "slug": "point-schedule-thong-gio-tang-ham-cam-bien-co",
+  "title_vi": "Thông gió tầng hầm theo cảm biến CO",
+  "title_en": "Basement ventilation on CO sensors",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-26-point-schedule-thong-gio-tang-ham-cam-bien-co.html",
+  "x_post": "A 6,000 m² basement, 4 zones, 16 CO sensors, 8 fans on VFDs: 2 DCM-8044 controllers cover it, 58 of 64 points used.\n\nPI on the highest CO per zone at 25 ppm, sensor fault means 100% fan, fire panel always wins.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Tầng hầm 6.000 m², 4 zone, 16 cảm biến CO và 8 quạt biến tần: 2 bộ DDC DCM-8044 là đủ, dùng 58 trên 64 điểm.\n\nLỗi hay gặp ở hầm xe: quạt chạy 100% cả ngày theo công tắc hẹn giờ, hoặc tắt để tiết kiệm rồi giờ cao điểm không ai bật, CO tăng mà không có cảnh báo.\n\nTrên Mitsubishi Electric Diamond Controls, mình bố trí:\n1. Mỗi DCM-8044 phụ trách 2 zone, 8 cảm biến CO 4–20 mA, 4 lệnh chạy và 4 ngõ ra tốc độ 0–10 V\n2. Vòng PI theo giá trị CO cao nhất mỗi zone, setpoint 25 ppm, quạt cấp chạy thấp hơn quạt hút để hầm luôn âm áp\n3. Cảm biến lỗi thì zone đó chạy 100% và báo động, quạt kiêm hút khói luôn ưu tiên tủ báo cháy qua dây cứng\n\nMật độ cảm biến và setpoint nên chốt trong spec trước khi đấu thầu.\n\nBài có SĐNL và point schedule mẫu cho 1 zone:\nhttps://elvconsultant.com/blog/bms/2026-12-26-point-schedule-thong-gio-tang-ham-cam-bien-co.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #Niagara4 #ThongGioTangHam"
+ },
+ {
   "date": "2026-12-25",
   "slug": "tich-hop-tu-msb-may-cat-modbus-niagara",
   "title_vi": "Tích hợp tủ MSB qua Modbus",

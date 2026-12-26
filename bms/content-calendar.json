@@ -413,7 +413,8 @@
    "pillar": "Bài toán thực tế",
    "pillar_en": "Worked example",
    "topic": "Point schedule thông gió tầng hầm theo cảm biến CO",
-   "status": "planned"
+   "status": "published",
+   "slug": "point-schedule-thong-gio-tang-ham-cam-bien-co"
   },
   {
    "date": "2026-12-27",
