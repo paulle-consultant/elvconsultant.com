@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-27",
+  "slug": "bms-mat-mang-ddc-chay-the-nao",
+  "title_vi": "BMS mất mạng, DDC chạy thế nào?",
+  "title_en": "When the BMS network drops",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-27-bms-mat-mang-ddc-chay-the-nao.html",
+  "x_post": "BMS network down: 3 break points, 3 answers.\n\nIP to Supervisor lost: DCM 9000 keeps schedules, alarms, trends.\nRS-485 trunk cut: DCM-8446 runs its own program and clock.\n24 VAC lost: relays open, spring-return valves go safe.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "BMS mất mạng thì DDC chạy thế nào? Có 3 điểm đứt, mỗi điểm một câu trả lời khác nhau.\n\nA. Mất mạng IP lên Supervisor: mỗi DCM 9000 là một station Niagara 4 độc lập, lịch vận hành, alarm, trend vẫn chạy và lưu trên micro-SD 8 GB của controller.\n\nB. Đứt trunk RS-485: DCM-8446 (22 điểm) và DCM-8044-D (16 điểm) chạy chương trình riêng, có timer và RTC. Chỉ mất các điểm chia sẻ qua mạng, nên mỗi điểm này phải có timeout và giá trị mặc định.\n\nC. Tủ DDC mất nguồn 24 VAC: relay SPST NO mở, van và damper hồi lò xo về vị trí an toàn, vận hành tay bằng công tắc HAND/OFF/AUTO.\n\nĐiểm hay bị bỏ sót: IO-R-16, IO-R-34 không có logic riêng, mất DCM 9000 là các điểm này đứng. Đừng chia IO của một AHU qua 2 controller.\n\nBài có SĐNL BMS Mitsubishi Electric Diamond Controls với 3 điểm A, B, C và bảng trạng thái khi mất kết nối:\nhttps://elvconsultant.com/blog/bms/2026-12-27-bms-mat-mang-ddc-chay-the-nao.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DDC #DiamondControls"
+ },
+ {
   "date": "2026-12-26",
   "slug": "point-schedule-thong-gio-tang-ham-cam-bien-co",
   "title_vi": "Thông gió tầng hầm theo cảm biến CO",

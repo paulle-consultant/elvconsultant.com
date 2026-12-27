@@ -421,7 +421,8 @@
    "pillar": "Hỏi đáp & tổng hợp",
    "pillar_en": "Q&A and recap",
    "topic": "Hỏi đáp: BMS mất mạng thì DDC chạy thế nào?",
-   "status": "planned"
+   "status": "published",
+   "slug": "bms-mat-mang-ddc-chay-the-nao"
   },
   {
    "date": "2026-12-28",

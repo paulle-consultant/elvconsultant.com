@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-27",
+ "slug": "bms-mat-mang-ddc-chay-the-nao",
+ "pillar_vi": "Hỏi đáp & tổng hợp",
+ "pillar_en": "Q&A and recap",
+ "title_vi": "BMS mất mạng, DDC chạy thế nào?",
+ "title_en": "When the BMS network drops",
+ "lead_vi": "Mất mạng BMS không có nghĩa là tòa nhà mất điều khiển, nếu logic nằm đúng chỗ. Bài này đi qua 3 điểm đứt A, B, C trên kiến trúc Diamond Controls và phần nào còn chạy ở mỗi điểm.",
+ "lead_en": "Losing the BMS network does not mean losing control of the building, as long as the logic sits in the right place. This post walks through 3 break points, A, B and C, on a Diamond Controls architecture and what keeps running at each.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "DDC",
+  "DCM-8446",
+  "Fail-safe",
+  "BACnet MS/TP"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1680992046626-418f7e910589?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Tủ rack thiết bị mạng trong phòng tối",
+  "credit": "Tyler",
+  "credit_url": "https://unsplash.com/photos/a-rack-of-electronic-equipment-in-a-dark-room-OnI_TNcIv9U"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 690\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý BMS Diamond Controls và 3 điểm mất kết nối A, B, C\" font-family=\"'Maison Sans',system-ui,sans-serif\">\n<style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style>\n<path class=\"ln\" d=\"M480 100V140M240 140H720M240 140V180M720 140V180\"/>\n<path class=\"ln\" d=\"M122 280V350M357 280V350M720 280V315M602 315H837M602 315V350M837 315V350\"/>\n<path class=\"ld\" d=\"M122 460V530M357 460V530M602 460V530M837 460V530\"/>\n<rect class=\"b\" x=\"20\" y=\"30\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"34\" y=\"57\">Niagara 4 Supervisor</text><text class=\"s\" x=\"34\" y=\"79\">Graphics · alarm console · history archive · energy reports</text><text class=\"p\" x=\"928\" y=\"57\" text-anchor=\"end\">Level 1</text>\n<rect class=\"b\" x=\"20\" y=\"180\" width=\"440\" height=\"100\"/><text class=\"t\" x=\"34\" y=\"207\">DCM 9000 · plant room</text><text class=\"s\" x=\"34\" y=\"229\">Niagara 4.13+ station with its own logic</text><text class=\"s\" x=\"34\" y=\"246\">Schedules · alarms · trends kept on micro-SD 8 GB</text><text class=\"p\" x=\"448\" y=\"207\" text-anchor=\"end\">Level 2</text>\n<rect class=\"b\" x=\"500\" y=\"180\" width=\"440\" height=\"100\"/><text class=\"t\" x=\"514\" y=\"207\">DCM 9000 · tower floors</text><text class=\"s\" x=\"514\" y=\"229\">2 isolated RS-485 · 2 × Gigabit Ethernet</text><text class=\"s\" x=\"514\" y=\"246\">Batteryless RTC</text><text class=\"p\" x=\"928\" y=\"207\" text-anchor=\"end\">Level 2</text>\n<rect class=\"b\" x=\"20\" y=\"350\" width=\"205\" height=\"110\"/><text class=\"t\" x=\"34\" y=\"377\">IO-R-34</text><text class=\"s\" x=\"34\" y=\"399\">16 UI · 10 DO · 8 AO</text><text class=\"s\" x=\"34\" y=\"416\">No logic of its own</text><text class=\"s\" x=\"34\" y=\"433\">Chiller plant IO</text>\n<rect class=\"b\" x=\"255\" y=\"350\" width=\"205\" height=\"110\"/><text class=\"t\" x=\"269\" y=\"377\">DCM-8044-D</text><text class=\"s\" x=\"269\" y=\"399\">8 UI · 4 DO · 4 AO</text><text class=\"s\" x=\"269\" y=\"416\">Own program, LCD</text><text class=\"s\" x=\"269\" y=\"433\">AHU sequence</text>\n<rect class=\"b\" x=\"500\" y=\"350\" width=\"205\" height=\"110\"/><text class=\"t\" x=\"514\" y=\"377\">DCM-8446 · pump</text><text class=\"s\" x=\"514\" y=\"399\">8 UI · 4 DI · 4 AO · 6 DO</text><text class=\"s\" x=\"514\" y=\"416\">Own program + timer</text><text class=\"s\" x=\"514\" y=\"433\">RTC, CR1220 battery</text>\n<rect class=\"b\" x=\"735\" y=\"350\" width=\"205\" height=\"110\"/><text class=\"t\" x=\"749\" y=\"377\">DCM-8446 · fan</text><text class=\"s\" x=\"749\" y=\"399\">8 UI · 4 DI · 4 AO · 6 DO</text><text class=\"s\" x=\"749\" y=\"416\">Own program + alarms</text><text class=\"s\" x=\"749\" y=\"433\">24 VAC panel supply</text>\n<rect class=\"b2\" x=\"20\" y=\"530\" width=\"920\" height=\"60\"/><text class=\"t\" x=\"34\" y=\"557\">Field devices</text><text class=\"s\" x=\"34\" y=\"579\">Sensors · spring-return valves and dampers · VSD · HAND/OFF/AUTO switches on the panel door</text>\n<rect fill=\"#0C0B09\" x=\"405.0\" y=\"130\" width=\"150\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"144\" text-anchor=\"middle\">BACnet/IP · Fox TLS</text>\n<rect fill=\"#0C0B09\" x=\"77.0\" y=\"305\" width=\"90\" height=\"20\"/><text class=\"p\" x=\"122\" y=\"319\" text-anchor=\"middle\">Local IO bus</text>\n<rect fill=\"#0C0B09\" x=\"319.0\" y=\"305\" width=\"76\" height=\"20\"/><text class=\"p\" x=\"357\" y=\"319\" text-anchor=\"middle\">BACnet/IP</text>\n<rect fill=\"#0C0B09\" x=\"612.0\" y=\"305\" width=\"96\" height=\"20\"/><text class=\"p\" x=\"660\" y=\"319\" text-anchor=\"middle\">BACnet MS/TP</text>\n<rect fill=\"#0C0B09\" x=\"428.0\" y=\"485\" width=\"104\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"499\" text-anchor=\"middle\">Hard-wired I/O</text>\n<rect fill=\"#0C0B09\" stroke=\"#C9A96A\" stroke-width=\"1\" x=\"229\" y=\"149\" width=\"22\" height=\"22\"/><text class=\"p\" x=\"240\" y=\"164\" text-anchor=\"middle\" font-weight=\"500\">A</text>\n<rect fill=\"#0C0B09\" stroke=\"#C9A96A\" stroke-width=\"1\" x=\"826\" y=\"321\" width=\"22\" height=\"22\"/><text class=\"p\" x=\"837\" y=\"336\" text-anchor=\"middle\" font-weight=\"500\">B</text>\n<rect fill=\"#0C0B09\" stroke=\"#C9A96A\" stroke-width=\"1\" x=\"907\" y=\"361\" width=\"22\" height=\"22\"/><text class=\"p\" x=\"918\" y=\"376\" text-anchor=\"middle\" font-weight=\"500\">C</text>\n<text class=\"p\" x=\"20\" y=\"626\">A  IP link to Supervisor lost: DCM 9000 keeps running schedules, alarms and trends locally</text>\n<text class=\"p\" x=\"20\" y=\"648\">B  MS/TP trunk cut: DCM-8446 runs its own program and clock; shared points fall back to defaults</text>\n<text class=\"p\" x=\"20\" y=\"670\">C  24 VAC lost at the panel: relay DO opens (SPST NO), field devices go to their spring-return position</text>\n</svg>",
+  "caption_vi": "SĐNL: BMS Diamond Controls 3 cấp với 3 điểm mất kết nối. A: mất mạng IP lên Supervisor. B: đứt trunk RS-485. C: tủ DDC mất nguồn 24 VAC.",
+  "caption_en": "Schematic: 3-level Diamond Controls BMS with 3 break points. A: IP link to the Supervisor lost. B: RS-485 trunk cut. C: DDC panel loses 24 VAC."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Câu chủ đầu tư hay hỏi nhất khi duyệt thiết kế BMS: \"Server hỏng hoặc switch tầng chết thì chiller, AHU, bơm có dừng không?\". Câu trả lời đúng là: tùy logic điều khiển đang nằm ở đâu.</p><p>Nếu chuỗi điều khiển chạy trên Supervisor rồi ghi lệnh xuống từng thiết bị qua mạng, mất mạng là mất điều khiển. Nếu mỗi DDC giữ chương trình của thiết bị nó trực tiếp đấu IO, mất mạng chỉ làm mất phần giám sát tập trung. Hồ sơ thiết kế phải ghi rõ cách nào, và ghi luôn hệ thống phản ứng ra sao ở từng điểm đứt.</p>",
+   "en": "<p>The question owners ask most when reviewing a BMS design: \"If the server fails or a floor switch dies, do the chillers, AHUs and pumps stop?\" The honest answer: it depends on where the control logic lives.</p><p>If sequences run on the Supervisor and write commands down to each device over the network, losing the network means losing control. If each DDC holds the program for the plant it is wired to, losing the network only costs central monitoring. The design documents must state which approach is used, and how the system behaves at each break point.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Trong kiến trúc Mitsubishi Electric Diamond Controls, logic được đặt ở cấp thấp nhất có đủ IO:</p><ul><li><strong>Điểm A, mất mạng IP lên Supervisor.</strong> Mỗi DCM 9000 là một station Niagara 4 độc lập. Lịch vận hành, alarm và trend vẫn chạy và lưu trên chính controller (micro-SD 8 GB). Mất màn hình đồ họa trung tâm, không mất điều khiển.</li><li><strong>Điểm B, đứt trunk RS-485.</strong> DCM-8446 (22 điểm) và DCM-8044-D (16 điểm) là DDC lập trình được, có timer, alarm handler và RTC riêng. Chương trình AHU, bơm, quạt tiếp tục chạy. Chỉ các điểm chia sẻ qua mạng (nhiệt độ ngoài trời, lệnh từ lịch trung tâm) là mất.</li><li><strong>Điểm C, tủ DDC mất nguồn 24 VAC.</strong> DO là relay SPST NO nên tiếp điểm mở. Thiết bị trường về vị trí an toàn do cơ khí quyết định: van, damper hồi lò xo, quạt và bơm dừng hoặc chuyển tay bằng công tắc HAND/OFF/AUTO.</li></ul>",
+   "en": "<p>In the Mitsubishi Electric Diamond Controls architecture, logic sits at the lowest level that has the IO:</p><ul><li><strong>Point A, IP link to the Supervisor lost.</strong> Each DCM 9000 is a standalone Niagara 4 station. Schedules, alarms and trends keep running and are stored on the controller itself (8 GB micro-SD). Central graphics go dark, control does not.</li><li><strong>Point B, RS-485 trunk cut.</strong> The DCM-8446 (22 points) and DCM-8044-D (16 points) are programmable DDCs with their own timer, alarm handler and real-time clock. AHU, pump and fan programs keep running. Only points shared over the network (outdoor temperature, commands from a central schedule) are lost.</li><li><strong>Point C, DDC panel loses 24 VAC.</strong> The DOs are SPST NO relays, so the contacts open. Field devices go to the safe position set by the mechanics: spring-return valves and dampers, fans and pumps stop or run in hand via the HAND/OFF/AUTO switch.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ul><li><strong>Không chia IO của một thiết bị qua 2 controller.</strong> Nếu cảm biến nhiệt nước cấp AHU ở DDC này mà van nước lạnh ở DDC kia, vòng PID phụ thuộc mạng. Gom IO của một AHU vào một DCM-8044-D, hoặc DCM-8446 cộng IO-6020-485.</li><li><strong>IO-R-34 không có logic riêng.</strong> Module IO-R-16 và IO-R-34 là IO cục bộ của DCM 9000. Mất DCM 9000 thì các điểm này đứng. Với chiller plant, cân nhắc thêm DDC riêng cho bơm và tháp, hoặc giữ chế độ tay trên tủ.</li><li><strong>Điểm chia sẻ phải có giá trị mặc định.</strong> Mỗi điểm nhận qua mạng (OAT, lệnh occupied) cần timeout và giá trị dự phòng ghi trong chương trình DDC, ví dụ giữ chế độ occupied khi mất lịch trung tâm trong giờ làm việc.</li><li><strong>Đồng hồ giữ lịch.</strong> DCM-8446 có RTC dùng pin CR1220, DCM 9000 có RTC không pin. Lịch cục bộ trong DDC vẫn đúng giờ khi mất kết nối.</li><li><strong>Giám sát chính đường mạng.</strong> Đặt alarm offline cho từng thiết bị trên Niagara, và một điểm heartbeat giữa DCM 9000 với DDC. Trunk MS/TP qua GW-112 làm BACnet router tối đa 32 thiết bị, nên chia trunk theo khu để một điểm đứt không kéo cả tầng.</li></ul>",
+   "en": "<ul><li><strong>Do not split one plant's IO across 2 controllers.</strong> If the AHU supply-water sensor is on one DDC and the chilled-water valve on another, the PID loop depends on the network. Keep an AHU's IO in one DCM-8044-D, or a DCM-8446 plus IO-6020-485.</li><li><strong>The IO-R-34 has no logic of its own.</strong> IO-R-16 and IO-R-34 modules are local IO of the DCM 9000. If the DCM 9000 stops, those points stop. For a chiller plant, consider a separate DDC for pumps and towers, or keep a hand mode on the panel.</li><li><strong>Shared points need defaults.</strong> Every point received over the network (OAT, occupied command) needs a timeout and a fallback value in the DDC program, for example stay occupied during office hours if the central schedule is lost.</li><li><strong>The clock keeps the schedule.</strong> The DCM-8446 has an RTC on a CR1220 battery; the DCM 9000 has a batteryless RTC. Local schedules in the DDC keep correct time while disconnected.</li><li><strong>Monitor the network itself.</strong> Set an offline alarm per device in Niagara and a heartbeat point between the DCM 9000 and its DDCs. An MS/TP trunk behind a GW-112 BACnet router takes up to 32 devices, so split trunks by zone so one break does not take out a whole floor.</li></ul>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Nguyên tắc này áp dụng cho mọi công trình, nhưng quan trọng nhất ở bệnh viện, nhà máy và trung tâm dữ liệu, nơi bơm, AHU phòng sạch hoặc quạt chênh áp không được dừng vì một switch. Trong thuyết minh BMS, thêm một mục \"Vận hành khi mất kết nối\" với 3 dòng tương ứng A, B, C, và một bảng ghi trạng thái an toàn của từng DO, AO.</p><p>Lúc nghiệm thu, thử thật: rút cáp uplink của DCM 9000, tháo một đầu trunk MS/TP, cắt nguồn một tủ DDC, rồi ghi lại thiết bị nào còn chạy. Biên bản này đáng giá hơn mọi lời cam kết trong hồ sơ.</p>",
+   "en": "<p>The rule applies to every building, but matters most in hospitals, factories and data centres, where pumps, cleanroom AHUs or pressurisation fans must not stop because of one switch. In the BMS narrative, add an \"Operation on loss of communication\" item with 3 lines for A, B and C, plus a table of the safe state of every DO and AO.</p><p>At commissioning, test it for real: pull the DCM 9000 uplink, open one end of an MS/TP trunk, cut power to one DDC panel, and record what keeps running. That test sheet is worth more than any promise in the bid.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Mất kết nối ở đâu, còn chạy gì",
+  "caption_en": "Where the link breaks, what keeps running",
+  "head": [
+   "Điểm / Point",
+   "Sự cố / Fault",
+   "Còn chạy / Still running",
+   "Mất / Lost"
+  ],
+  "rows": [
+   [
+    "A",
+    "Mất IP lên Supervisor / IP to Supervisor lost",
+    "DCM 9000: lịch, alarm, trend cục bộ",
+    "Đồ họa, báo cáo trung tâm / Central graphics, reports"
+   ],
+   [
+    "B",
+    "Đứt trunk RS-485 / RS-485 trunk cut",
+    "DCM-8446, DCM-8044-D: chương trình riêng, RTC",
+    "Điểm chia sẻ, lệnh từ lịch trung tâm / Shared points"
+   ],
+   [
+    "C",
+    "Tủ DDC mất 24 VAC / Panel loses 24 VAC",
+    "Van, damper hồi lò xo, HAND/OFF/AUTO",
+    "Mọi IO của tủ, DO mở (SPST NO) / All panel IO"
+   ],
+   [
+    "A+B",
+    "Mất DCM 9000 / DCM 9000 down",
+    "DDC trên trunk vẫn chạy",
+    "IO-R-16/IO-R-34 cục bộ / Local IO modules"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Tridium, Niagara 4 Hardening Guide (2023)",
+   "url": "https://www.tridium.com/content/dam/tridium/en/documents/document-lists/Niagara4-Hardening-Guide-2023.pdf"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Catalog Diamond Controls (2023) và DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "BMS network down: 3 break points, 3 answers.\n\nIP to Supervisor lost: DCM 9000 keeps schedules, alarms, trends.\nRS-485 trunk cut: DCM-8446 runs its own program and clock.\n24 VAC lost: relays open, spring-return valves go safe.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "BMS mất mạng thì DDC chạy thế nào? Có 3 điểm đứt, mỗi điểm một câu trả lời khác nhau.\n\nA. Mất mạng IP lên Supervisor: mỗi DCM 9000 là một station Niagara 4 độc lập, lịch vận hành, alarm, trend vẫn chạy và lưu trên micro-SD 8 GB của controller.\n\nB. Đứt trunk RS-485: DCM-8446 (22 điểm) và DCM-8044-D (16 điểm) chạy chương trình riêng, có timer và RTC. Chỉ mất các điểm chia sẻ qua mạng, nên mỗi điểm này phải có timeout và giá trị mặc định.\n\nC. Tủ DDC mất nguồn 24 VAC: relay SPST NO mở, van và damper hồi lò xo về vị trí an toàn, vận hành tay bằng công tắc HAND/OFF/AUTO.\n\nĐiểm hay bị bỏ sót: IO-R-16, IO-R-34 không có logic riêng, mất DCM 9000 là các điểm này đứng. Đừng chia IO của một AHU qua 2 controller.\n\nBài có SĐNL BMS Mitsubishi Electric Diamond Controls với 3 điểm A, B, C và bảng trạng thái khi mất kết nối:\nhttps://elvconsultant.com/blog/bms/2026-12-27-bms-mat-mang-ddc-chay-the-nao.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #Niagara4 #DDC #DiamondControls"
+}
