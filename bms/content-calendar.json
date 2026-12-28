@@ -429,7 +429,8 @@
    "pillar": "Giải pháp theo phân khúc",
    "pillar_en": "Solutions by segment",
    "topic": "BMS nhà máy điện tử: phòng sạch và chênh áp",
-   "status": "planned"
+   "status": "published",
+   "slug": "bms-nha-may-dien-tu-phong-sach-chenh-ap"
   },
   {
    "date": "2026-12-29",

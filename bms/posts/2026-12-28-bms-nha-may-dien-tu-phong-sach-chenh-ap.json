@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-28",
+ "slug": "bms-nha-may-dien-tu-phong-sach-chenh-ap",
+ "pillar_vi": "Giải pháp theo phân khúc",
+ "pillar_en": "Solutions by segment",
+ "title_vi": "BMS nhà máy điện tử: phòng sạch",
+ "title_en": "Electronics factory BMS: cleanroom pressure",
+ "lead_vi": "Xưởng SMT ISO 7 chỉ đạt chuẩn khi chênh áp, nhiệt độ và độ ẩm cùng giữ được 24/7. Bài này trình bày cách chia MAU, chênh áp từng phòng và FFU cho 3 bộ điều khiển trên Mitsubishi Electric Diamond Controls.",
+ "lead_en": "An ISO 7 SMT hall only stays in class when pressure, temperature and humidity all hold 24/7. This post shows how to split the MAU, room pressure and FFUs across 3 controller groups on Mitsubishi Electric Diamond Controls.",
+ "tags": [
+  "Mitsubishi Electric",
+  "Diamond Controls",
+  "Niagara 4",
+  "Phòng sạch",
+  "Chênh áp",
+  "Nhà máy điện tử",
+  "ISO 14644"
+ ],
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1720036236694-d0a231c52563?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Xưởng sản xuất với dãy máy móc trong ánh sáng tối",
+  "credit": "Shavr IK",
+  "credit_url": "https://unsplash.com/photos/a-factory-filled-with-lots-of-machines-and-machinery-tJh73V0Jzw0"
+ },
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 700\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý BMS phòng sạch nhà máy điện tử trên Diamond Controls\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.ld{stroke:#B5AC9C;stroke-width:1;stroke-dasharray:4 4;fill:none}.p{fill:#C9A96A;font-size:12px}</style><path class=\"ln\" d=\"M480 90V150M480 240V266H165V310M480 266V310M795 240V310\"/><path class=\"ld\" d=\"M165 430V470M480 430V470M795 430V470\"/><rect class=\"b\" x=\"20\" y=\"20\" width=\"920\" height=\"70\"/><text class=\"t\" x=\"32\" y=\"46\">Niagara 4 Supervisor</text><text class=\"s\" x=\"32\" y=\"68\">Cleanroom graphic · ΔP, T, RH trend every 1 min · alarms: low ΔP, RH out of band, filter, FFU fault</text><rect class=\"b\" x=\"20\" y=\"150\" width=\"920\" height=\"90\"/><text class=\"t\" x=\"32\" y=\"176\">DCM 9000 · Niagara 4.13+</text><text class=\"s\" x=\"32\" y=\"198\">BACnet/IP client to 2 controllers · Modbus RTU master on RS-485 to FFU group controllers</text><text class=\"s\" x=\"32\" y=\"215\">MAU and room pressure loops run inside the controllers; Niagara writes setpoints only</text><rect class=\"b\" x=\"20\" y=\"310\" width=\"290\" height=\"120\"/><text class=\"t\" x=\"32\" y=\"336\">DCM-8044 + IO-V6002 · MAU</text><text class=\"s\" x=\"32\" y=\"358\">14 UI: T, RH, dew point, static, filters</text><text class=\"s\" x=\"32\" y=\"375\">4 AO: VFD, CHW valve, reheat, humidifier</text><text class=\"s\" x=\"32\" y=\"392\">6 DO: fan start, enables</text><text class=\"s\" x=\"32\" y=\"409\">Dew point loop, static pressure loop</text><rect class=\"b\" x=\"335\" y=\"310\" width=\"290\" height=\"120\"/><text class=\"t\" x=\"347\" y=\"336\">DCM-8446 + GW-112 + IO-6020</text><text class=\"s\" x=\"347\" y=\"358\">14 AI: room ΔP, T, RH</text><text class=\"s\" x=\"347\" y=\"375\">6 AO: return and exhaust dampers</text><text class=\"s\" x=\"347\" y=\"392\">4 DI door contacts · 6 DO interlock</text><text class=\"s\" x=\"347\" y=\"409\">PI per room on ΔP setpoint</text><rect class=\"b2\" x=\"650\" y=\"310\" width=\"290\" height=\"120\"/><text class=\"t\" x=\"662\" y=\"336\">FFU group controllers</text><text class=\"s\" x=\"662\" y=\"358\">Supplied by the FFU vendor</text><text class=\"s\" x=\"662\" y=\"375\">Speed setpoint per group</text><text class=\"s\" x=\"662\" y=\"392\">Run and fault status per FFU</text><text class=\"s\" x=\"662\" y=\"409\">BMS reads, does not drive each fan</text><rect class=\"b2\" x=\"20\" y=\"470\" width=\"290\" height=\"96\"/><text class=\"t\" x=\"32\" y=\"496\">MAU field devices</text><text class=\"s\" x=\"32\" y=\"518\">Fan VFD · CHW valve · reheat SCR</text><text class=\"s\" x=\"32\" y=\"535\">Humidifier · off-coil dew point</text><text class=\"s\" x=\"32\" y=\"552\">Filter ΔP: pre, bag, HEPA</text><rect class=\"b2\" x=\"335\" y=\"470\" width=\"290\" height=\"96\"/><text class=\"t\" x=\"347\" y=\"496\">Room sensors, 3 rooms</text><text class=\"s\" x=\"347\" y=\"518\">4 ΔP transmitters ±50 Pa, 4–20 mA</text><text class=\"s\" x=\"347\" y=\"535\">3 T + 3 RH transmitters</text><text class=\"s\" x=\"347\" y=\"552\">Damper actuators 0–10 V</text><rect class=\"b2\" x=\"650\" y=\"470\" width=\"290\" height=\"96\"/><text class=\"t\" x=\"662\" y=\"496\">Fan filter units</text><text class=\"s\" x=\"662\" y=\"518\">EC motor, HEPA or ULPA</text><text class=\"s\" x=\"662\" y=\"535\">Grouped by ceiling zone</text><text class=\"s\" x=\"662\" y=\"552\">Recirculation only, no fresh air</text><rect class=\"b2\" x=\"20\" y=\"600\" width=\"224\" height=\"60\"/><text class=\"t\" x=\"32\" y=\"625\">Corridor, unclassified</text><text class=\"s\" x=\"32\" y=\"646\">0 Pa reference</text><rect class=\"b2\" x=\"252\" y=\"600\" width=\"224\" height=\"60\"/><text class=\"t\" x=\"264\" y=\"625\">Gowning · ISO 8</text><text class=\"s\" x=\"264\" y=\"646\">+10 Pa</text><rect class=\"b2\" x=\"484\" y=\"600\" width=\"224\" height=\"60\"/><text class=\"t\" x=\"496\" y=\"625\">Clean corridor · ISO 8</text><text class=\"s\" x=\"496\" y=\"646\">+15 Pa</text><rect class=\"b\" x=\"716\" y=\"600\" width=\"224\" height=\"60\"/><text class=\"t\" x=\"728\" y=\"625\">SMT hall · ISO 7</text><text class=\"s\" x=\"728\" y=\"646\">+25 Pa</text><rect fill=\"#0C0B09\" x=\"451\" y=\"110\" width=\"58\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"124\" text-anchor=\"middle\">Fox TLS</text><rect fill=\"#0C0B09\" x=\"282\" y=\"256\" width=\"80\" height=\"20\"/><text class=\"p\" x=\"322\" y=\"270\" text-anchor=\"middle\">BACnet/IP</text><rect fill=\"#0C0B09\" x=\"440\" y=\"278\" width=\"80\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"292\" text-anchor=\"middle\">BACnet/IP</text><rect fill=\"#0C0B09\" x=\"740\" y=\"264\" width=\"110\" height=\"20\"/><text class=\"p\" x=\"795\" y=\"278\" text-anchor=\"middle\">Modbus RTU</text><rect fill=\"#0C0B09\" x=\"105\" y=\"440\" width=\"120\" height=\"20\"/><text class=\"p\" x=\"165\" y=\"454\" text-anchor=\"middle\">Hard-wired IO</text><rect fill=\"#0C0B09\" x=\"400\" y=\"440\" width=\"160\" height=\"20\"/><text class=\"p\" x=\"480\" y=\"454\" text-anchor=\"middle\">4–20 mA · 0–10 V · DI</text><rect fill=\"#0C0B09\" x=\"725\" y=\"440\" width=\"140\" height=\"20\"/><text class=\"p\" x=\"795\" y=\"454\" text-anchor=\"middle\">Vendor FFU network</text><text class=\"p\" x=\"20\" y=\"688\">Example values: SMT hall ISO 7, 2 ISO 8 rooms, 5 to 10 Pa per step, setpoints relative to the unclassified corridor.</text></svg>",
+  "caption_vi": "SĐNL: DCM-8044 + IO-V6002 điều khiển MAU theo điểm sương và áp suất ống gió. DCM-8446 + GW-112 + IO-6020-485 giữ chênh áp từng phòng bằng van gió hồi. FFU do bộ điều khiển nhóm của hãng FFU quản lý, DCM 9000 đọc qua Modbus RTU. Chênh áp tính so với hành lang không phân cấp.",
+  "caption_en": "Schematic: a DCM-8044 with IO-V6002 runs the MAU on dew point and duct static pressure. A DCM-8446 with GW-112 and IO-6020-485 holds each room's pressure with return dampers. FFUs stay under the FFU vendor's group controllers, read by the DCM 9000 over Modbus RTU. Pressures are relative to the unclassified corridor."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Nhà máy điện tử thường có xưởng SMT hoặc khu lắp ráp đạt ISO 7, tức tối đa 352.000 hạt từ 0,5 µm trên mỗi m³, bao quanh bởi khu thay đồ và hành lang sạch ISO 8. Cấp sạch chỉ giữ được khi phòng sạch hơn luôn có áp cao hơn phòng bên cạnh. Mất chênh áp vài phút lúc mở cửa hàng loạt là bụi từ hành lang tràn vào.</p><p>Lỗi hay gặp: MAU, FFU và cảm biến phòng do 3 nhà thầu khác nhau cấp, mỗi bên một màn hình. Không ai thấy cùng lúc áp suất ống gió, vị trí van gió hồi và chênh áp phòng, nên khi báo động thì không biết lỗi nằm ở đâu. Độ ẩm cũng hay bị bỏ quên: độ ẩm thấp làm tăng nguy cơ phóng tĩnh điện lên linh kiện.</p>",
+   "en": "<p>Electronics factories usually have an SMT or assembly hall at ISO 7, meaning at most 352,000 particles of 0.5 µm and larger per m³, surrounded by gowning rooms and clean corridors at ISO 8. The class only holds if the cleaner room always sits at a higher pressure than its neighbour. Lose the pressure difference for a few minutes during a shift change and corridor dust walks in.</p><p>The usual fault: the MAU, the FFUs and the room sensors come from 3 different contractors, each with its own screen. Nobody sees duct static pressure, return damper position and room pressure together, so when an alarm comes nobody knows where the fault is. Humidity gets forgotten too, and low humidity raises the risk of electrostatic discharge onto components.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Ví dụ xưởng SMT ISO 7, 1 hành lang sạch ISO 8 và 1 phòng thay đồ ISO 8. Trên Mitsubishi Electric Diamond Controls, mình chia theo chức năng:</p><ul><li><strong>MAU: DCM-8044 + IO-V6002.</strong> 14 UI cho nhiệt độ, độ ẩm gió ngoài, điểm sương sau coil, nhiệt độ và độ ẩm gió cấp, áp suất ống gió, chênh áp 3 cấp lọc. 4 AO cho biến tần quạt, van nước lạnh, gia nhiệt và tạo ẩm.</li><li><strong>Chênh áp phòng: DCM-8446 + GW-112 + IO-6020-485.</strong> Tổ hợp 14 AI, 4 DI, 6 AO, 6 DO. Mỗi phòng có cảm biến chênh áp 4–20 mA, nhiệt độ và độ ẩm; AO điều khiển van gió hồi và van gió hút. GW-112 đưa bộ này lên BACnet/IP.</li><li><strong>FFU:</strong> giữ bộ điều khiển nhóm của hãng FFU. DCM 9000 đọc trạng thái, lỗi và đặt tốc độ theo nhóm qua cổng RS-485 Modbus RTU.</li><li><strong>DCM 9000:</strong> lưu trend 1 phút cho mọi phòng, đẩy cảnh báo, giữ setpoint ca ngày và ca đêm.</li></ul><p>Vòng điều khiển nằm trong DDC. Mất mạng lên Supervisor thì MAU và van gió vẫn chạy theo setpoint cuối cùng.</p>",
+   "en": "<p>Take an ISO 7 SMT hall, 1 ISO 8 clean corridor and 1 ISO 8 gowning room. On Mitsubishi Electric Diamond Controls the split is by function:</p><ul><li><strong>MAU: DCM-8044 + IO-V6002.</strong> 14 UI for outdoor temperature and humidity, off-coil dew point, supply temperature and humidity, duct static pressure and the pressure drop across 3 filter stages. 4 AO for fan VFD, chilled water valve, reheat and humidifier.</li><li><strong>Room pressure: DCM-8446 + GW-112 + IO-6020-485.</strong> The combination gives 14 AI, 4 DI, 6 AO, 6 DO. Each room has a 4–20 mA pressure transmitter plus temperature and humidity; the AO drive return and exhaust dampers. GW-112 puts this controller on BACnet/IP.</li><li><strong>FFUs:</strong> keep the FFU vendor's group controllers. The DCM 9000 reads status and faults and writes group speed over its RS-485 port on Modbus RTU.</li><li><strong>DCM 9000:</strong> 1 minute trends for every room, alarm routing, day and night shift setpoints.</li></ul><p>The loops live in the controllers. If the link to the Supervisor drops, the MAU and dampers keep running on their last setpoints.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<ol><li><strong>Bậc chênh áp.</strong> Hướng dẫn phổ biến là 5–20 Pa giữa 2 phòng khác cấp sạch, phòng sạch hơn áp cao hơn; đo kiểm theo ISO 14644-3. Ví dụ này đặt phòng thay đồ +10 Pa, hành lang sạch +15 Pa, xưởng SMT +25 Pa so với hành lang chung. Mỗi bậc từ 5 đến 10 Pa, nằm trong dải trên. Giá trị cuối cùng do tư vấn và chủ đầu tư chốt trong spec.</li><li><strong>Ai giữ áp.</strong> FFU chỉ tuần hoàn gió trong phòng, không tạo áp. Áp dương đến từ lượng gió MAU cấp vào lớn hơn lượng gió hồi và gió hút. MAU giữ áp suất ống gió cố định bằng biến tần, mỗi phòng có 1 vòng PI mở van gió hồi theo chênh áp.</li><li><strong>Điểm sương, không phải RH.</strong> MAU làm lạnh gió xuống điểm sương mục tiêu bằng van nước lạnh, sau đó gia nhiệt lên nhiệt độ cấp. Khống chế điểm sương ổn định hơn chạy theo RH phòng. Setpoint ví dụ 22 ± 1 °C và 45 ± 5% RH, giá trị thật lấy theo yêu cầu quy trình sản xuất.</li><li><strong>Báo động không giả.</strong> Mở cửa làm chênh áp tụt về gần 0 trong vài giây. Dùng DI tiếp điểm cửa để khóa báo động 30 giây khi cửa mở, chỉ báo khi chênh áp dưới 5 Pa liên tục quá 60 giây.</li><li><strong>Cảm biến.</strong> Chọn cảm biến chênh áp dải ±50 Pa, ngõ ra 4–20 mA, có chỉnh điểm 0. UI của DCM-8446 đọc 4–20 mA với sai số ±0,01 mA. Ống lấy áp tham chiếu đi về cùng 1 điểm ở hành lang chung để mọi phòng so trên cùng 1 mốc.</li><li><strong>Khóa liên động airlock.</strong> 2 cửa phòng thay đồ không mở cùng lúc. DO của DCM-8446 là relay 30 VDC 1 A, đủ cho mạch khóa từ 24 VDC qua relay trung gian. Khi có tín hiệu báo cháy, khóa liên động phải nhả theo thiết kế PCCC.</li></ol>",
+   "en": "<ol><li><strong>Pressure steps.</strong> Common guidance is 5–20 Pa between rooms of different class, the cleaner room higher; testing follows ISO 14644-3. This example sets gowning at +10 Pa, clean corridor at +15 Pa and SMT hall at +25 Pa against the general corridor. Each step is 5 to 10 Pa, inside that band. Final values are fixed in the spec by the consultant and owner.</li><li><strong>What holds pressure.</strong> FFUs only recirculate room air; they do not pressurise. Positive pressure comes from the MAU supplying more air than is returned and exhausted. The MAU holds a fixed duct static pressure on its VFD, and each room has a PI loop that opens its return damper on room pressure.</li><li><strong>Dew point, not RH.</strong> The MAU cools air to a target dew point with the chilled water valve, then reheats to supply temperature. Controlling dew point is steadier than chasing room RH. Example setpoints are 22 ± 1 °C and 45 ± 5% RH; real values come from the process requirements.</li><li><strong>No false alarms.</strong> An open door drops room pressure to near 0 for a few seconds. Use the door contact DI to mute the alarm for 30 seconds while the door is open, and only alarm when pressure stays under 5 Pa for more than 60 seconds.</li><li><strong>Sensors.</strong> Choose ±50 Pa pressure transmitters with 4–20 mA output and zero adjustment. The DCM-8446 UI reads 4–20 mA with ±0.01 mA accuracy. Run all reference tubes back to one point in the general corridor so every room compares against the same datum.</li><li><strong>Airlock interlock.</strong> The 2 gowning room doors never open together. The DCM-8446 DO is a 30 VDC 1 A relay, enough for a 24 VDC maglock circuit through an interposing relay. On a fire alarm signal the interlock must release as the fire design requires.</li></ol>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<ul><li>Nhà máy SMT, lắp ráp module, linh kiện điện tử có khu ISO 7 và ISO 8.</li><li>Nhà máy cải tạo: giữ nguyên FFU và bộ điều khiển nhóm hiện có, thêm DDC cho MAU và chênh áp phòng, gom tất cả lên 1 station Niagara 4.</li><li>Nhà máy phải lập kế hoạch năng lượng theo Luật 77/2025/QH15: MAU và FFU là 2 phụ tải chạy 24/7, có trend riêng để đánh giá chế độ giảm tốc ca đêm.</li></ul><p>Trong hồ sơ thầu, ghi rõ: nhà thầu phòng sạch cấp FFU, bộ điều khiển nhóm và bảng địa chỉ Modbus; nhà thầu cơ điện cấp MAU có biến tần nhận 0–10 V; nhà thầu BMS cấp cảm biến phòng, DDC, van gió, lập trình và chạy thử cùng đơn vị đo kiểm phòng sạch.</p>",
+   "en": "<ul><li>SMT, module assembly and electronic component plants with ISO 7 and ISO 8 areas.</li><li>Retrofits: keep the existing FFUs and group controllers, add controllers for the MAU and room pressure, bring everything into one Niagara 4 station.</li><li>Plants that must plan energy under Law 77/2025/QH15: the MAU and FFUs are 2 loads that run 24/7, with their own trends to judge a night shift setback.</li></ul><p>In the tender, state the split: the cleanroom contractor supplies FFUs, group controllers and the Modbus register map; the MEP contractor supplies the MAU with a VFD that takes 0–10 V; the BMS contractor supplies room sensors, controllers, dampers, programming and commissioning together with the cleanroom test agency.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Point schedule mẫu cho 1 phòng sạch (xưởng SMT ISO 7)",
+  "caption_en": "Sample point schedule for one cleanroom (ISO 7 SMT hall)",
+  "head": [
+   "Điểm / Point",
+   "Loại / Type",
+   "Tín hiệu / Signal",
+   "Ghi chú / Note"
+  ],
+  "rows": [
+   [
+    "Chênh áp phòng × 2 / room ΔP × 2",
+    "AI × 2",
+    "4–20 mA, ±50 Pa",
+    "Setpoint +25 Pa, báo động < 5 Pa quá 60 s / alarm < 5 Pa for 60 s"
+   ],
+   [
+    "Nhiệt độ phòng / room temperature",
+    "AI",
+    "0–10 V",
+    "22 ± 1 °C (ví dụ / example)"
+   ],
+   [
+    "Độ ẩm phòng / room RH",
+    "AI",
+    "0–10 V",
+    "45 ± 5% (ví dụ / example)"
+   ],
+   [
+    "Van gió hồi / return damper",
+    "AO",
+    "0–10 V",
+    "PI theo chênh áp / PI on ΔP"
+   ],
+   [
+    "Van gió hút / exhaust damper",
+    "AO",
+    "0–10 V",
+    "Theo yêu cầu hút quy trình / per process exhaust"
+   ],
+   [
+    "Tiếp điểm cửa / door contact",
+    "DI",
+    "Tiếp điểm khô / dry contact",
+    "Khóa báo động 30 s / mute alarm 30 s"
+   ],
+   [
+    "Đèn báo áp thấp / low ΔP beacon",
+    "DO",
+    "Relay trung gian / interposing relay",
+    "Tại cửa phòng / at the room door"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Testo, Cleanroom pressure: ensure minimum pressure difference (ISO 14644-3)",
+   "url": "https://testo.com/en-US/applications/cleanroom-pressure"
+  },
+  {
+   "title": "Beckman Coulter, ISO 14644-1 cleanroom classification",
+   "url": "https://beckman.com/resources/industry-standards/iso-14644-1/classification"
+  },
+  {
+   "title": "Mitsubishi Electric Vietnam, Building Management System",
+   "url": "https://buildingsolutions.mitsubishi-electric.vn/en/bms/"
+  },
+  {
+   "title": "Mitsubishi Electric Asia, Catalog Diamond Controls (2023) and DCM-8044/DCM-8044-D with IO Modules (2024)"
+  }
+ ],
+ "x_post": "An ISO 7 SMT hall allows at most 352,000 particles of 0.5 µm per m³. Holding it means +25 Pa against the corridor, 5 to 10 Pa per step.\n\nMAU on dew point, PI per room on return dampers, FFUs read over Modbus RTU.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "Xưởng SMT ISO 7 cho phép tối đa 352.000 hạt từ 0,5 µm trên mỗi m³. Giữ được cấp sạch là chuyện chênh áp, nhiệt độ và độ ẩm chạy đúng 24/7.\n\nLỗi hay gặp ở nhà máy điện tử: MAU, FFU và cảm biến phòng do 3 nhà thầu cấp, mỗi bên một màn hình. Khi chênh áp tụt, không ai biết lỗi nằm ở quạt, van gió hay cửa.\n\nTrên Mitsubishi Electric Diamond Controls, mình chia như sau:\n1. DCM-8044 + IO-V6002 cho MAU: khống chế điểm sương, giữ áp suất ống gió bằng biến tần\n2. DCM-8446 + GW-112 + IO-6020-485 cho chênh áp phòng: mỗi phòng 1 vòng PI trên van gió hồi, bậc 5 đến 10 Pa\n3. FFU giữ bộ điều khiển nhóm của hãng, DCM 9000 đọc trạng thái và lỗi qua Modbus RTU\n\nBáo động chỉ phát khi chênh áp dưới 5 Pa quá 60 giây, tiếp điểm cửa khóa báo động lúc mở cửa.\n\nBài có SĐNL và point schedule mẫu cho 1 phòng sạch:\nhttps://elvconsultant.com/blog/bms/2026-12-28-bms-nha-may-dien-tu-phong-sach-chenh-ap.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #PhongSach #NhaMayDienTu"
+}

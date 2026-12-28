@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-28",
+  "slug": "bms-nha-may-dien-tu-phong-sach-chenh-ap",
+  "title_vi": "BMS nhà máy điện tử: phòng sạch",
+  "title_en": "Electronics factory BMS: cleanroom pressure",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-28-bms-nha-may-dien-tu-phong-sach-chenh-ap.html",
+  "x_post": "An ISO 7 SMT hall allows at most 352,000 particles of 0.5 µm per m³. Holding it means +25 Pa against the corridor, 5 to 10 Pa per step.\n\nMAU on dew point, PI per room on return dampers, FFUs read over Modbus RTU.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Xưởng SMT ISO 7 cho phép tối đa 352.000 hạt từ 0,5 µm trên mỗi m³. Giữ được cấp sạch là chuyện chênh áp, nhiệt độ và độ ẩm chạy đúng 24/7.\n\nLỗi hay gặp ở nhà máy điện tử: MAU, FFU và cảm biến phòng do 3 nhà thầu cấp, mỗi bên một màn hình. Khi chênh áp tụt, không ai biết lỗi nằm ở quạt, van gió hay cửa.\n\nTrên Mitsubishi Electric Diamond Controls, mình chia như sau:\n1. DCM-8044 + IO-V6002 cho MAU: khống chế điểm sương, giữ áp suất ống gió bằng biến tần\n2. DCM-8446 + GW-112 + IO-6020-485 cho chênh áp phòng: mỗi phòng 1 vòng PI trên van gió hồi, bậc 5 đến 10 Pa\n3. FFU giữ bộ điều khiển nhóm của hãng, DCM 9000 đọc trạng thái và lỗi qua Modbus RTU\n\nBáo động chỉ phát khi chênh áp dưới 5 Pa quá 60 giây, tiếp điểm cửa khóa báo động lúc mở cửa.\n\nBài có SĐNL và point schedule mẫu cho 1 phòng sạch:\nhttps://elvconsultant.com/blog/bms/2026-12-28-bms-nha-may-dien-tu-phong-sach-chenh-ap.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #PhongSach #NhaMayDienTu"
+ },
+ {
   "date": "2026-12-27",
   "slug": "bms-mat-mang-ddc-chay-the-nao",
   "title_vi": "BMS mất mạng, DDC chạy thế nào?",
