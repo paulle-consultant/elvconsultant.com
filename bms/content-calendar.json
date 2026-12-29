@@ -437,7 +437,8 @@
    "pillar": "Kỹ thuật sản phẩm",
    "pillar_en": "Product engineering",
    "topic": "DCM-8446 với IO-0008-485: 14 DO cho quạt thông gió",
-   "status": "planned"
+   "status": "published",
+   "slug": "dcm-8446-io-0008-485-14-do-quat-thong-gio"
   },
   {
    "date": "2026-12-30",

@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-29",
+  "slug": "dcm-8446-io-0008-485-14-do-quat-thong-gio",
+  "title_vi": "DCM-8446 và IO-0008-485: 14 DO quạt",
+  "title_en": "DCM-8446 with IO-0008-485: 14 fan outputs",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-29-dcm-8446-io-0008-485-14-do-quat-thong-gio.html",
+  "x_post": "A DCM-8446 has 6 DO. Add an IO-0008-485 and you get 14 DO in a 30-point combo, enough for 10 exhaust fans plus dampers and a fault beacon.\n\nInterposing relays for every contactor, 5 s staggered start, command-fail alarm.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "DCM-8446 có 6 DO. Ghép thêm IO-0008-485 là có 14 DO trên tổ hợp 30 điểm, đủ chạy 10 quạt hút kèm van gió và đèn báo lỗi.\n\nTầng kỹ thuật thường có 8 đến 12 quạt nhỏ: WC, kho, pantry, phòng MSB, phòng máy phát. Mỗi quạt chỉ cần 1 lệnh chạy và 1 trạng thái, nên thiếu DO chứ không thiếu analog.\n\nCách mình phân bổ trên Mitsubishi Electric Diamond Controls:\n1. 10 DO lệnh chạy quạt, đi qua relay trung gian cuộn 24 VAC. DO của DDC chỉ chịu 125 VAC 0,5 A, không đóng thẳng contactor 230 VAC\n2. 4 DI + 6 UI làm trạng thái chạy từ tiếp điểm phụ contactor\n3. 2 UI đọc NTC 10K, chạy quạt phòng điện theo nhiệt độ\n4. Lệch khởi động 5 giây mỗi quạt, có lệnh mà 30 giây không có trạng thái thì báo lỗi\n\nBài có SĐNL và bảng phân bổ IO đầy đủ:\nhttps://elvconsultant.com/blog/bms/2026-12-29-dcm-8446-io-0008-485-14-do-quat-thong-gio.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Inbox để nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #MitsubishiElectric #DiamondControls #QuatThongGio #DDC"
+ },
+ {
   "date": "2026-12-28",
   "slug": "bms-nha-may-dien-tu-phong-sach-chenh-ap",
   "title_vi": "BMS nhà máy điện tử: phòng sạch",
