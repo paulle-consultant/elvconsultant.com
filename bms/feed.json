@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-30",
+  "slug": "diamond-controls-va-schneider-ecostruxure-giao-thuc-do-mo",
+  "title_vi": "Diamond Controls và EcoStruxure: độ mở",
+  "title_en": "Diamond Controls versus EcoStruxure: openness",
+  "url": "https://elvconsultant.com/blog/bms/2026-12-30-diamond-controls-va-schneider-ecostruxure-giao-thuc-do-mo.html",
+  "x_post": "Diamond Controls or EcoStruxure? Both read BACnet, Modbus, LonWorks. The difference:\n\n• Protocols: even\n• Engineering: Niagara Workbench, shared by many brands, vs Schneider's own tool\n• I/O: 4 NPB modules on DCM 9000 vs backplane I/O on AS-P\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "Thuyết minh BMS nào cũng ghi \"hệ thống mở, hỗ trợ BACnet và Modbus\". Với Mitsubishi Electric Diamond Controls và Schneider EcoStruxure, câu đó đúng cho cả hai, nên chủ đầu tư cần nhìn sâu hơn.\n\nĐộ mở có 2 lớp:\n1. Giao thức: ngang nhau. Hai bên đều đọc BACnet, Modbus, LonWorks. EcoStruxure có thêm MQTT và quản lý chứng chỉ BACnet/SC; Diamond Controls kèm toàn bộ driver Tridium trong licence.\n2. Kỹ thuật sau bàn giao: khác nhau. Niagara 4 dùng Workbench, chung cho nhiều hãng, nên dễ đổi đơn vị bảo trì. EcoStruxure là nền tảng riêng, cần công cụ và đào tạo của Schneider.\n\nỞ tầng controller, DCM 9000 có 2 cổng GbE, 2 RS-485 cách ly, tối đa 4 module mở rộng; SpaceLogic AS-P có 2 Ethernet, 2 RS-485, cổng LonWorks và I/O trên backplane.\n\nDù chọn bên nào, hồ sơ mời thầu nên ghi rõ giao thức tới từng hệ thống bên thứ ba, quyền bàn giao file chương trình và công cụ kỹ thuật chủ đầu tư được nhận.\n\nSơ đồ nguyên lý và bảng so sánh 9 tiêu chí:\nhttps://elvconsultant.com/blog/bms/2026-12-30-diamond-controls-va-schneider-ecostruxure-giao-thuc-do-mo.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Gửi bản vẽ M&E, nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #MitsubishiElectric #DiamondControls #EcoStruxure"
+ },
+ {
   "date": "2026-12-29",
   "slug": "dcm-8446-io-0008-485-14-do-quat-thong-gio",
   "title_vi": "DCM-8446 và IO-0008-485: 14 DO quạt",
