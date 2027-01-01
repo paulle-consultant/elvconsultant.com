@@ -460,7 +460,8 @@
    "pillar": "Tích hợp hệ thống",
    "pillar_en": "System integration",
    "topic": "Tích hợp CCTV và kiểm soát ra vào ở mức BMS",
-   "status": "planned"
+   "status": "published",
+   "slug": "tich-hop-cctv-kiem-soat-ra-vao-muc-bms"
   },
   {
    "date": "2027-01-02",

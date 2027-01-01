@@ -1,0 +1,146 @@
+{
+ "date": "2027-01-01",
+ "slug": "tich-hop-cctv-kiem-soat-ra-vao-muc-bms",
+ "pillar_vi": "Tích hợp hệ thống",
+ "pillar_en": "System integration",
+ "title_vi": "CCTV và ra vào trên BMS",
+ "title_en": "CCTV and access in the BMS",
+ "lead_vi": "BMS Niagara 4 đọc được trạng thái cửa và sự kiện camera, nhưng không thay VMS hay server kiểm soát ra vào. Bài này vạch ranh giới: điểm nào đưa lên BMS, qua giao thức gì, và phần nào phải để hệ an ninh và PCCC tự lo.",
+ "lead_en": "A Niagara 4 BMS can read door states and camera events, but it does not replace the VMS or the access control server. This post draws the line: which points go to the BMS, over which protocol, and what stays with the security and fire systems.",
+ "tags": [
+  "Niagara 4",
+  "Diamond Controls",
+  "DCM 9000",
+  "CCTV",
+  "Kiểm soát ra vào",
+  "Milestone XProtect",
+  "BACnet Access Door",
+  "Tích hợp BMS"
+ ],
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 640\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý tích hợp CCTV và kiểm soát ra vào vào BMS Niagara 4: Supervisor, DCM 9000, server kiểm soát ra vào, Milestone XProtect, DDC, bộ điều khiển cửa, camera và tủ báo cháy\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}.bg{fill:#0C0B09}</style><path class=\"ln\" d=\"M380 130V180H160V230\"/><path class=\"ln\" d=\"M480 130V230\"/><path class=\"ln\" d=\"M580 130V180H800V230\"/><path class=\"ln\" d=\"M160 340V430\"/><path class=\"ln\" d=\"M480 340V430\"/><path class=\"ln\" d=\"M800 340V430\"/><path class=\"fw\" d=\"M480 520V560\"/><path class=\"fw\" d=\"M340 595H160V520\"/><rect class=\"b\" x=\"280\" y=\"40\" width=\"400\" height=\"90\"/><text class=\"t\" x=\"296\" y=\"68\">Niagara 4 Supervisor</text><text class=\"s\" x=\"296\" y=\"92\">Đồ họa, alarm console, lịch, lịch sử</text><text class=\"s\" x=\"296\" y=\"114\">Driver video: Milestone XProtect, Axis</text><rect class=\"b\" x=\"20\" y=\"230\" width=\"280\" height=\"110\"/><text class=\"t\" x=\"36\" y=\"258\">DCM 9000 · Niagara 4.13+</text><text class=\"s\" x=\"36\" y=\"282\">2 × GbE: LAN BMS và VLAN an ninh</text><text class=\"s\" x=\"36\" y=\"304\">2 × RS-485 cách ly</text><text class=\"s\" x=\"36\" y=\"326\">Logic: thẻ vào ngoài giờ → bật FCU</text><rect class=\"b\" x=\"340\" y=\"230\" width=\"280\" height=\"110\"/><text class=\"t\" x=\"356\" y=\"258\">Server kiểm soát ra vào</text><text class=\"s\" x=\"356\" y=\"282\">Xuất đối tượng BACnet Access Door</text><text class=\"s\" x=\"356\" y=\"304\">Trạng thái cửa, ép cửa, mở quá lâu</text><text class=\"s\" x=\"356\" y=\"326\">Sự kiện quẹt thẻ theo khu vực</text><rect class=\"b\" x=\"660\" y=\"230\" width=\"280\" height=\"110\"/><text class=\"t\" x=\"676\" y=\"258\">Milestone XProtect (VMS)</text><text class=\"s\" x=\"676\" y=\"282\">Professional, Professional+, Corporate</text><text class=\"s\" x=\"676\" y=\"304\">Ghi hình, phát lại theo thời gian</text><text class=\"s\" x=\"676\" y=\"326\">Motion, mất hình → alarm Niagara</text><rect class=\"b2\" x=\"20\" y=\"430\" width=\"280\" height=\"90\"/><text class=\"t\" x=\"36\" y=\"458\">DCM-8446 · 22 điểm</text><text class=\"s\" x=\"36\" y=\"482\">FCU sảnh, đèn hành lang, quạt</text><text class=\"s\" x=\"36\" y=\"504\">DI giám sát tín hiệu báo cháy</text><rect class=\"b2\" x=\"340\" y=\"430\" width=\"280\" height=\"90\"/><text class=\"t\" x=\"356\" y=\"458\">Bộ điều khiển cửa</text><text class=\"s\" x=\"356\" y=\"482\">Đầu đọc thẻ, khóa từ, nút exit</text><text class=\"s\" x=\"356\" y=\"504\">Công tắc trạng thái cửa</text><rect class=\"b2\" x=\"660\" y=\"430\" width=\"280\" height=\"90\"/><text class=\"t\" x=\"676\" y=\"458\">Camera IP</text><text class=\"s\" x=\"676\" y=\"482\">Axis: driver Niagara trực tiếp</text><text class=\"s\" x=\"676\" y=\"504\">Hãng khác: đi qua XProtect</text><rect class=\"b2\" x=\"340\" y=\"560\" width=\"280\" height=\"70\"/><text class=\"t\" x=\"356\" y=\"588\">Tủ báo cháy trung tâm (FACP)</text><text class=\"s\" x=\"356\" y=\"612\">Thuộc hệ PCCC, không điều khiển qua BMS</text><rect class=\"bg\" x=\"166\" y=\"196\" width=\"133\" height=\"17\"/><text class=\"p\" x=\"170\" y=\"208\">BACnet/IP · Fox TLS</text><rect class=\"bg\" x=\"486\" y=\"196\" width=\"67\" height=\"17\"/><text class=\"p\" x=\"490\" y=\"208\">BACnet/IP</text><rect class=\"bg\" x=\"806\" y=\"196\" width=\"146\" height=\"17\"/><text class=\"p\" x=\"810\" y=\"208\">IP · driver Milestone</text><rect class=\"bg\" x=\"166\" y=\"378\" width=\"146\" height=\"17\"/><text class=\"p\" x=\"170\" y=\"390\">BACnet MS/TP · RS-485</text><rect class=\"bg\" x=\"486\" y=\"378\" width=\"166\" height=\"17\"/><text class=\"p\" x=\"490\" y=\"390\">RS-485 / IP của hãng ACS</text><rect class=\"bg\" x=\"806\" y=\"378\" width=\"166\" height=\"17\"/><text class=\"p\" x=\"810\" y=\"390\">IP · ONVIF / driver hãng</text><rect class=\"bg\" x=\"486\" y=\"534\" width=\"199\" height=\"17\"/><text class=\"p\" x=\"490\" y=\"546\">Hard-wired: nhả khóa khi cháy</text><rect class=\"bg\" x=\"168\" y=\"574\" width=\"113\" height=\"17\"/><text class=\"p\" x=\"172\" y=\"586\">DI tiếp điểm khô</text></svg>",
+  "caption_vi": "SĐNL tích hợp an ninh vào BMS: Niagara 4 Supervisor chạy driver video, DCM 9000 đọc server kiểm soát ra vào qua BACnet/IP, tủ báo cháy nhả khóa cửa bằng dây cứng và chỉ báo trạng thái cho BMS.",
+  "caption_en": "Security-to-BMS schematic: the Niagara 4 Supervisor runs the video drivers, DCM 9000 reads the access control server over BACnet/IP, the fire panel releases doors by hard wiring and only reports status to the BMS."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Hồ sơ mời thầu hay ghi một dòng: \"BMS tích hợp CCTV và kiểm soát ra vào\". Không có danh sách điểm, không ghi giao thức, không nói ai chịu trách nhiệm phần nào. Đến lúc chạy thử, nhà thầu an ninh bảo BMS tự đọc, nhà thầu BMS bảo chưa nhận được object list.</p><p>Thêm một hiểu lầm hay gặp: muốn BMS điều khiển mở cửa khi có cháy. Việc nhả khóa cửa thuộc hệ PCCC và kiểm soát ra vào, đi bằng dây cứng. BMS chỉ giám sát.</p>",
+   "en": "<p>Tender documents often carry one line: \"BMS to integrate CCTV and access control\". No point list, no protocol, no split of responsibility. At commissioning the security contractor says the BMS should read it, and the BMS contractor says it never received an object list.</p><p>A second common mistake: expecting the BMS to unlock doors on fire alarm. Door release belongs to the fire and access control systems, over hard wiring. The BMS only monitors.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Chia tích hợp thành 3 đường, mỗi đường một giao thức:</p><ul><li><strong>Kiểm soát ra vào qua BACnet/IP:</strong> server ACS xuất trạng thái cửa dưới dạng object BACnet. Chuẩn ANSI/ASHRAE 135-2024 có object Access Door (mục 12.26) với Door_Status, Lock_Status, Door_Alarm_State. Một số hãng dùng gateway, ví dụ C•CURE 9000 bọc object của nó thành object BACnet cho BMS đọc.</li><li><strong>CCTV qua driver video Niagara:</strong> Tridium có driver cho Milestone XProtect Professional, Professional+, Corporate và camera Axis, yêu cầu Niagara 4.6 trở lên. DCM 9000 chạy Niagara 4.13+, nên đáp ứng. Camera hãng khác đi qua XProtect.</li><li><strong>Báo cháy bằng tiếp điểm khô:</strong> tủ báo cháy nhả khóa cửa trực tiếp; BMS nhận một DI trên DCM-8446 để ghi sự kiện và chặn lệnh từ BMS trong lúc cháy.</li></ul>",
+   "en": "<p>Split the integration into 3 paths, one protocol each:</p><ul><li><strong>Access control over BACnet/IP:</strong> the ACS server exposes door states as BACnet objects. ANSI/ASHRAE 135-2024 defines the Access Door object (clause 12.26) with Door_Status, Lock_Status and Door_Alarm_State. Some vendors use a gateway; C•CURE 9000, for example, wraps its own objects as BACnet objects for the BMS to read.</li><li><strong>CCTV through Niagara video drivers:</strong> Tridium offers drivers for Milestone XProtect Professional, Professional+ and Corporate and for Axis cameras, requiring Niagara 4.6 or later. DCM 9000 runs Niagara 4.13+, so it qualifies. Other camera brands come in through XProtect.</li><li><strong>Fire alarm by dry contact:</strong> the fire panel releases the doors directly; the BMS takes one DI on a DCM-8446 to log the event and block BMS commands during a fire.</li></ul>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<p><strong>Driver video làm được gì.</strong> Theo datasheet Tridium: xem live trên đồ họa Niagara, điều khiển PTZ, tìm và phát lại video theo ngày giờ. Sự kiện motion và mất hình thành alarm Niagara bình thường; ngược lại alarm Niagara có thể quay camera về preset và bật ghi hình.</p><p><strong>Chạy video ở Supervisor.</strong> Datasheet chia gói theo số camera: trên controller 8 camera (tối đa 16), trên Supervisor 16, 32, 64 hoặc 128 camera. Với tòa nhà nhiều camera, để driver video trên Supervisor, controller chỉ lo logic HVAC và điểm cửa.</p><p><strong>Tách mạng.</strong> DCM 9000 có 2 cổng GbE. Dùng một cổng cho LAN BMS, một cổng cho VLAN an ninh nơi đặt server ACS, không route hai mạng qua nhau. Link Supervisor xuống controller đi Fox TLS.</p><p><strong>Đếm điểm.</strong> 40 cửa × 3 điểm (trạng thái, ép cửa, mở quá lâu) = 120 điểm trên 1 thiết bị BACnet. DCM-9005 cho 5 thiết bị và 250 điểm; cộng điểm HVAC trước rồi mới chọn DCM-9025 (25 thiết bị, 1.250 điểm) hay lớn hơn.</p><p><strong>Quyền ghi.</strong> Để điểm cửa ở chế độ chỉ đọc trên BMS. Nếu chủ đầu tư cần mở cửa từ BMS, ghi rõ trong hồ sơ, phân quyền user riêng và ghi log.</p>",
+   "en": "<p><strong>What the video driver does.</strong> Per the Tridium datasheet: live view on Niagara graphics, PTZ control, search and playback by date and time. Motion and camera-loss events become normal Niagara alarms; in the other direction a Niagara alarm can move a camera to a preset and start recording.</p><p><strong>Run video on the Supervisor.</strong> The datasheet sizes packages by camera count: 8 cameras on a controller (16 max), 16, 32, 64 or 128 on the Supervisor. In a building with many cameras, keep the video driver on the Supervisor and let the controller handle HVAC logic and door points.</p><p><strong>Separate the networks.</strong> DCM 9000 has 2 GbE ports. Use one for the BMS LAN and one for the security VLAN where the ACS server sits, with no routing between them. The Supervisor-to-controller link runs Fox TLS.</p><p><strong>Count the points.</strong> 40 doors × 3 points (status, forced, held open) = 120 points on 1 BACnet device. DCM-9005 covers 5 devices and 250 points; add the HVAC points first, then choose DCM-9025 (25 devices, 1,250 points) or larger.</p><p><strong>Write access.</strong> Keep door points read-only on the BMS. If the owner wants door unlock from the BMS, state it in the tender, give it a separate user role and log it.</p>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Văn phòng cho thuê: thẻ nhân viên quẹt vào tầng ngoài giờ thì bật FCU và đèn khu đó, hết giờ tắt theo lịch. Khách sạn và bệnh viện: cửa bị ép ở lối thoát hiểm thì alarm console bật camera gần nhất đúng thời điểm sự kiện. Nhà máy và data center: motion ngoài giờ trong hành lang kỹ thuật thì bật đèn và báo bảo vệ.</p><p>Ghi vào hồ sơ mời thầu 4 điều: object list BACnet do nhà thầu ACS cấp, phiên bản VMS và số camera tích hợp, tín hiệu báo cháy nào vào BMS, và điểm nào BMS được phép ghi.</p>",
+   "en": "<p>Leased offices: a staff card badged onto a floor after hours turns on that zone's FCUs and lights, and the schedule turns them off. Hotels and hospitals: a forced exit door brings up the nearest camera at the moment of the event in the alarm console. Factories and data centres: after-hours motion in a plant corridor switches on lights and alerts security.</p><p>Put 4 items in the tender: the BACnet object list supplied by the ACS contractor, the VMS edition and number of integrated cameras, which fire alarm signals reach the BMS, and which points the BMS may write.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Point schedule mẫu cho tích hợp an ninh",
+  "caption_en": "Sample point schedule for security integration",
+  "head": [
+   "Điểm / Point",
+   "Nguồn / Source",
+   "Giao thức / Protocol",
+   "Kiểu / Type",
+   "Dùng cho / Use"
+  ],
+  "rows": [
+   [
+    "Trạng thái cửa",
+    "Server ACS",
+    "BACnet/IP (Access Door)",
+    "Đọc",
+    "Đồ họa mặt bằng tầng"
+   ],
+   [
+    "Cửa bị ép",
+    "Server ACS",
+    "BACnet/IP",
+    "Alarm",
+    "Bật camera preset gần nhất"
+   ],
+   [
+    "Cửa mở quá lâu",
+    "Server ACS",
+    "BACnet/IP",
+    "Alarm",
+    "Báo bảo vệ"
+   ],
+   [
+    "Số thẻ trong khu (nếu ACS xuất)",
+    "Server ACS",
+    "BACnet/IP",
+    "Đọc",
+    "Bật AHU, FCU theo khu"
+   ],
+   [
+    "Mất hình camera",
+    "Milestone XProtect",
+    "Driver video Niagara",
+    "Alarm",
+    "Alarm console"
+   ],
+   [
+    "Motion ngoài giờ",
+    "Milestone XProtect",
+    "Driver video Niagara",
+    "Sự kiện",
+    "Bật đèn hành lang"
+   ],
+   [
+    "Tín hiệu báo cháy",
+    "Tủ báo cháy",
+    "DI tiếp điểm khô, DCM-8446",
+    "Đọc",
+    "Ghi sự kiện, chặn lệnh BMS"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (2023) and DCM-8044/DCM-8044-D with IO Modules (2024)"
+  },
+  {
+   "title": "Tridium, Niagara Video Integration",
+   "url": "https://www.tridium.com/us/en/Products/niagara-video-integration"
+  },
+  {
+   "title": "Tridium, Video Drivers Data Sheet",
+   "url": "https://www.tridium.com:443/content/dam/tridium/en/documents/document-lists/Video%20Drivers%20Data%20Sheet_Tridium.pdf"
+  },
+  {
+   "title": "Milestone Systems, Niagara Framework Integration",
+   "url": "https://www.milestonesys.com/technology-partner-finder/tridium-honeywell-ecc/niagara-framework-integration"
+  },
+  {
+   "title": "Chipkin, What the BACnet Access Door Object Is",
+   "url": "https://docs.chipkin.com/protocols/bacnet/objects/access-door/"
+  },
+  {
+   "title": "Johnson Controls Software House, C•CURE 9000 BMS Integration Software overview",
+   "url": "https://docs.johnsoncontrols.com/softwarehouse/r/Software-House/en-US/Building-Management-System-Integration-Software-for-C-CURE-9000-v3.00-User-Guide/A/3.00/Integration-software-overview"
+  }
+ ],
+ "x_post": "CCTV and access control in a Niagara 4 BMS: 3 paths, 3 protocols.\n\n• Doors: BACnet/IP, Access Door object\n• Video: Milestone XProtect or Axis driver, Niagara 4.6+\n• Fire: dry contact, door release stays hard-wired\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "40 cửa × 3 điểm = 120 điểm BACnet. Đó là phần kiểm soát ra vào mà BMS Niagara 4 cần đọc ở một tòa văn phòng vừa, và hồ sơ mời thầu thường chỉ ghi một dòng \"BMS tích hợp CCTV và kiểm soát ra vào\".\n\nCách chia cho rõ, 3 đường, 3 giao thức:\n1. Kiểm soát ra vào: server ACS xuất object BACnet Access Door qua BACnet/IP. BMS đọc trạng thái cửa, ép cửa, mở quá lâu.\n2. CCTV: driver video Niagara cho Milestone XProtect và camera Axis, cần Niagara 4.6+. DCM 9000 chạy Niagara 4.13+. Motion và mất hình thành alarm Niagara, alarm bật camera về preset.\n3. Báo cháy: tủ báo cháy nhả khóa cửa bằng dây cứng. BMS chỉ nhận tiếp điểm khô để ghi sự kiện.\n\nVài lưu ý: chạy driver video ở Supervisor, dùng 2 cổng GbE của DCM 9000 để tách LAN BMS và VLAN an ninh, để điểm cửa chỉ đọc trên BMS.\n\nSơ đồ nguyên lý và point schedule 7 điểm:\nhttps://elvconsultant.com/blog/bms/2027-01-01-tich-hop-cctv-kiem-soat-ra-vao-muc-bms.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Gửi bản vẽ M&E, nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #MitsubishiElectric #DiamondControls #KiemSoatRaVao",
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1639313521811-fdfb1c040ddb?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Phòng điều khiển với bàn làm việc và dãy màn hình",
+  "credit": "Miha Meglic",
+  "credit_url": "https://unsplash.com/photos/a-control-room-with-a-desk-and-two-chairs-p7Bfwn_VKRQ"
+ }
+}

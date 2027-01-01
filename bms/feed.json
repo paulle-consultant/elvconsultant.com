@@ -1,5 +1,14 @@
 [
  {
+  "date": "2027-01-01",
+  "slug": "tich-hop-cctv-kiem-soat-ra-vao-muc-bms",
+  "title_vi": "CCTV và ra vào trên BMS",
+  "title_en": "CCTV and access in the BMS",
+  "url": "https://elvconsultant.com/blog/bms/2027-01-01-tich-hop-cctv-kiem-soat-ra-vao-muc-bms.html",
+  "x_post": "CCTV and access control in a Niagara 4 BMS: 3 paths, 3 protocols.\n\n• Doors: BACnet/IP, Access Door object\n• Video: Milestone XProtect or Axis driver, Niagara 4.6+\n• Fire: dry contact, door release stays hard-wired\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "40 cửa × 3 điểm = 120 điểm BACnet. Đó là phần kiểm soát ra vào mà BMS Niagara 4 cần đọc ở một tòa văn phòng vừa, và hồ sơ mời thầu thường chỉ ghi một dòng \"BMS tích hợp CCTV và kiểm soát ra vào\".\n\nCách chia cho rõ, 3 đường, 3 giao thức:\n1. Kiểm soát ra vào: server ACS xuất object BACnet Access Door qua BACnet/IP. BMS đọc trạng thái cửa, ép cửa, mở quá lâu.\n2. CCTV: driver video Niagara cho Milestone XProtect và camera Axis, cần Niagara 4.6+. DCM 9000 chạy Niagara 4.13+. Motion và mất hình thành alarm Niagara, alarm bật camera về preset.\n3. Báo cháy: tủ báo cháy nhả khóa cửa bằng dây cứng. BMS chỉ nhận tiếp điểm khô để ghi sự kiện.\n\nVài lưu ý: chạy driver video ở Supervisor, dùng 2 cổng GbE của DCM 9000 để tách LAN BMS và VLAN an ninh, để điểm cửa chỉ đọc trên BMS.\n\nSơ đồ nguyên lý và point schedule 7 điểm:\nhttps://elvconsultant.com/blog/bms/2027-01-01-tich-hop-cctv-kiem-soat-ra-vao-muc-bms.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Gửi bản vẽ M&E, nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #MitsubishiElectric #DiamondControls #KiemSoatRaVao"
+ },
+ {
   "date": "2026-12-30",
   "slug": "diamond-controls-va-schneider-ecostruxure-giao-thuc-do-mo",
   "title_vi": "Diamond Controls và EcoStruxure: độ mở",
