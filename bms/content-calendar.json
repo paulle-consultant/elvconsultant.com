@@ -468,7 +468,8 @@
    "pillar": "Bài toán thực tế",
    "pillar_en": "Worked example",
    "topic": "Tủ DDC cho FCU sảnh: đấu dây và point list",
-   "status": "planned"
+   "status": "published",
+   "slug": "tu-ddc-fcu-sanh-dau-day-point-list"
   },
   {
    "date": "2027-01-03",
@@ -503,6 +504,104 @@
    "pillar": "Năng lượng & pháp lý",
    "pillar_en": "Energy & compliance",
    "topic": "Bơm nước lạnh biến tần điều khiển theo chênh áp",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-08",
+   "pillar": "Tích hợp hệ thống",
+   "pillar_en": "System integration",
+   "topic": "Tích hợp VRF Mitsubishi Electric vào Niagara qua BACnet gateway",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-09",
+   "pillar": "Bài toán thực tế",
+   "pillar_en": "Worked example",
+   "topic": "Point schedule trạm xử lý nước thải tòa nhà",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-10",
+   "pillar": "Hỏi đáp & tổng hợp",
+   "pillar_en": "Q&A and recap",
+   "topic": "Hỏi đáp: một DCM 9000 quản lý được bao nhiêu DDC?",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-11",
+   "pillar": "Giải pháp theo phân khúc",
+   "pillar_en": "Solutions by segment",
+   "topic": "BMS bệnh viện: phòng mổ, áp suất âm và giám sát khí y tế",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-12",
+   "pillar": "Kỹ thuật sản phẩm",
+   "pillar_en": "Product engineering",
+   "topic": "DCM-8044-D: dùng màn LCD khi chạy thử tại chỗ",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-13",
+   "pillar": "So sánh kỹ thuật & giải pháp",
+   "pillar_en": "Technical comparison",
+   "topic": "Niagara 4 Supervisor và ICONICS GENESIS: vai trò từng lớp",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-14",
+   "pillar": "Năng lượng & pháp lý",
+   "pillar_en": "Energy & compliance",
+   "topic": "Đồng hồ điện đa chức năng Modbus cho báo cáo năng lượng theo tầng",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-15",
+   "pillar": "Tích hợp hệ thống",
+   "pillar_en": "System integration",
+   "topic": "Tích hợp thang máy và BMS: điểm giám sát qua BACnet",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-16",
+   "pillar": "Bài toán thực tế",
+   "pillar_en": "Worked example",
+   "topic": "Tủ DDC cho AHU gió tươi PAU: point list và logic",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-17",
+   "pillar": "Hỏi đáp & tổng hợp",
+   "pillar_en": "Q&A and recap",
+   "topic": "Tổng hợp: 8 lỗi hay gặp khi chạy thử BMS",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-18",
+   "pillar": "Giải pháp theo phân khúc",
+   "pillar_en": "Solutions by segment",
+   "topic": "BMS data center nhỏ: CRAC, UPS và cảm biến nhiệt tủ rack",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-19",
+   "pillar": "Kỹ thuật sản phẩm",
+   "pillar_en": "Product engineering",
+   "topic": "NPB-8000-2X-485: mở rộng cổng RS-485 cho DCM 9000",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-20",
+   "pillar": "So sánh kỹ thuật & giải pháp",
+   "pillar_en": "Technical comparison",
+   "topic": "Cấu trúc tag và đặt tên điểm BMS: Haystack và quy ước dự án",
+   "status": "planned"
+  },
+  {
+   "date": "2027-01-21",
+   "pillar": "Năng lượng & pháp lý",
+   "pillar_en": "Energy & compliance",
+   "topic": "Cảm biến CO2 và tiết kiệm năng lượng gió tươi theo QCVN 09:2017/BXD",
    "status": "planned"
   }
  ]

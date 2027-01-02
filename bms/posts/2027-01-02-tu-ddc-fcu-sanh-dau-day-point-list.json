@@ -1,0 +1,144 @@
+{
+ "date": "2027-01-02",
+ "slug": "tu-ddc-fcu-sanh-dau-day-point-list",
+ "pillar_vi": "Bài toán thực tế",
+ "pillar_en": "Worked example",
+ "title_vi": "Tủ DDC cho FCU sảnh",
+ "title_en": "DDC panel for lobby FCUs",
+ "lead_vi": "Một sảnh có 4 FCU quạt EC và van 2 ngả cần 27 điểm. Bài này đi từ point list tới chia điểm cho 2 bộ DCM-8446, đấu dây trong tủ và bus MS/TP về DCM 9000.",
+ "lead_en": "A lobby with 4 EC-fan FCUs and 2-way valves needs 27 points. This post goes from the point list to the split across 2 DCM-8446 controllers, the panel wiring and the MS/TP bus back to a DCM 9000.",
+ "tags": [
+  "Niagara 4",
+  "Diamond Controls",
+  "DCM-8446",
+  "DCM 9000",
+  "FCU",
+  "Point list",
+  "BACnet MS/TP",
+  "Tủ DDC"
+ ],
+ "diagram": {
+  "svg": "<svg viewBox=\"0 0 960 580\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Sơ đồ nguyên lý tủ DDC cho 4 FCU sảnh: DCM 9000, bus BACnet MS/TP, 2 bộ DCM-8446, nguồn và relay trong tủ, 4 FCU và cảm biến sảnh\" font-family=\"'Maison Sans',system-ui,sans-serif\"><style>.b{fill:#15130F;stroke:#C9A96A;stroke-width:1}.b2{fill:#15130F;stroke:#5A5141;stroke-width:1}.pn{fill:none;stroke:#5A5141;stroke-width:1;stroke-dasharray:2 3}.t{fill:#F3EDE2;font-size:15px;font-weight:500}.s{fill:#B5AC9C;font-size:12.5px}.ln{stroke:#C9A96A;stroke-width:1.2;fill:none}.fw{stroke:#B5AC9C;stroke-width:1.2;fill:none;stroke-dasharray:5 4}.p{fill:#C9A96A;font-size:12px}.bg{fill:#0C0B09}</style><rect class=\"pn\" x=\"20\" y=\"160\" width=\"920\" height=\"180\"/><path class=\"ln\" d=\"M470 110V200\"/><path class=\"ln\" d=\"M470 150H170V200\"/><path class=\"fw\" d=\"M170 320V425H104V450\"/><path class=\"fw\" d=\"M170 425H292V450\"/><path class=\"fw\" d=\"M470 320V425H856V450\"/><path class=\"fw\" d=\"M480 425V450\"/><path class=\"fw\" d=\"M668 425V450\"/><rect class=\"b\" x=\"310\" y=\"20\" width=\"320\" height=\"90\"/><text class=\"t\" x=\"326\" y=\"48\">DCM 9000 · Niagara 4.13+</text><text class=\"s\" x=\"326\" y=\"72\">Lịch, alarm, trend, đồ họa</text><text class=\"s\" x=\"326\" y=\"94\">Bias và termination 120 Ω đầu bus</text><rect class=\"b\" x=\"40\" y=\"200\" width=\"260\" height=\"120\"/><text class=\"t\" x=\"56\" y=\"228\">DDC-01 · DCM-8446</text><text class=\"s\" x=\"56\" y=\"252\">FCU-1, FCU-2</text><text class=\"s\" x=\"56\" y=\"274\">UI 4/8 · DI 2/4</text><text class=\"s\" x=\"56\" y=\"296\">AO 4/4 · DO 2/6</text><rect class=\"b\" x=\"340\" y=\"200\" width=\"260\" height=\"120\"/><text class=\"t\" x=\"356\" y=\"228\">DDC-02 · DCM-8446</text><text class=\"s\" x=\"356\" y=\"252\">FCU-3, FCU-4, cảm biến sảnh</text><text class=\"s\" x=\"356\" y=\"274\">UI 7/8 · DI 2/4</text><text class=\"s\" x=\"356\" y=\"296\">AO 4/4 · DO 2/6</text><rect class=\"b2\" x=\"640\" y=\"200\" width=\"280\" height=\"120\"/><text class=\"t\" x=\"656\" y=\"228\">Nguồn và relay</text><text class=\"s\" x=\"656\" y=\"252\">Biến áp 230/24 VAC, MCB</text><text class=\"s\" x=\"656\" y=\"274\">4 relay trung gian 24 VAC</text><text class=\"s\" x=\"656\" y=\"296\">4 current relay báo chạy</text><text class=\"p\" x=\"640\" y=\"184\">TỦ DDC-L1 SẢNH · DIN RAIL 35 MM</text><rect class=\"b2\" x=\"20\" y=\"450\" width=\"168\" height=\"110\"/><text class=\"t\" x=\"36\" y=\"478\">FCU-1</text><text class=\"s\" x=\"36\" y=\"502\">Quạt EC 0–10 V</text><text class=\"s\" x=\"36\" y=\"524\">Van 2 ngả 0–10 V</text><text class=\"s\" x=\"36\" y=\"546\">NTC 10K, phao</text><rect class=\"b2\" x=\"208\" y=\"450\" width=\"168\" height=\"110\"/><text class=\"t\" x=\"224\" y=\"478\">FCU-2</text><text class=\"s\" x=\"224\" y=\"502\">Quạt EC 0–10 V</text><text class=\"s\" x=\"224\" y=\"524\">Van 2 ngả 0–10 V</text><text class=\"s\" x=\"224\" y=\"546\">NTC 10K, phao</text><rect class=\"b2\" x=\"396\" y=\"450\" width=\"168\" height=\"110\"/><text class=\"t\" x=\"412\" y=\"478\">FCU-3</text><text class=\"s\" x=\"412\" y=\"502\">Quạt EC 0–10 V</text><text class=\"s\" x=\"412\" y=\"524\">Van 2 ngả 0–10 V</text><text class=\"s\" x=\"412\" y=\"546\">NTC 10K, phao</text><rect class=\"b2\" x=\"584\" y=\"450\" width=\"168\" height=\"110\"/><text class=\"t\" x=\"600\" y=\"478\">FCU-4</text><text class=\"s\" x=\"600\" y=\"502\">Quạt EC 0–10 V</text><text class=\"s\" x=\"600\" y=\"524\">Van 2 ngả 0–10 V</text><text class=\"s\" x=\"600\" y=\"546\">NTC 10K, phao</text><rect class=\"b2\" x=\"772\" y=\"450\" width=\"168\" height=\"110\"/><text class=\"t\" x=\"788\" y=\"478\">Cảm biến sảnh</text><text class=\"s\" x=\"788\" y=\"502\">T/RH 0–10 V</text><text class=\"s\" x=\"788\" y=\"524\">CO2 0–10 V</text><text class=\"s\" x=\"788\" y=\"546\">Xa cửa ra vào</text><rect class=\"bg\" x=\"226\" y=\"142\" width=\"170\" height=\"17\"/><text class=\"p\" x=\"230\" y=\"154\">BACnet MS/TP · 38,4 kbps</text><rect class=\"bg\" x=\"172\" y=\"364\" width=\"118\" height=\"17\"/><text class=\"p\" x=\"176\" y=\"376\">DO · DI · AO · UI</text><rect class=\"bg\" x=\"472\" y=\"364\" width=\"118\" height=\"17\"/><text class=\"p\" x=\"476\" y=\"376\">DO · DI · AO · UI</text></svg>",
+  "caption_vi": "SĐNL tủ DDC sảnh: DCM 9000 chạy lịch và alarm, bus BACnet MS/TP xuống 2 bộ DCM-8446 trong cùng tủ, dây cứng ra 4 FCU và cảm biến sảnh. Relay trung gian 24 VAC đóng cắt quạt 230 V.",
+  "caption_en": "Lobby DDC panel schematic: DCM 9000 runs schedules and alarms, a BACnet MS/TP bus runs to 2 DCM-8446 controllers in one panel, hard wiring goes out to 4 FCUs and the lobby sensors. 24 VAC interposing relays switch the 230 V fans."
+ },
+ "sections": [
+  {
+   "h_vi": "Vấn đề",
+   "h_en": "The problem",
+   "vi": "<p>Sảnh tòa nhà thường dùng FCU công suất lớn, giấu trần, chạy từ sáng tới tối. Bản vẽ M&amp;E chỉ ghi \"FCU kết nối BMS\". Không có point list, nhà thầu tủ DDC tự đoán: có dự án chỉ lấy start/stop và trạng thái, có dự án đấu thẳng tiếp điểm DO của DDC vào mạch 230 V của quạt.</p><p>Kết quả hay gặp: van không điều chỉnh theo nhiệt độ, sảnh lạnh buổi sáng và nóng buổi chiều, khay nước ngưng tràn mà BMS không báo, relay trên DDC cháy sau vài tháng.</p>",
+   "en": "<p>Building lobbies usually run large ceiling-concealed FCUs from morning to night. The M&amp;E drawings say only \"FCU connected to BMS\". With no point list, the DDC panel contractor guesses: some projects take only start/stop and status, others wire the DDC relay output straight into the 230 V fan circuit.</p><p>The usual results: valves that do not modulate with temperature, a lobby that is cold in the morning and warm in the afternoon, drain pans that overflow with no BMS alarm, and DDC relays that burn out after a few months.</p>"
+  },
+  {
+   "h_vi": "Giải pháp",
+   "h_en": "Solution",
+   "vi": "<p>Chốt point list trước, chọn controller sau. Mỗi FCU sảnh lấy 6 điểm:</p><ul><li><strong>DO start/stop</strong> qua relay trung gian 24 VAC.</li><li><strong>DI trạng thái chạy</strong> từ current relay, tiếp điểm khô.</li><li><strong>AO tốc độ quạt EC</strong> 0–10 V.</li><li><strong>AO van nước lạnh 2 ngả</strong> 0–10 V.</li><li><strong>UI nhiệt độ gió hồi</strong>, NTC 10K type 2.</li><li><strong>UI báo nước ngưng</strong> từ phao, dùng UI ở chế độ true DI.</li></ul><p>Thêm 3 điểm chung cho sảnh: nhiệt độ và độ ẩm (2 UI, 0–10 V) và CO2 (1 UI, 0–10 V). Tổng 4 × 6 + 3 = 27 điểm.</p><p>DCM-8446 có 22 điểm: 8 UI, 4 DI, 4 AO, 6 DO. Mỗi bộ gánh 2 FCU vì AO là giới hạn: 2 FCU × 2 AO = 4 AO. Hai bộ DCM-8446 đặt chung một tủ, nối BACnet MS/TP về DCM 9000.</p>",
+   "en": "<p>Fix the point list first, then choose the controller. Each lobby FCU takes 6 points:</p><ul><li><strong>DO start/stop</strong> through a 24 VAC interposing relay.</li><li><strong>DI run status</strong> from a current relay, dry contact.</li><li><strong>AO EC fan speed</strong> 0–10 V.</li><li><strong>AO 2-way chilled water valve</strong> 0–10 V.</li><li><strong>UI return air temperature</strong>, NTC 10K type 2.</li><li><strong>UI condensate alarm</strong> from a float switch, using the UI in true DI mode.</li></ul><p>Add 3 shared lobby points: temperature and humidity (2 UI, 0–10 V) and CO2 (1 UI, 0–10 V). Total 4 × 6 + 3 = 27 points.</p><p>DCM-8446 has 22 points: 8 UI, 4 DI, 4 AO, 6 DO. Each unit carries 2 FCUs because AO is the limit: 2 FCUs × 2 AO = 4 AO. Both DCM-8446 units sit in one panel and connect over BACnet MS/TP to the DCM 9000.</p>"
+  },
+  {
+   "h_vi": "Phân tích kỹ thuật",
+   "h_en": "Engineering notes",
+   "vi": "<p><strong>Không đấu DO vào 230 V.</strong> Relay DO của DCM-8446 là SPST NO 30 VDC 1 A / 125 VAC 0,5 A. Mạch quạt FCU 230 V phải đi qua relay trung gian cuộn 24 VAC; DO chỉ đóng cuộn relay. Tách máng 230 V và máng tín hiệu trong tủ, cáp analog dùng loại có chống nhiễu.</p><p><strong>Dùng UI làm DI.</strong> UI của DCM-8446 nhận true DI, nên phao nước ngưng đi UI và giữ lại 2 DI dự phòng trên mỗi bộ. Sau khi chia: DDC-01 dùng 4/8 UI, DDC-02 dùng 7/8 UI. Tổng 27/44 điểm, dư 17 điểm nhưng AO đã dùng hết 8/8. Nếu sau này thêm van nóng hoặc FCU 4 ống, gắn IO-6020-485 (6 UI + 2 AO) lên cùng bus thay vì thay controller.</p><p><strong>Bus MS/TP.</strong> DCM-8446 chạy MS/TP 9,6–76,8 kbps; đặt 38,4 kbps cho cả bus. Đi dây kiểu daisy chain bằng cặp xoắn có chống nhiễu, không rẽ nhánh dài, điện trở 120 Ω ở 2 đầu bus (DCM 9000 chọn được termination và bias trên cổng RS-485). Chỉ bật 1 mạch bias, nối đất lưới chống nhiễu 1 điểm tại DCM 9000. Chiều dài RS-485 tối đa khoảng 1.200 m.</p><p><strong>Nguồn.</strong> DCM-8446 dùng 24 VAC ±5%, dưới 10 W mỗi bộ. Cộng tải 2 controller, cảm biến và cuộn relay theo datasheet, chọn biến áp dư khoảng 25%.</p><p><strong>Logic tại DDC.</strong> Van chạy PI theo nhiệt độ gió hồi của từng FCU; cảm biến sảnh dùng để chỉnh setpoint và giám sát. Báo nước ngưng thì đóng van, dừng quạt, đẩy alarm lên Niagara. Lịch chạy nằm trên DCM 9000; DCM-8446 có RTC pin CR1220 và timer riêng, mất bus vẫn chạy theo chế độ dự phòng đã lập trình.</p><p><strong>Đặt tên điểm.</strong> Đặt tag đồng nhất từ tủ tới đồ họa, ví dụ L1-FCU-01-SS, L1-FCU-01-ST, L1-FCU-01-VLV. Nhãn cầu đấu trong tủ ghi đúng tag này.</p>",
+   "en": "<p><strong>Do not put the DO on 230 V.</strong> The DCM-8446 relay output is SPST NO 30 VDC 1 A / 125 VAC 0.5 A. The 230 V FCU fan circuit goes through an interposing relay with a 24 VAC coil; the DO only drives the coil. Separate 230 V and signal trunking in the panel and use screened cable for analog signals.</p><p><strong>Use UIs as DIs.</strong> DCM-8446 UIs accept true DI, so the condensate float goes to a UI and 2 DIs stay spare on each unit. After the split, DDC-01 uses 4/8 UI and DDC-02 uses 7/8 UI. Total 27/44 points, 17 spare, but AO is full at 8/8. If heating valves or 4-pipe FCUs come later, add an IO-6020-485 (6 UI + 2 AO) on the same bus instead of changing controllers.</p><p><strong>MS/TP bus.</strong> DCM-8446 runs MS/TP at 9.6–76.8 kbps; set 38.4 kbps for the whole bus. Wire it as a daisy chain in screened twisted pair, no long stubs, 120 Ω at both ends (DCM 9000 has selectable termination and bias on its RS-485 ports). Enable only 1 bias circuit and earth the screen at 1 point, at the DCM 9000. RS-485 runs up to about 1,200 m.</p><p><strong>Power.</strong> DCM-8446 takes 24 VAC ±5%, under 10 W each. Add up the 2 controllers, the sensors and the relay coils from their datasheets and size the transformer with about 25% margin.</p><p><strong>Logic in the DDC.</strong> Each valve runs PI on its own FCU return air temperature; the lobby sensor adjusts the setpoint and is trended. A condensate alarm closes the valve, stops the fan and raises a Niagara alarm. Schedules live on the DCM 9000; DCM-8446 has a CR1220-backed RTC and its own timer, so it keeps running the programmed fallback mode if the bus drops.</p><p><strong>Point naming.</strong> Keep one tag from the panel to the graphics, for example L1-FCU-01-SS, L1-FCU-01-ST, L1-FCU-01-VLV. Label the panel terminals with the same tags.</p>"
+  },
+  {
+   "h_vi": "Ứng dụng",
+   "h_en": "Where it fits",
+   "vi": "<p>Cách chia 2 FCU cho 1 DCM-8446 dùng được cho sảnh văn phòng, sảnh khách sạn, sảnh chung cư và khu đón tiếp bệnh viện, nơi FCU chạy dài giờ và cần điều chỉnh van theo tải. Nếu FCU dùng quạt 3 tốc thay cho EC, mỗi FCU cần 3 DO và 1 AO; khi đó 1 DCM-8446 gánh được 2 FCU với 6 DO và còn 2 AO dư.</p><p>Ghi vào hồ sơ mời thầu: point list theo từng FCU, loại tín hiệu quạt và van, yêu cầu relay trung gian, tag điểm, và bus MS/TP về controller nào.</p>",
+   "en": "<p>The 2-FCUs-per-DCM-8446 split works for office lobbies, hotel lobbies, residential lobbies and hospital reception areas, where FCUs run long hours and valves must follow the load. If the FCUs use 3-speed fans instead of EC, each FCU needs 3 DO and 1 AO; one DCM-8446 then carries 2 FCUs on its 6 DO with 2 AO spare.</p><p>Put in the tender: the point list per FCU, fan and valve signal types, the interposing relay requirement, point tags, and which controller the MS/TP bus runs to.</p>"
+  }
+ ],
+ "table": {
+  "caption_vi": "Point list tủ DDC sảnh, 4 FCU",
+  "caption_en": "Lobby DDC panel point list, 4 FCUs",
+  "head": [
+   "Điểm / Point",
+   "Loại / Type",
+   "Tín hiệu / Signal",
+   "SL / Qty",
+   "Ghi chú / Note"
+  ],
+  "rows": [
+   [
+    "Start/stop FCU",
+    "DO",
+    "Tiếp điểm, relay trung gian 24 VAC",
+    "4",
+    "Không đấu trực tiếp 230 V"
+   ],
+   [
+    "Trạng thái chạy",
+    "DI",
+    "Current relay, tiếp điểm khô",
+    "4",
+    "So với lệnh để báo lỗi"
+   ],
+   [
+    "Tốc độ quạt EC",
+    "AO",
+    "0–10 V",
+    "4",
+    "Giới hạn min theo hãng FCU"
+   ],
+   [
+    "Van nước lạnh 2 ngả",
+    "AO",
+    "0–10 V",
+    "4",
+    "PI theo gió hồi"
+   ],
+   [
+    "Nhiệt độ gió hồi",
+    "UI",
+    "NTC 10K type 2",
+    "4",
+    "Lắp ở miệng hồi FCU"
+   ],
+   [
+    "Báo nước ngưng",
+    "UI (true DI)",
+    "Phao, tiếp điểm khô",
+    "4",
+    "Đóng van, dừng quạt, alarm"
+   ],
+   [
+    "Nhiệt độ, độ ẩm sảnh",
+    "UI",
+    "0–10 V",
+    "2",
+    "Đặt xa cửa ra vào"
+   ],
+   [
+    "CO2 sảnh",
+    "UI",
+    "0–10 V",
+    "1",
+    "Trend, gửi cho logic gió tươi"
+   ],
+   [
+    "Tổng / Total",
+    "",
+    "",
+    "27",
+    "2 × DCM-8446, 44 điểm"
+   ]
+  ]
+ },
+ "sources": [
+  {
+   "title": "Mitsubishi Electric Asia, Diamond Controls catalogue (2023) and DCM-8044/DCM-8044-D with IO Modules (2024)"
+  },
+  {
+   "title": "ABB, RS-485 design and installation best practices (technical note)",
+   "url": "https://library.e.abb.com/public/19382ad529ef49f0803e1ec89fbbf6b3/LVD-EOTKN121U-EN_RS-485designandinstallbestpractices_REVA.pdf"
+  }
+ ],
+ "x_post": "4 lobby FCUs = 27 BMS points.\n\nEach FCU: start/stop, run status, EC fan 0-10 V, valve 0-10 V, return air temp, condensate float.\n\n2 x DCM-8446 on BACnet MS/TP. AO sets the split, not point count.\n\nFull schematic on the blog, link in bio.",
+ "fb_post": "4 FCU sảnh cần 27 điểm BMS. Đây là point list mà bản vẽ M&E thường bỏ trống, chỉ ghi \"FCU kết nối BMS\".\n\nMỗi FCU 6 điểm:\n1. DO start/stop qua relay trung gian 24 VAC\n2. DI trạng thái chạy từ current relay\n3. AO tốc độ quạt EC 0–10 V\n4. AO van nước lạnh 0–10 V\n5. UI nhiệt độ gió hồi NTC 10K\n6. UI báo nước ngưng từ phao\nCộng thêm nhiệt độ, độ ẩm và CO2 của sảnh.\n\nChọn controller: DCM-8446 có 8 UI, 4 DI, 4 AO, 6 DO. AO là giới hạn, nên mỗi bộ gánh 2 FCU. Hai bộ đặt chung một tủ, BACnet MS/TP 38,4 kbps về DCM 9000.\n\nLưu ý khi đấu dây: relay DO của DCM-8446 chỉ chịu 125 VAC 0,5 A, không đấu thẳng vào mạch quạt 230 V. Bus MS/TP đi daisy chain, 120 Ω ở 2 đầu, nối đất lưới chống nhiễu 1 điểm.\n\nSơ đồ nguyên lý và point list đầy đủ:\nhttps://elvconsultant.com/blog/bms/2027-01-02-tu-ddc-fcu-sanh-dau-day-point-list.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Gửi bản vẽ M&E, nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #MitsubishiElectric #DiamondControls #FCU",
+ "hero_image": {
+  "src": "https://images.unsplash.com/photo-1650077259482-f78e7ef546aa?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=1600&h=900&fit=crop",
+  "alt": "Dây điều khiển đấu trong tủ điện",
+  "credit": "Alexey Demidov",
+  "credit_url": "https://unsplash.com/photos/a-close-up-of-a-bunch-of-wires-in-a-box-2V--Mzo0eXs"
+ }
+}

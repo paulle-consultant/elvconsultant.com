@@ -1,5 +1,14 @@
 [
  {
+  "date": "2027-01-02",
+  "slug": "tu-ddc-fcu-sanh-dau-day-point-list",
+  "title_vi": "Tủ DDC cho FCU sảnh",
+  "title_en": "DDC panel for lobby FCUs",
+  "url": "https://elvconsultant.com/blog/bms/2027-01-02-tu-ddc-fcu-sanh-dau-day-point-list.html",
+  "x_post": "4 lobby FCUs = 27 BMS points.\n\nEach FCU: start/stop, run status, EC fan 0-10 V, valve 0-10 V, return air temp, condensate float.\n\n2 x DCM-8446 on BACnet MS/TP. AO sets the split, not point count.\n\nFull schematic on the blog, link in bio.",
+  "fb_post": "4 FCU sảnh cần 27 điểm BMS. Đây là point list mà bản vẽ M&E thường bỏ trống, chỉ ghi \"FCU kết nối BMS\".\n\nMỗi FCU 6 điểm:\n1. DO start/stop qua relay trung gian 24 VAC\n2. DI trạng thái chạy từ current relay\n3. AO tốc độ quạt EC 0–10 V\n4. AO van nước lạnh 0–10 V\n5. UI nhiệt độ gió hồi NTC 10K\n6. UI báo nước ngưng từ phao\nCộng thêm nhiệt độ, độ ẩm và CO2 của sảnh.\n\nChọn controller: DCM-8446 có 8 UI, 4 DI, 4 AO, 6 DO. AO là giới hạn, nên mỗi bộ gánh 2 FCU. Hai bộ đặt chung một tủ, BACnet MS/TP 38,4 kbps về DCM 9000.\n\nLưu ý khi đấu dây: relay DO của DCM-8446 chỉ chịu 125 VAC 0,5 A, không đấu thẳng vào mạch quạt 230 V. Bus MS/TP đi daisy chain, 120 Ω ở 2 đầu, nối đất lưới chống nhiễu 1 điểm.\n\nSơ đồ nguyên lý và point list đầy đủ:\nhttps://elvconsultant.com/blog/bms/2027-01-02-tu-ddc-fcu-sanh-dau-day-point-list.html\n\nDHP là đối tác chính thức Mitsubishi Electric. Gửi bản vẽ M&E, nhận SĐNL + BoM cho dự án của anh/chị trong 48 giờ.\n\n#BMS #Niagara4 #MitsubishiElectric #DiamondControls #FCU"
+ },
+ {
   "date": "2027-01-01",
   "slug": "tich-hop-cctv-kiem-soat-ra-vao-muc-bms",
   "title_vi": "CCTV và ra vào trên BMS",
